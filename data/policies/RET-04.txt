@@ -1,0 +1,5 @@
+ÖRNEK ŞİRKET POLİTİKASI - KURGU VERİ
+Sürüm: demo-vector-1
+RET-04: Hasarlı veya kırık ürün bildirimi
+
+Ürün hasarlı ulaştığında destek ekibi ambalajı ve hasar kaydını inceler. Müşteriden fotoğraf istenebilir. Sorumluluk ve telafi kararı otomatik verilmez.

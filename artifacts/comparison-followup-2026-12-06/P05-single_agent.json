@@ -1,0 +1,81 @@
+{
+  "mode": "single_agent",
+  "question": "DEMO-3105 iademde adaptör eksik bulunmuş. Talebim kesin reddedilmiş mi?",
+  "order_id": "DEMO-3105",
+  "as_of": "2026-11-18",
+  "action_taken": "none",
+  "feedback_example_ids": [],
+  "model_calls": [
+    {
+      "role": "single_agent",
+      "provider": "openai",
+      "model": "gpt-6.1-terra",
+      "usage": {
+        "input_tokens": 1290,
+        "input_tokens_details": {
+          "cache_write_tokens": 1287,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 1287
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 155,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1445
+      },
+      "service_tier": "default",
+      "live_call": true
+    }
+  ],
+  "evidence": {
+    "ORDER:DEMO-3105": {
+      "order_id": "DEMO-3105",
+      "status": "delivered",
+      "placed_at": "2026-11-01",
+      "promised_delivery": "2026-11-15",
+      "delivered_at": "2026-11-10",
+      "unopened": false,
+      "return_case": {
+        "stage": "inspected",
+        "inspection": "needs_review",
+        "inspector": "DEMO-STAFF",
+        "reason": "Adaptör eksik; neden ve sorumluluk henüz belirlenmedi",
+        "payment": {
+          "status": "not_started",
+          "reference": null
+        }
+      },
+      "days_past_promised_delivery": 3,
+      "days_since_delivery": 8
+    },
+    "RET-02": {
+      "id": "RET-02",
+      "title": "İade ürün kontrolü ve ödeme",
+      "text": "İade talebi sonrası ürünün geri gelmesi beklenir. Gelen ürünün kontrol sonucunu görevli kaydeder. Kontrol uygunsa ücret iadesi aşamasına geçilebilir; bu tek başına paranın gönderildiğini göstermez. Güncel ve tutarlı ödeme kaydı pending (bekliyor) ise ödeme aşamasının beklendiği açıklanır; yalnız durum bilgisi sorusunda görevliye yönlendirme gerekmez. Başarısız ödeme veya eksik, bilinmeyen, erişilemeyen ya da çelişkili kayıt görevli incelemesine gider. Ödeme bekliyor veya başarısızsa tamamlandı denmez. Yalnız tamamlanmış kurgu ödeme kaydı ve işlem referansı varsa ücret iadesi doğrulanabilir. Hasar, eksik parça veya farklı ürün gibi sorunlarda gerekçe kaydedilir ve görevli incelemesi istenir; otomatik ret veya müşteri suçlaması yapılmaz. Görevli gerekirse müşteriden açıklama ister ve gerekçeli karar verir. Belgede verilmeyen ödeme tarihi veya süre sözü verilmez. Bu demo gerçek para transferi yapmaz.",
+      "match_score": 5
+    },
+    "OPS-01": {
+      "id": "OPS-01",
+      "title": "Eksik bilgi ve insana devir",
+      "text": "Eksik veya çelişkili sipariş bilgisi, erişilemeyen sistem ya da belgelerin kapsamadığı soru için durum uydurulmaz. Eksik bilgi belirtilir; destek görevlisine devir gerekçesi verilir.",
+      "match_score": 3
+    },
+    "RET-01": {
+      "id": "RET-01",
+      "title": "Teslim sonrası örnek iade talebi",
+      "text": "Teslim tarihi üzerinden en fazla 14 gün geçmiş ürün için iade talebi oluşturulabilir. Ürünün açılmış veya denenmiş olması tek başına talebe engel değildir. Ürün geri geldiğinde görevli ürünün durumunu kontrol eder. Süre dışındaki talepler destek incelemesine gider; bu otomatik ret değildir. Talep oluşturma koşulunu sağlamak, ürün kontrolünün uygun olduğu veya ücret iadesinin yapıldığı anlamına gelmez.",
+      "match_score": 3
+    }
+  },
+  "semantic_review": "not_yet_human_reviewed",
+  "answer_tr": "Hayır, kayıtta talebinizin kesin olarak reddedildiği belirtilmiyor. Adaptörün eksik olduğu kaydedilmiş; ancak nedeni ve sorumluluğu henüz belirlenmemiş ve ürün kontrolü inceleme bekliyor. Ücret iadesi de henüz başlatılmamış. [ORDER:DEMO-3105]\n\nEksik parça durumunda otomatik ret uygulanmaz; görevli gerekçeyi inceleyerek karar verir. Bu nedenle talebinizin görevli tarafından incelenmesi gerekiyor. [RET-02]",
+  "handoff_required": true,
+  "source_ids": [
+    "ORDER:DEMO-3105",
+    "RET-02"
+  ],
+  "record_guard_stopped": false
+}

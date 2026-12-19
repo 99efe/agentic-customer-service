@@ -1,0 +1,19 @@
+﻿Tur;Kod;Soru;Önce (ms);RAG ile (ms);Arama (ms);İkinci çağrı (ms);Belge;Durum aynı
+1;3101;Parayı gönderdim, hesabınızda mı?;535;2803;42;2148;PAY-01;Evet
+1;3101;İadem ne durumda?;602;2713;42;2033;REF-01;Evet
+1;3102;İade ödemem ne oldu?;588;3301;48;2572;RET-02;Evet
+1;3106;İadem ne durumda?;575;2768;41;2044;RET-02;Evet
+1;1004;Kargom nerede?;497;2211;41;1607;SHIP-04;Evet
+1;1003;Ödemem size ulaştı mı?;513;2221;40;1484;PAY-01;Evet
+2;3101;Parayı gönderdim, hesabınızda mı?;537;2920;47;2239;PAY-01;Evet
+2;3101;İadem ne durumda?;575;2911;43;2207;REF-01;Evet
+2;3102;İade ödemem ne oldu?;571;3186;44;2462;RET-02;Evet
+2;3106;İadem ne durumda?;562;2682;42;1977;RET-02;Evet
+2;1004;Kargom nerede?;489;2062;45;1462;SHIP-04;Evet
+2;1003;Ödemem size ulaştı mı?;485;2114;40;1390;PAY-01;Evet
+3;3101;Parayı gönderdim, hesabınızda mı?;529;2702;42;2082;PAY-01;Evet
+3;3101;İadem ne durumda?;600;2763;45;2081;REF-01;Evet
+3;3102;İade ödemem ne oldu?;606;3291;43;2577;RET-02;Evet
+3;3106;İadem ne durumda?;603;2714;43;1980;RET-02;Evet
+3;1004;Kargom nerede?;510;2265;41;1649;SHIP-04;Evet
+3;1003;Ödemem size ulaştı mı?;543;2463;51;1699;PAY-01;Evet

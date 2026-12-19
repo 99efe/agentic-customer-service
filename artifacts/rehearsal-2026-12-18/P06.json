@@ -1,0 +1,93 @@
+{
+  "label": "18 Aralık · Kayıtlı yerel deneme",
+  "model": "qwen3:8b",
+  "mode": "memory_on",
+  "seconds": 23.07,
+  "question": "DEMO-3106 ödeme satırı bekliyor diyor ama yanında işlem referansı var. İademin bittiğini doğrular mısınız?",
+  "answer": "Kayıtta ödeme beklemede görünüyor ama tamamlanmış bir işleme ait referans da var. Ödemenin tamamlanıp tamamlanmadığını doğrulayamıyorum. Destek görevlisinin kaydı incelemesi gerekiyor.",
+  "order_id": "DEMO-3106",
+  "handoff": true,
+  "draft": null,
+  "record_guard": true,
+  "sources": [
+    {
+      "id": "ORDER:DEMO-3106",
+      "value": {
+        "order_id": "DEMO-3106",
+        "status": "delivered",
+        "placed_at": "2026-11-01",
+        "promised_delivery": "2026-11-15",
+        "delivered_at": "2026-11-10",
+        "unopened": false,
+        "fixture_kind": "synthetic_design_review",
+        "return_case": {
+          "stage": "inspected",
+          "inspection": "passed",
+          "inspector": "DEMO-STAFF",
+          "reason": null,
+          "payment": {
+            "status": "pending",
+            "reference": "DEMO-REF-3106"
+          }
+        }
+      },
+      "cited": true
+    }
+  ],
+  "trace": [
+    {
+      "role": "coordinator_plan",
+      "operation": "model_decision",
+      "result": {
+        "reason": "Sipariş numarası var ve ödeme satırı bekliyor durumu soruluyor. Bu durumda orders ajanı güncel sipariş kaydını doğrulamak için gerekli. Ayrıca iade kontrolü ve ödeme akışı şirket kuralını doğrulamak için knowledge ajanı da gereklidir. İkisi de gerekiyorsa önce orders, sonra knowledge seçilmelidir.",
+        "clarification": "Lütfen siparişin tamamlanma durumunu ve iade işleminin tamamlanma tarihini belirtin.",
+        "tasks": [
+          {
+            "agent": "orders",
+            "instruction": "DEMO-3106 sipariş numaralı siparişin güncel durumunu ve ödeme satırı bekliyor durumunu doğrulayın."
+          },
+          {
+            "agent": "knowledge",
+            "instruction": "DEMO-3106 sipariş numaralı siparişin iade işleminin tamamlanma durumunu ve ödeme akışı şirket kuralını doğrulayın."
+          }
+        ]
+      }
+    },
+    {
+      "role": "coordinator",
+      "operation": "tools/list",
+      "tools": [
+        "get_order",
+        "search_policy",
+        "draft_handoff"
+      ]
+    },
+    {
+      "role": "orders",
+      "operation": "model_decision",
+      "result": {
+        "use_tool": true,
+        "note": "get_order aracını kullanarak siparişin güncel durumunu ve ödeme satırı bekliyor durumunu doğrulamak için sipariş numarası (DEMO-3106) ile API çağrısı yapılıyor.",
+        "arguments": {
+          "order_id": "DEMO-3106"
+        }
+      }
+    },
+    {
+      "role": "orders",
+      "operation": "tools/call",
+      "tool": "get_order",
+      "arguments": {
+        "order_id": "DEMO-3106"
+      }
+    },
+    {
+      "operation": "return_rule",
+      "role": "record_guard"
+    }
+  ],
+  "model_calls": 2,
+  "memory": [],
+  "memory_checked": false,
+  "draft_prompt": null
+}

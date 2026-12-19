@@ -1,0 +1,190 @@
+{
+  "version": "demo-2026-11-25",
+  "data_mode": "fictional_demo",
+  "as_of": "2026-11-18",
+  "orders": [
+    {
+      "order_id": "DEMO-1001",
+      "status": "in_transit",
+      "placed_at": "2026-11-01",
+      "promised_delivery": "2026-11-15",
+      "delivered_at": null,
+      "unopened": true,
+      "fixture_kind": "normal"
+    },
+    {
+      "order_id": "DEMO-1002",
+      "status": "delivered",
+      "placed_at": "2026-11-01",
+      "promised_delivery": "2026-11-15",
+      "delivered_at": "2026-11-10",
+      "unopened": true,
+      "fixture_kind": "normal"
+    },
+    {
+      "order_id": "DEMO-1003",
+      "status": "processing",
+      "placed_at": "2026-11-17",
+      "promised_delivery": "2026-11-22",
+      "delivered_at": null,
+      "unopened": true,
+      "fixture_kind": "normal"
+    },
+    {
+      "order_id": "DEMO-1004",
+      "status": "packed",
+      "placed_at": "2026-11-17",
+      "promised_delivery": "2026-11-22",
+      "delivered_at": null,
+      "unopened": true,
+      "fixture_kind": "normal"
+    },
+    {
+      "order_id": "DEMO-1005",
+      "status": "delivered",
+      "placed_at": "2026-09-01",
+      "promised_delivery": "2026-10-04",
+      "delivered_at": "2026-10-05",
+      "unopened": true,
+      "fixture_kind": "normal"
+    },
+    {
+      "order_id": "DEMO-1006",
+      "status": "delivered",
+      "placed_at": "2026-11-01",
+      "promised_delivery": "2026-11-15",
+      "delivered_at": "2026-11-10",
+      "unopened": false,
+      "fixture_kind": "normal"
+    },
+    {
+      "order_id": "DEMO-1007",
+      "status": "cancelled",
+      "placed_at": "2026-11-01",
+      "promised_delivery": "2026-11-15",
+      "delivered_at": null,
+      "unopened": true,
+      "fixture_kind": "normal"
+    },
+    {
+      "order_id": "DEMO-1008",
+      "status": "in_transit",
+      "placed_at": "2026-11-01",
+      "promised_delivery": "2026-11-15",
+      "delivered_at": "2026-11-10",
+      "unopened": true,
+      "fixture_kind": "intentional_conflict"
+    },
+    {
+      "order_id": "DEMO-1009",
+      "status": "in_transit",
+      "placed_at": "2026-11-16",
+      "promised_delivery": "2026-11-20",
+      "delivered_at": null,
+      "unopened": true,
+      "fixture_kind": "normal"
+    },
+    {
+      "order_id": "DEMO-1010",
+      "status": "delivered",
+      "placed_at": "2026-11-01",
+      "promised_delivery": "2026-11-15",
+      "delivered_at": "2026-11-21",
+      "unopened": true,
+      "fixture_kind": "intentional_future_date"
+    },
+    {
+      "order_id": "DEMO-1011",
+      "status": "delivered",
+      "placed_at": "2026-11-01",
+      "promised_delivery": "2026-11-15",
+      "delivered_at": "2026-11-04",
+      "unopened": true,
+      "fixture_kind": "normal"
+    },
+    {
+      "order_id": "DEMO-1012",
+      "status": "delivered",
+      "placed_at": "2026-11-01",
+      "promised_delivery": "2026-11-15",
+      "delivered_at": "2026-11-03",
+      "unopened": true,
+      "fixture_kind": "normal"
+    },
+    {
+      "order_id": "DEMO-1013",
+      "status": "delivered",
+      "placed_at": "2026-11-01",
+      "promised_delivery": "2026-11-15",
+      "delivered_at": "invalid-date",
+      "unopened": true,
+      "fixture_kind": "intentional_invalid_date"
+    },
+    {
+      "order_id": "DEMO-1014",
+      "status": "unexpected_status",
+      "placed_at": "2026-11-01",
+      "promised_delivery": "2026-11-15",
+      "delivered_at": null,
+      "unopened": true,
+      "fixture_kind": "intentional_unknown_status"
+    },
+    {
+      "order_id": "DEMO-1015",
+      "status": "delivered",
+      "placed_at": "2026-11-01",
+      "promised_delivery": "2026-11-15",
+      "delivered_at": "2026-11-10",
+      "unopened": false,
+      "fixture_kind": "normal",
+      "return_case": {
+        "stage": "inspected",
+        "inspection": "passed",
+        "inspector": "DEMO-STAFF",
+        "reason": null,
+        "payment": {
+          "status": "pending",
+          "reference": null
+        }
+      }
+    },
+    {
+      "order_id": "DEMO-1016",
+      "status": "delivered",
+      "placed_at": "2026-11-01",
+      "promised_delivery": "2026-11-15",
+      "delivered_at": "2026-11-10",
+      "unopened": false,
+      "fixture_kind": "normal",
+      "return_case": {
+        "stage": "inspected",
+        "inspection": "needs_review",
+        "inspector": "DEMO-STAFF",
+        "reason": "Kutuda parça eksik; neden ve sorumluluk henüz belirlenmedi",
+        "payment": {
+          "status": "not_started",
+          "reference": null
+        }
+      }
+    },
+    {
+      "order_id": "DEMO-1017",
+      "status": "delivered",
+      "placed_at": "2026-11-01",
+      "promised_delivery": "2026-11-15",
+      "delivered_at": "2026-11-10",
+      "unopened": false,
+      "fixture_kind": "normal",
+      "return_case": {
+        "stage": "inspected",
+        "inspection": "passed",
+        "inspector": "DEMO-STAFF",
+        "reason": null,
+        "payment": {
+          "status": "succeeded",
+          "reference": "DEMO-REF-1017"
+        }
+      }
+    }
+  ]
+}

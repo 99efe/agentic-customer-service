@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Siparişlerim · Yardım merkezi</title>
+  <link rel="stylesheet" href="/customer.css">
+  <script src="/customer.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap masthead">
+      <div class="brand">
+        <svg width="33" height="33" viewBox="0 0 36 36" aria-hidden="true">
+          <path fill="#a7f2c9" d="M2 12A10 10 0 0 1 12 2h20v12a10 10 0 0 1-10 10h-6L6 32v-9a6 6 0 0 1-4-6Z"/>
+          <path d="M11 13h12m-12 0 4-4m-4 4 4 4" stroke="#0d3035" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+        </svg>Yardım merkezi
+      </div>
+      <span class="scope">Ödeme &nbsp; / &nbsp; Teslimat &nbsp; / &nbsp; İade</span>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="customer" aria-label="Müşteri sohbeti">
+      <aside class="card">
+        <div class="catalog-head"><h2>Siparişlerim</h2><small>Yardım almak için bir sipariş seçin.</small></div>
+        <div id="catalog" aria-label="Sipariş seçin"></div>
+      </aside>
+      <div class="card conversation">
+        <header>
+          <div class="chat-avatar" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 13v-2a9 9 0 0118 0v5q0 5-8 5"/><rect x="3" y="10" width="5" height="8" rx="2"/><rect x="16" y="10" width="5" height="8" rx="2"/></svg>
+          </div>
+          <div><h1 id="chat-title">Alışveriş asistanı</h1><small id="chat-state" role="status">Bağlanıyor…</small></div>
+          <button class="secondary" id="reset" disabled>Yeni sohbet</button>
+        </header>
+        <div id="history" role="log" aria-live="polite"></div>
+        <div class="composer">
+          <div id="suggestions" aria-label="Örnek sorular"></div>
+          <form id="chat-form" autocomplete="off">
+            <input id="q" aria-label="Mesaj" maxlength="400" placeholder="Sipariş numaranızı ve sorunuzu yazın…" disabled required>
+            <button id="send" aria-label="Gönder" disabled>Gönder <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="m3 3 18 9-18 9 3-9zM6 12h15"/></svg></button>
+          </form>
+          <small>Güvenliğiniz için kart bilgilerinizi ve şifrenizi paylaşmayın.</small>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

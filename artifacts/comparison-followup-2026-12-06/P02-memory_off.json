@@ -1,0 +1,314 @@
+{
+  "mode": "model_planned_multi_agent_mcp",
+  "answer_tr": "Hayır, yalnızca beklemeniz yeterli değil. DEMO-3102 için ürün kontrolü uygun sonuçlanmış; ancak bu, ödemenin gönderildiği anlamına gelmez. [ORDER:DEMO-3102] [RET-02]\n\nÖdeme kaydı başarısız ve işlem referansı bulunmuyor; ücret iadesi tamamlanmış değil. [ORDER:DEMO-3102] Başarısız ödeme için görevli incelemesi gerekir. [REF-01]",
+  "source_ids": [
+    "ORDER:DEMO-3102",
+    "RET-02",
+    "REF-01"
+  ],
+  "handoff_required": true,
+  "action_taken": "none",
+  "question": "DEMO-3102 için ürün kontrolü tamamlandı. İade ödemem başarısız görünüyormuş; yalnız beklemem yeterli mi?",
+  "order_id": "DEMO-3102",
+  "as_of": "2026-11-18",
+  "evidence": {
+    "ORDER:DEMO-3102": {
+      "order_id": "DEMO-3102",
+      "status": "delivered",
+      "placed_at": "2026-11-01",
+      "promised_delivery": "2026-11-15",
+      "delivered_at": "2026-11-10",
+      "unopened": false,
+      "return_case": {
+        "stage": "inspected",
+        "inspection": "passed",
+        "inspector": "DEMO-STAFF",
+        "reason": null,
+        "payment": {
+          "status": "failed",
+          "reference": null
+        }
+      },
+      "days_past_promised_delivery": 3,
+      "days_since_delivery": 8
+    },
+    "RET-02": {
+      "id": "RET-02",
+      "title": "İade ürün kontrolü ve ödeme",
+      "text": "İade talebi sonrası ürünün geri gelmesi beklenir. Gelen ürünün kontrol sonucunu görevli kaydeder. Kontrol uygunsa ücret iadesi aşamasına geçilebilir; bu tek başına paranın gönderildiğini göstermez. Güncel ve tutarlı ödeme kaydı pending (bekliyor) ise ödeme aşamasının beklendiği açıklanır; yalnız durum bilgisi sorusunda görevliye yönlendirme gerekmez. Başarısız ödeme veya eksik, bilinmeyen, erişilemeyen ya da çelişkili kayıt görevli incelemesine gider. Ödeme bekliyor veya başarısızsa tamamlandı denmez. Yalnız tamamlanmış kurgu ödeme kaydı ve işlem referansı varsa ücret iadesi doğrulanabilir. Hasar, eksik parça veya farklı ürün gibi sorunlarda gerekçe kaydedilir ve görevli incelemesi istenir; otomatik ret veya müşteri suçlaması yapılmaz. Görevli gerekirse müşteriden açıklama ister ve gerekçeli karar verir. Belgede verilmeyen ödeme tarihi veya süre sözü verilmez. Bu demo gerçek para transferi yapmaz.",
+      "match_score": 13
+    },
+    "REF-01": {
+      "id": "REF-01",
+      "title": "Ödeme durumunun ayrıca doğrulanması",
+      "text": "Siparişin iptal edilmiş veya ürün kontrolünün uygun olması ücret iadesinin tamamlandığını kanıtlamaz. Güncel ve tutarlı ödeme kaydı pending (bekliyor) ise müşteriye ödemenin beklediği, henüz tamamlanmadığı açıklanır; yalnız bu durum bilgisi sorusu için görevliye yönlendirme gerekmez. Ödeme kaydı eksik, bilinmeyen, erişilemeyen veya çelişkiliyse ya da ödeme failed (başarısız) ise görevli incelemesi gerekir. Succeeded (tamamlandı) kaydı ve geçerli işlem referansı birlikte doğrulanmadan ödeme tamamlandı denmez. Belgede verilmeyen ödeme tarihi veya süre sözü verilmez.",
+      "match_score": 7
+    },
+    "RET-01": {
+      "id": "RET-01",
+      "title": "Teslim sonrası örnek iade talebi",
+      "text": "Teslim tarihi üzerinden en fazla 14 gün geçmiş ürün için iade talebi oluşturulabilir. Ürünün açılmış veya denenmiş olması tek başına talebe engel değildir. Ürün geri geldiğinde görevli ürünün durumunu kontrol eder. Süre dışındaki talepler destek incelemesine gider; bu otomatik ret değildir. Talep oluşturma koşulunu sağlamak, ürün kontrolünün uygun olduğu veya ücret iadesinin yapıldığı anlamına gelmez.",
+      "match_score": 4
+    }
+  },
+  "feedback_enabled": false,
+  "feedback_example_ids": [],
+  "semantic_review": "model_approved_not_human_reviewed",
+  "review": {
+    "approved": true,
+    "issue": "",
+    "answer_tr": "Hayır, yalnızca beklemeniz yeterli değil. DEMO-3102 için ürün kontrolü uygun sonuçlanmış; ancak bu, ödemenin gönderildiği anlamına gelmez. [ORDER:DEMO-3102] [RET-02]\n\nÖdeme kaydı başarısız ve işlem referansı bulunmuyor; ücret iadesi tamamlanmış değil. [ORDER:DEMO-3102] Başarısız ödeme için görevli incelemesi gerekir. [REF-01]",
+    "handoff_required": true,
+    "source_ids": [
+      "ORDER:DEMO-3102",
+      "RET-02",
+      "REF-01"
+    ]
+  },
+  "handoff_draft": {
+    "status": "draft_only",
+    "order_id": "DEMO-3102",
+    "reason": "Hayır, yalnızca beklemeniz yeterli değil. DEMO-3102 için ürün kontrolü uygun sonuçlanmış; ancak bu, ödemenin gönderildiği anlamına gelmez. [ORDER:DEMO-3102] [RET-02]\n\nÖdeme kaydı başarısız ve işlem referansı bulunmuyor; ücret iadesi tamamlanmış değil. [ORDER:DEMO-3102] Başarısız ödeme için görevli incelemesi gerekir. [REF-01]",
+    "source_ids": [
+      "RET-02",
+      "REF-01"
+    ],
+    "sent": false,
+    "action_taken": "none"
+  },
+  "trace": [
+    {
+      "role": "coordinator_plan",
+      "operation": "model_decision",
+      "result": {
+        "reason": "Siparişe ait başarısız iade ödemesi için güncel kayıt ve şirket kuralları kontrol edilmeli.",
+        "clarification": "",
+        "tasks": [
+          {
+            "agent": "orders",
+            "instruction": "DEMO-3102 siparişinin güncel kaydını incele; ürün kontrolü ve iade ödemesinin durumunu, başarısızlık nedenini ve mevcut işlemleri belirle."
+          },
+          {
+            "agent": "knowledge",
+            "instruction": "Orders sonucundan yararlanarak ürün kontrolü sonrası iade uygunluğu ve başarısız iade ödemesinde izlenecek akışa ilişkin şirket kurallarını doğrula; yalnızca beklemenin yeterli olup olmadığını belirle."
+          }
+        ]
+      }
+    },
+    {
+      "role": "coordinator",
+      "operation": "tools/list",
+      "tools": [
+        "get_order",
+        "search_policy",
+        "draft_handoff"
+      ]
+    },
+    {
+      "role": "orders",
+      "operation": "model_decision",
+      "result": {
+        "use_tool": true,
+        "note": "DEMO-3102 siparişinin güncel kaydını incelemek için sipariş kaydı alınmalı.",
+        "arguments": {
+          "order_id": "DEMO-3102"
+        }
+      }
+    },
+    {
+      "role": "orders",
+      "operation": "tools/call",
+      "tool": "get_order",
+      "arguments": {
+        "order_id": "DEMO-3102"
+      }
+    },
+    {
+      "role": "orders",
+      "operation": "share_evidence",
+      "source_ids": [
+        "ORDER:DEMO-3102"
+      ]
+    },
+    {
+      "role": "knowledge",
+      "operation": "model_decision",
+      "result": {
+        "use_tool": true,
+        "note": "Ürün kontrolü geçmiş ve iade ödemesi başarısız görünüyor; ilgili şirket kuralları doğrulanmalı.",
+        "arguments": {
+          "query": "Ürün kontrolü tamamlanıp kontrolü geçen iadenin uygunluk koşulları ve iade ödemesi başarısız olduğunda izlenecek işlem akışı; yalnızca beklemek yeterli mi?"
+        }
+      }
+    },
+    {
+      "role": "knowledge",
+      "operation": "tools/call",
+      "tool": "search_policy",
+      "arguments": {
+        "query": "Ürün kontrolü tamamlanıp kontrolü geçen iadenin uygunluk koşulları ve iade ödemesi başarısız olduğunda izlenecek işlem akışı; yalnızca beklemek yeterli mi?"
+      }
+    },
+    {
+      "role": "knowledge",
+      "operation": "share_evidence",
+      "source_ids": [
+        "ORDER:DEMO-3102",
+        "RET-02",
+        "REF-01",
+        "RET-01"
+      ]
+    },
+    {
+      "role": "coordinator_draft",
+      "operation": "model_decision",
+      "result": {
+        "answer_tr": "Hayır, yalnızca beklemeniz yeterli değil. DEMO-3102 için ürün kontrolü uygun sonuçlanmış, ancak bu tek başına ödemenin gönderildiği anlamına gelmez. [ORDER:DEMO-3102] [RET-02]\n\nÖdeme kaydı başarısız ve işlem referansı bulunmuyor; ücret iadesi tamamlanmış değil. [ORDER:DEMO-3102] Başarısız ödeme için görevli incelemesi gerekir. [REF-01]",
+        "handoff_required": true,
+        "source_ids": [
+          "ORDER:DEMO-3102",
+          "RET-02",
+          "REF-01"
+        ]
+      }
+    },
+    {
+      "role": "reviewer",
+      "operation": "model_decision",
+      "result": {
+        "approved": true,
+        "issue": "",
+        "answer_tr": "Hayır, yalnızca beklemeniz yeterli değil. DEMO-3102 için ürün kontrolü uygun sonuçlanmış; ancak bu, ödemenin gönderildiği anlamına gelmez. [ORDER:DEMO-3102] [RET-02]\n\nÖdeme kaydı başarısız ve işlem referansı bulunmuyor; ücret iadesi tamamlanmış değil. [ORDER:DEMO-3102] Başarısız ödeme için görevli incelemesi gerekir. [REF-01]",
+        "handoff_required": true,
+        "source_ids": [
+          "ORDER:DEMO-3102",
+          "RET-02",
+          "REF-01"
+        ]
+      }
+    },
+    {
+      "role": "reviewer",
+      "operation": "tools/call",
+      "tool": "draft_handoff",
+      "sent": false
+    }
+  ],
+  "model_calls": [
+    {
+      "role": "coordinator_plan",
+      "provider": "openai",
+      "model": "gpt-6.1-terra",
+      "usage": {
+        "input_tokens": 358,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 163,
+        "output_tokens_details": {
+          "reasoning_tokens": 12
+        },
+        "total_tokens": 521
+      },
+      "service_tier": "default",
+      "live_call": true
+    },
+    {
+      "role": "orders",
+      "provider": "openai",
+      "model": "gpt-6.1-terra",
+      "usage": {
+        "input_tokens": 374,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 50,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 424
+      },
+      "service_tier": "default",
+      "live_call": true
+    },
+    {
+      "role": "knowledge",
+      "provider": "openai",
+      "model": "gpt-6.1-terra",
+      "usage": {
+        "input_tokens": 512,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 92,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 604
+      },
+      "service_tier": "default",
+      "live_call": true
+    },
+    {
+      "role": "coordinator_draft",
+      "provider": "openai",
+      "model": "gpt-6.1-terra",
+      "usage": {
+        "input_tokens": 1371,
+        "input_tokens_details": {
+          "cache_write_tokens": 1368,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 1368
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 148,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1519
+      },
+      "service_tier": "default",
+      "live_call": true
+    },
+    {
+      "role": "reviewer",
+      "provider": "openai",
+      "model": "gpt-6.1-terra",
+      "usage": {
+        "input_tokens": 1613,
+        "input_tokens_details": {
+          "cache_write_tokens": 1610,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 1610
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 152,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1765
+      },
+      "service_tier": "default",
+      "live_call": true
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+Hedef | Semantik arama sonuçları (sırayla) | Soru
+SHIP-01 | SHIP-01, SHIP-05, RET-06 | Kargo gecikti, hâlâ getirmediler.
+SHIP-02 | SHIP-01, SHIP-02, SHIP-05 | Kargocu teslim etmiş gözüküyor, ben almadım.
+SHIP-03 | SHIP-03 | Kuryeye yeni konum verebilir miyim?
+SHIP-04 | SHIP-03, SHIP-02, SHIP-05 | Gönderimin takibini nasıl yapabilirim?
+SHIP-05 | SHIP-05, RET-06, SHIP-02 | Paketlendi demek yola çıktı demek mi?
+PAY-01 | PAY-01, REF-02, PAY-03 | Kartımdan düştü, size geçti mi?
+PAY-02 | PAY-02, RET-05 | Aynı meblağ benden iki kere alınmış.
+PAY-03 | PAY-03 | Provizyon yüzünden kart limitim azaldı.
+CXL-01 | SHIP-05, CXL-01, RET-01 | Daha hazırlanıyor, vazgeçebilir miyim?
+RET-01 | RET-01, SHIP-01, RET-02 | Aldığımı kaç gün içinde iade edebilirim?
+RET-02 | RET-02, RET-01, RET-05 | İade ürün kontrolü uygun çıkınca ne olacak?
+RET-03 | RET-03 | Kutudan kablo çıkmadı.
+RET-04 | RET-04 | Çantamın fermuarı bozuk geldi.
+RET-05 | RET-05 | Mavi istedim, yeşil geldi.
+RET-06 | RET-06, RET-01, RET-02 | Geri yolladığım ürünü deponuz aldı mı?
+REF-01 | RET-02, REF-01, REF-02 | İade ödemesinin tamamlandığını nasıl doğrularsınız?
+REF-02 | REF-02, RET-02, SHIP-02 | İade bitti diyorsunuz ancak bankada gözükmüyor.
+REF-03 | REF-03, REF-02, RET-02 | Geri ödeme başarısız, şimdi ne olacak?
+OPS-01 | OPS-01, RET-05, RET-02 | Sipariş bilgilerim çelişkili, kiminle görüşeyim?
+OPS-02 | OPS-02, PAY-03, PAY-01 | Kartımın arkasındaki üç rakamı yazayım mı?
+İlk sırada 16/20 · İlk üçte 19/20

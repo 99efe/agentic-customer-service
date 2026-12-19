@@ -1,0 +1,5 @@
+ÖRNEK ŞİRKET POLİTİKASI - KURGU VERİ
+Sürüm: demo-2026-11-18
+OPS-01: Eksik bilgi ve insana devir
+
+Eksik veya çelişkili sipariş bilgisi, erişilemeyen sistem ya da belgelerin kapsamadığı soru için durum uydurulmaz. Eksik bilgi belirtilir; destek görevlisine devir gerekçesi verilir.

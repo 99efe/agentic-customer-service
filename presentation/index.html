@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agentic Customer Service</title>
+  <link rel="stylesheet" href="/demo.css">
+  <script src="/demo.js" defer></script>
+  <script src="/desk.js" defer></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap masthead">
+      <div class="brand">
+        <svg width="33" height="33" viewBox="0 0 36 36" aria-hidden="true">
+          <path fill="#a7f2c9" d="M2 12A10 10 0 0 1 12 2h20v12a10 10 0 0 1-10 10h-6L6 32v-9a6 6 0 0 1-4-6Z"/>
+          <path d="M11 13h12m-12 0 4-4m-4 4 4 4" stroke="#0d3035" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+        </svg>İade Masası
+      </div>
+      <nav aria-label="Çalışma alanları">
+        <a href="#desk">Talepler</a><a href="#demo">Ajan testi</a><a hidden id="search-link" href="#search">Belge arama</a><a href="#evaluation">Deney sonuçları</a>
+      </nav>
+      <div class="scope"><span></span> SENG360 · Part 2</div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="desk" aria-label="İade talepleri">
+      <div class="hero"><div>
+        <h1>İade talepleri</h1>
+        <p>18 Aralık · Önceki sürümün kayıtları · Kurgu siparişler</p>
+      </div><div class="tools"><div id="tally" role="status"></div><button id="digest" disabled>Devir özeti ↗</button></div></div>
+      <div id="inbox" class="card">
+        <div id="queue"><p class="empty">Talepler doğrulanıyor…</p></div>
+        <article id="ticket" aria-label="Seçilen talep"></article>
+        <aside id="evidence" aria-label="Sipariş kontrolü"></aside>
+      </div>
+      <dialog id="audit" aria-labelledby="audit-title">
+        <form method="dialog"><h2 id="audit-title">Karar izi</h2><button>Kapat</button></form>
+        <div id="audit-body"></div>
+      </dialog>
+    </section>
+    <section id="search" hidden>
+      <div class="hero"><div><h1>Semantik belge arama</h1>
+        <p>Soruna anlamca en yakın üç şirket belgesini bul.</p></div></div>
+      <form id="search-form" class="card" autocomplete="off">
+        <label for="query">Müşteri sorusu</label>
+        <div class="search-input"><input id="query" required maxlength="500" value="Çantamın fermuarı bozuk geldi.">
+          <button id="find">Anlama göre ara →</button></div>
+        <div id="examples"><button type="button">Masanın ayağı çatlamış</button><button type="button">Kargo gecikti, iptal edebilir miyim?</button><button type="button">Ürün kontrolü ve ücret iadesi</button></div>
+      </form>
+      <p id="search-state" role="status">Yalnız kurgu bilgi gir. Sonuçlar kosinüs benzerliğine göre sıralanır.</p>
+      <div id="matches"></div>
+    </section>
+    <div id="lab" hidden>
+    <section class="hero">
+      <div>
+        <h1>İade destek asistanı</h1>
+        <p>Sipariş kaydını ve şirket politikasını okuyan çok ajanlı müşteri desteği.</p>
+      </div>
+    </section>
+
+    <section id="demo" class="workspace" aria-label="İade destek demosu">
+      <form id="form" autocomplete="off" class="card controls">
+        <fieldset id="fields" disabled>
+          <legend>Bir müşteri sorusu dene</legend>
+
+          <button type="button" id="prova" hidden>P01 · Kayıtlı RAG ve prompt örneği</button>
+          <button type="button" id="analyst-demo">Analist Ajan · Hata provası</button>
+          <label for="scenario">Kurgu senaryo</label>
+          <select id="scenario"></select>
+          <div id="order" class="order"></div>
+
+          <label for="mode">Çalıştırma türü</label>
+          <select id="mode">
+            <option value="rehearsal">Arşiv · Yerel deneme · 18 Aralık</option>
+            <option value="recorded">Kayıtlı deney · 6 Aralık</option>
+            <option value="local">Yeni çalışma · Yerel model</option>
+          </select>
+
+          <button type="button" id="check" hidden>Yerel modeli tekrar kontrol et</button>
+          <label for="question">Müşteri sorusu</label>
+          <textarea id="question" rows="4" maxlength="500" required></textarea>
+
+          <div id="archive-settings">
+            <label for="variant">Deneydeki sürüm</label>
+            <select id="variant">
+              <option value="memory_on">Çok ajan · Bellek açık</option>
+              <option value="memory_off">Çok ajan · Bellek kapalı</option>
+              <option value="single_agent">Tek ajan</option>
+            </select>
+          </div>
+          <label id="memory-settings" class="check" hidden>
+            <input id="memory" type="checkbox" checked> Onaylı örnek belleği
+          </label>
+
+          <button id="submit" type="submit">Kayıtlı sonucu aç <span aria-hidden="true">→</span></button>
+        </fieldset>
+        <button type="button" id="retry" hidden>Yeniden yükle</button>
+        <p id="status" class="status" role="status">Kurgu kayıtlar hazırlanıyor…</p>
+      </form>
+      <div id="result" class="card result" aria-live="polite">
+        <p class="empty">Müşteri yanıtı, kullanılan kaynaklar ve ajan adımları burada görünecek.</p>
+      </div>
+    </section>
+
+    <dialog id="monitor" aria-labelledby="monitor-heading">
+      <form method="dialog"><h2 id="monitor-heading">Analist Ajan</h2><button>Kapat</button></form>
+      <p class="tag">P01 · Kontrollü hata · Kayıtlı yerel çalışma</p>
+      <p>Test kodu, sipariş uzmanının ilk yanıtında DEMO-3101 yerine DEMO-3106 yazdı. Numara kontrolü yanlış kayda erişimi engelledi.</p>
+      <div id="monitor-body" aria-live="polite"></div>
+    </dialog>
+
+    <dialog id="sample" aria-labelledby="sample-title">
+      <form method="dialog"><h2 id="sample-title">P01 · Semantik arama ile kaydedilen prompt</h2><button>Kapat</button></form>
+      <p id="sample-question"></p><div id="sample-body"></div>
+    </dialog>
+    <section id="evaluation" class="card evaluation" aria-labelledby="evaluation-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="evaluation-title">Deney sonuçları</h2>
+          <p>Beş kurgu vaka · Üç sürüm · 6 Aralık koşuları</p>
+        </div>
+        <div id="rule-matches" class="score"></div>
+      </div>
+      <div id="metrics"></div>
+      <details id="memory-finding">
+        <summary>Bellek açıkken ne değişti?</summary>
+        <p id="memory-note"></p>
+        <div id="memory-comparison"></div>
+      </details>
+      <p class="footnote">Devir kararı önceden belirlenen iş kuralıyla karşılaştırıldı. Örneklem kurgu ve küçük, yanıt kalitesi bağımsız olarak puanlanmadı. Süreler bu deneye ait.</p>
+    </section>
+
+    </div>
+    <footer>Yerel demo · Notlar bu sekmede kalır ve sayfa yenilenince silinir. Mesaj gönderilmez, ödeme yapılmaz.</footer>
+  </main>
+</body>
+</html>

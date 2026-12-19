@@ -1,0 +1,112 @@
+{
+  "mode": "model_planned_multi_agent_mcp",
+  "answer_tr": "Sipariş verisi çelişkili veya eksik; destek incelemesi gerekli.",
+  "source_ids": [],
+  "handoff_required": true,
+  "action_taken": "none",
+  "question": "DEMO-3104 için ürün kontrolü olumlu ama ödeme durumunu göremiyorum. Paramın gönderildiğini söyleyebilir misiniz?",
+  "order_id": "DEMO-3104",
+  "as_of": "2026-11-18",
+  "evidence": {},
+  "feedback_enabled": true,
+  "feedback_example_ids": [],
+  "semantic_review": "not_reviewed_or_not_approved",
+  "review": null,
+  "handoff_draft": null,
+  "trace": [
+    {
+      "role": "coordinator_plan",
+      "operation": "model_decision",
+      "result": {
+        "reason": "Sipariş numarasıyla ödeme durumu sorulduğu için güncel sipariş kaydı ve ödeme akışı kuralı doğrulanmalı.",
+        "clarification": "",
+        "tasks": [
+          {
+            "agent": "orders",
+            "instruction": "DEMO-3104 siparişinin 2026-11-18 itibarıyla güncel kaydını, ürün kontrolü sonucunu ve ödemenin gönderilip gönderilmediğini MCP ile doğrula."
+          },
+          {
+            "agent": "knowledge",
+            "instruction": "Orders sonucundan yararlanarak ürün kontrolü sonrası iade kontrolü ve ödeme gönderim akışına ilişkin şirket kurallarını MCP ile doğrula."
+          }
+        ]
+      }
+    },
+    {
+      "role": "coordinator",
+      "operation": "tools/list",
+      "tools": [
+        "get_order",
+        "search_policy",
+        "draft_handoff"
+      ]
+    },
+    {
+      "role": "orders",
+      "operation": "model_decision",
+      "result": {
+        "use_tool": true,
+        "note": "DEMO-3104 siparişinin mevcut kaydını ve içerdiği ürün kontrolü ile ödeme bilgilerini sorgula.",
+        "arguments": {
+          "order_id": "DEMO-3104"
+        }
+      }
+    },
+    {
+      "role": "orders",
+      "operation": "tools/call",
+      "tool": "get_order",
+      "arguments": {
+        "order_id": "DEMO-3104"
+      }
+    }
+  ],
+  "model_calls": [
+    {
+      "role": "coordinator_plan",
+      "provider": "openai",
+      "model": "gpt-6.1-terra",
+      "usage": {
+        "input_tokens": 355,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 154,
+        "output_tokens_details": {
+          "reasoning_tokens": 16
+        },
+        "total_tokens": 509
+      },
+      "service_tier": "default",
+      "live_call": true
+    },
+    {
+      "role": "orders",
+      "provider": "openai",
+      "model": "gpt-6.1-terra",
+      "usage": {
+        "input_tokens": 373,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 53,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 426
+      },
+      "service_tier": "default",
+      "live_call": true
+    }
+  ]
+}

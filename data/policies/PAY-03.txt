@@ -1,0 +1,5 @@
+ÖRNEK ŞİRKET POLİTİKASI - KURGU VERİ
+Sürüm: demo-vector-1
+PAY-03: Kart provizyonu ve geçici bloke
+
+Bekleyen banka provizyonu kullanılabilir limiti düşürebilir. Bloke, kesin tahsilat anlamına gelmez. Mağaza kaydı doğrulanamıyorsa bir görevli incelemelidir.

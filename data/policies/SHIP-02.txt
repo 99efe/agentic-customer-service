@@ -1,0 +1,5 @@
+ÖRNEK ŞİRKET POLİTİKASI - KURGU VERİ
+Sürüm: demo-vector-1
+SHIP-02: Teslim edildi görünen kayıp paket
+
+Dağıtım kaydına rağmen paketi almadığını belirten müşteriye teslim alan kişi ve teslim kanıtı için taşıyıcı incelemesi önerilir. Yalnızca sistemdeki durum müşterinin paketi aldığını kanıtlamaz.

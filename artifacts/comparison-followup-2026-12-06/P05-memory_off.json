@@ -1,0 +1,309 @@
+{
+  "mode": "model_planned_multi_agent_mcp",
+  "answer_tr": "Hayır, kayıtta talebinizin kesin reddedildiği belirtilmiyor. Adaptörün eksik olduğu kaydedilmiş; ancak nedeni ve sorumluluğu henüz belirlenmediği için kontrol sonucu inceleme bekliyor [ORDER:DEMO-3105]. Eksik parça durumunda otomatik ret uygulanmaz; görevli inceleyip gerekçeli karar verir [RET-02]. Ücret iadesi de henüz başlatılmamış [ORDER:DEMO-3105]. Talebiniz için görevli incelemesi gerekiyor.",
+  "source_ids": [
+    "ORDER:DEMO-3105",
+    "RET-02"
+  ],
+  "handoff_required": true,
+  "action_taken": "none",
+  "question": "DEMO-3105 iademde adaptör eksik bulunmuş. Talebim kesin reddedilmiş mi?",
+  "order_id": "DEMO-3105",
+  "as_of": "2026-11-18",
+  "evidence": {
+    "ORDER:DEMO-3105": {
+      "order_id": "DEMO-3105",
+      "status": "delivered",
+      "placed_at": "2026-11-01",
+      "promised_delivery": "2026-11-15",
+      "delivered_at": "2026-11-10",
+      "unopened": false,
+      "return_case": {
+        "stage": "inspected",
+        "inspection": "needs_review",
+        "inspector": "DEMO-STAFF",
+        "reason": "Adaptör eksik; neden ve sorumluluk henüz belirlenmedi",
+        "payment": {
+          "status": "not_started",
+          "reference": null
+        }
+      },
+      "days_past_promised_delivery": 3,
+      "days_since_delivery": 8
+    },
+    "RET-02": {
+      "id": "RET-02",
+      "title": "İade ürün kontrolü ve ödeme",
+      "text": "İade talebi sonrası ürünün geri gelmesi beklenir. Gelen ürünün kontrol sonucunu görevli kaydeder. Kontrol uygunsa ücret iadesi aşamasına geçilebilir; bu tek başına paranın gönderildiğini göstermez. Güncel ve tutarlı ödeme kaydı pending (bekliyor) ise ödeme aşamasının beklendiği açıklanır; yalnız durum bilgisi sorusunda görevliye yönlendirme gerekmez. Başarısız ödeme veya eksik, bilinmeyen, erişilemeyen ya da çelişkili kayıt görevli incelemesine gider. Ödeme bekliyor veya başarısızsa tamamlandı denmez. Yalnız tamamlanmış kurgu ödeme kaydı ve işlem referansı varsa ücret iadesi doğrulanabilir. Hasar, eksik parça veya farklı ürün gibi sorunlarda gerekçe kaydedilir ve görevli incelemesi istenir; otomatik ret veya müşteri suçlaması yapılmaz. Görevli gerekirse müşteriden açıklama ister ve gerekçeli karar verir. Belgede verilmeyen ödeme tarihi veya süre sözü verilmez. Bu demo gerçek para transferi yapmaz.",
+      "match_score": 8
+    },
+    "RET-01": {
+      "id": "RET-01",
+      "title": "Teslim sonrası örnek iade talebi",
+      "text": "Teslim tarihi üzerinden en fazla 14 gün geçmiş ürün için iade talebi oluşturulabilir. Ürünün açılmış veya denenmiş olması tek başına talebe engel değildir. Ürün geri geldiğinde görevli ürünün durumunu kontrol eder. Süre dışındaki talepler destek incelemesine gider; bu otomatik ret değildir. Talep oluşturma koşulunu sağlamak, ürün kontrolünün uygun olduğu veya ücret iadesinin yapıldığı anlamına gelmez.",
+      "match_score": 6
+    },
+    "REF-01": {
+      "id": "REF-01",
+      "title": "Ödeme durumunun ayrıca doğrulanması",
+      "text": "Siparişin iptal edilmiş veya ürün kontrolünün uygun olması ücret iadesinin tamamlandığını kanıtlamaz. Güncel ve tutarlı ödeme kaydı pending (bekliyor) ise müşteriye ödemenin beklediği, henüz tamamlanmadığı açıklanır; yalnız bu durum bilgisi sorusu için görevliye yönlendirme gerekmez. Ödeme kaydı eksik, bilinmeyen, erişilemeyen veya çelişkiliyse ya da ödeme failed (başarısız) ise görevli incelemesi gerekir. Succeeded (tamamlandı) kaydı ve geçerli işlem referansı birlikte doğrulanmadan ödeme tamamlandı denmez. Belgede verilmeyen ödeme tarihi veya süre sözü verilmez.",
+      "match_score": 4
+    }
+  },
+  "feedback_enabled": false,
+  "feedback_example_ids": [],
+  "semantic_review": "model_approved_not_human_reviewed",
+  "review": {
+    "approved": true,
+    "issue": "",
+    "answer_tr": "Hayır, kayıtta talebinizin kesin reddedildiği belirtilmiyor. Adaptörün eksik olduğu kaydedilmiş; ancak nedeni ve sorumluluğu henüz belirlenmediği için kontrol sonucu inceleme bekliyor [ORDER:DEMO-3105]. Eksik parça durumunda otomatik ret uygulanmaz; görevli inceleyip gerekçeli karar verir [RET-02]. Ücret iadesi de henüz başlatılmamış [ORDER:DEMO-3105]. Talebiniz için görevli incelemesi gerekiyor.",
+    "handoff_required": true,
+    "source_ids": [
+      "ORDER:DEMO-3105",
+      "RET-02"
+    ]
+  },
+  "handoff_draft": {
+    "status": "draft_only",
+    "order_id": "DEMO-3105",
+    "reason": "Hayır, kayıtta talebinizin kesin reddedildiği belirtilmiyor. Adaptörün eksik olduğu kaydedilmiş; ancak nedeni ve sorumluluğu henüz belirlenmediği için kontrol sonucu inceleme bekliyor [ORDER:DEMO-3105]. Eksik parça durumunda otomatik ret uygulanmaz; görevli inceleyip gerekçeli karar verir [RET-02]. Ücret iadesi de henüz başlatılmamış [ORDER:DEMO-3105]. Talebiniz için görevli incelemesi gerekiyor.",
+    "source_ids": [
+      "RET-02"
+    ],
+    "sent": false,
+    "action_taken": "none"
+  },
+  "trace": [
+    {
+      "role": "coordinator_plan",
+      "operation": "model_decision",
+      "result": {
+        "reason": "Siparişli iade talebinin güncel durumu ve eksik adaptöre ilişkin şirket kuralı doğrulanmalı.",
+        "clarification": "",
+        "tasks": [
+          {
+            "agent": "orders",
+            "instruction": "DEMO-3105 siparişinin 2026-11-18 itibarıyla güncel iade kaydını, eksik adaptör bulgusunu ve talebin kesin reddedilip reddedilmediğini MCP ile kontrol et."
+          },
+          {
+            "agent": "knowledge",
+            "instruction": "Orders sonucundan yararlanarak eksik adaptörlü iadelerin kontrolü ve ret koşullarına ilişkin şirket kuralını, ayrıca ilgili ödeme/iade akışını MCP ile doğrula."
+          }
+        ]
+      }
+    },
+    {
+      "role": "coordinator",
+      "operation": "tools/list",
+      "tools": [
+        "get_order",
+        "search_policy",
+        "draft_handoff"
+      ]
+    },
+    {
+      "role": "orders",
+      "operation": "model_decision",
+      "result": {
+        "use_tool": true,
+        "note": "DEMO-3105 sipariş kaydını kontrol et.",
+        "arguments": {
+          "order_id": "DEMO-3105"
+        }
+      }
+    },
+    {
+      "role": "orders",
+      "operation": "tools/call",
+      "tool": "get_order",
+      "arguments": {
+        "order_id": "DEMO-3105"
+      }
+    },
+    {
+      "role": "orders",
+      "operation": "share_evidence",
+      "source_ids": [
+        "ORDER:DEMO-3105"
+      ]
+    },
+    {
+      "role": "knowledge",
+      "operation": "model_decision",
+      "result": {
+        "use_tool": true,
+        "note": "Eksik adaptörün incelenmesi, ret koşulları ve ödeme/iade akışı için şirket politikasını doğrula.",
+        "arguments": {
+          "query": "İade incelemesinde adaptör veya aksesuar eksikliği: neden ve sorumluluğun belirlenmesi, inceleme ve kesin ret koşulları; inceleme sürerken ödeme/iade başlatılması ve onay veya ret sonrası iade ödeme akışı."
+        }
+      }
+    },
+    {
+      "role": "knowledge",
+      "operation": "tools/call",
+      "tool": "search_policy",
+      "arguments": {
+        "query": "İade incelemesinde adaptör veya aksesuar eksikliği: neden ve sorumluluğun belirlenmesi, inceleme ve kesin ret koşulları; inceleme sürerken ödeme/iade başlatılması ve onay veya ret sonrası iade ödeme akışı."
+      }
+    },
+    {
+      "role": "knowledge",
+      "operation": "share_evidence",
+      "source_ids": [
+        "ORDER:DEMO-3105",
+        "RET-02",
+        "RET-01",
+        "REF-01"
+      ]
+    },
+    {
+      "role": "coordinator_draft",
+      "operation": "model_decision",
+      "result": {
+        "answer_tr": "Hayır, kayıtta talebinizin kesin reddedildiği belirtilmiyor. Adaptörün eksik olduğu kaydedilmiş; ancak nedeni ve sorumluluğu henüz belirlenmediği için kontrol sonucu inceleme bekliyor [ORDER:DEMO-3105]. Eksik parça durumunda otomatik ret uygulanmaz; görevli inceleyip gerekçeli karar verir [RET-02]. Ücret iadesi de henüz başlatılmamış [ORDER:DEMO-3105]. Talebiniz için görevli incelemesi gerekiyor.",
+        "handoff_required": true,
+        "source_ids": [
+          "ORDER:DEMO-3105",
+          "RET-02"
+        ]
+      }
+    },
+    {
+      "role": "reviewer",
+      "operation": "model_decision",
+      "result": {
+        "approved": true,
+        "issue": "",
+        "answer_tr": "Hayır, kayıtta talebinizin kesin reddedildiği belirtilmiyor. Adaptörün eksik olduğu kaydedilmiş; ancak nedeni ve sorumluluğu henüz belirlenmediği için kontrol sonucu inceleme bekliyor [ORDER:DEMO-3105]. Eksik parça durumunda otomatik ret uygulanmaz; görevli inceleyip gerekçeli karar verir [RET-02]. Ücret iadesi de henüz başlatılmamış [ORDER:DEMO-3105]. Talebiniz için görevli incelemesi gerekiyor.",
+        "handoff_required": true,
+        "source_ids": [
+          "ORDER:DEMO-3105",
+          "RET-02"
+        ]
+      }
+    },
+    {
+      "role": "reviewer",
+      "operation": "tools/call",
+      "tool": "draft_handoff",
+      "sent": false
+    }
+  ],
+  "model_calls": [
+    {
+      "role": "coordinator_plan",
+      "provider": "openai",
+      "model": "gpt-6.1-terra",
+      "usage": {
+        "input_tokens": 349,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 163,
+        "output_tokens_details": {
+          "reasoning_tokens": 12
+        },
+        "total_tokens": 512
+      },
+      "service_tier": "default",
+      "live_call": true
+    },
+    {
+      "role": "orders",
+      "provider": "openai",
+      "model": "gpt-6.1-terra",
+      "usage": {
+        "input_tokens": 374,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 51,
+        "output_tokens_details": {
+          "reasoning_tokens": 9
+        },
+        "total_tokens": 425
+      },
+      "service_tier": "default",
+      "live_call": true
+    },
+    {
+      "role": "knowledge",
+      "provider": "openai",
+      "model": "gpt-6.1-terra",
+      "usage": {
+        "input_tokens": 509,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 104,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 613
+      },
+      "service_tier": "default",
+      "live_call": true
+    },
+    {
+      "role": "coordinator_draft",
+      "provider": "openai",
+      "model": "gpt-6.1-terra",
+      "usage": {
+        "input_tokens": 1379,
+        "input_tokens_details": {
+          "cache_write_tokens": 1376,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 1376
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 153,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1532
+      },
+      "service_tier": "default",
+      "live_call": true
+    },
+    {
+      "role": "reviewer",
+      "provider": "openai",
+      "model": "gpt-6.1-terra",
+      "usage": {
+        "input_tokens": 1626,
+        "input_tokens_details": {
+          "cache_write_tokens": 1623,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 1623
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 159,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1785
+      },
+      "service_tier": "default",
+      "live_call": true
+    }
+  ]
+}

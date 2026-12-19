@@ -1,0 +1,5 @@
+ÖRNEK ŞİRKET POLİTİKASI - KURGU VERİ
+Sürüm: demo-vector-1
+SHIP-05: Sevkiyat öncesi hazırlık
+
+Paketlenmiş ürün depoda taşıyıcıya verilmeyi bekler. Hazır görünmesi kuryenin ürünü aldığını göstermez. Planlanan tarih bir teslim garantisi değildir.

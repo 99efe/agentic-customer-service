@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "data_mode": "fictional_demo",
+  "examples": [
+    {
+      "id": "FB-001",
+      "status": "approved",
+      "partition": "development",
+      "approved_by": "Efe",
+      "approved_on": "2026-11-25",
+      "approval_basis": "User approved the return workflow in the conversation; example wording authored by the assistant. This is not an independently human-labelled model error.",
+      "origin": "assistant_authored_from_user_approved_business_flow",
+      "question": "Ürün kontrolü uygun çıktı. Para iadem tamamlandı mı?",
+      "when": {
+        "stage": "inspected",
+        "inspection": "passed",
+        "payment_status": "pending"
+      },
+      "topics": [
+        "iade",
+        "odeme",
+        "para"
+      ],
+      "corrected_answer_tr": "Ürün kontrolü uygun. Ücret iadesi ödeme sisteminde bekliyor; henüz tamamlanmadı. Kontrolün uygun olması tek başına paranın gönderildiğini göstermez. [RET-02]",
+      "handoff_required": false,
+      "source_sha256": {
+        "RET-02": "b18195996660ccecfebb014486ceef9a46d8a53de93f02e8159d7e4b8f7845dd"
+      }
+    }
+  ]
+}

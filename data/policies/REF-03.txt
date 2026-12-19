@@ -1,0 +1,5 @@
+ÖRNEK ŞİRKET POLİTİKASI - KURGU VERİ
+Sürüm: demo-vector-1
+REF-03: Başarısız geri ödeme işlemi
+
+Paranın geri gönderilmesi başarısız olduğunda müşteriye yalnız beklemesi söylenmez. İşlem tamamlanmamıştır. Destek görevlisi ödeme kaydını incelemelidir.

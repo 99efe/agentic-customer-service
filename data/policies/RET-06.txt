@@ -1,0 +1,5 @@
+ÖRNEK ŞİRKET POLİTİKASI - KURGU VERİ
+Sürüm: demo-vector-1
+RET-06: Geri gönderilen paketin depoya ulaşması
+
+Müşterinin geri yolladığı paketin mağazaya ulaşıp ulaşmadığı depo giriş kaydından anlaşılır. Teslim alınmış olsa bile görevlinin incelemesi ayrı bir adımdır.

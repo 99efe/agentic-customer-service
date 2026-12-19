@@ -1,0 +1,5 @@
+ÖRNEK ŞİRKET POLİTİKASI - KURGU VERİ
+Sürüm: demo-vector-1
+RET-03: Kutudaki parçaların eksik çıkması
+
+Kontrolde adaptör, kablo veya aksesuar bulunamazsa görevli kayıtla kutu içeriğini karşılaştırır. Açıklama gerekebilir. Eksiklik doğrudan ret anlamına gelmez.

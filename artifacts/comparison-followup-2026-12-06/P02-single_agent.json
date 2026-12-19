@@ -1,0 +1,81 @@
+{
+  "mode": "single_agent",
+  "question": "DEMO-3102 için ürün kontrolü tamamlandı. İade ödemem başarısız görünüyormuş; yalnız beklemem yeterli mi?",
+  "order_id": "DEMO-3102",
+  "as_of": "2026-11-18",
+  "action_taken": "none",
+  "feedback_example_ids": [],
+  "model_calls": [
+    {
+      "role": "single_agent",
+      "provider": "openai",
+      "model": "gpt-6.1-terra",
+      "usage": {
+        "input_tokens": 1383,
+        "input_tokens_details": {
+          "cache_write_tokens": 1380,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 1380
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 139,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1522
+      },
+      "service_tier": "default",
+      "live_call": true
+    }
+  ],
+  "evidence": {
+    "ORDER:DEMO-3102": {
+      "order_id": "DEMO-3102",
+      "status": "delivered",
+      "placed_at": "2026-11-01",
+      "promised_delivery": "2026-11-15",
+      "delivered_at": "2026-11-10",
+      "unopened": false,
+      "return_case": {
+        "stage": "inspected",
+        "inspection": "passed",
+        "inspector": "DEMO-STAFF",
+        "reason": null,
+        "payment": {
+          "status": "failed",
+          "reference": null
+        }
+      },
+      "days_past_promised_delivery": 3,
+      "days_since_delivery": 8
+    },
+    "RET-02": {
+      "id": "RET-02",
+      "title": "İade ürün kontrolü ve ödeme",
+      "text": "İade talebi sonrası ürünün geri gelmesi beklenir. Gelen ürünün kontrol sonucunu görevli kaydeder. Kontrol uygunsa ücret iadesi aşamasına geçilebilir; bu tek başına paranın gönderildiğini göstermez. Güncel ve tutarlı ödeme kaydı pending (bekliyor) ise ödeme aşamasının beklendiği açıklanır; yalnız durum bilgisi sorusunda görevliye yönlendirme gerekmez. Başarısız ödeme veya eksik, bilinmeyen, erişilemeyen ya da çelişkili kayıt görevli incelemesine gider. Ödeme bekliyor veya başarısızsa tamamlandı denmez. Yalnız tamamlanmış kurgu ödeme kaydı ve işlem referansı varsa ücret iadesi doğrulanabilir. Hasar, eksik parça veya farklı ürün gibi sorunlarda gerekçe kaydedilir ve görevli incelemesi istenir; otomatik ret veya müşteri suçlaması yapılmaz. Görevli gerekirse müşteriden açıklama ister ve gerekçeli karar verir. Belgede verilmeyen ödeme tarihi veya süre sözü verilmez. Bu demo gerçek para transferi yapmaz.",
+      "match_score": 15
+    },
+    "REF-01": {
+      "id": "REF-01",
+      "title": "Ödeme durumunun ayrıca doğrulanması",
+      "text": "Siparişin iptal edilmiş veya ürün kontrolünün uygun olması ücret iadesinin tamamlandığını kanıtlamaz. Güncel ve tutarlı ödeme kaydı pending (bekliyor) ise müşteriye ödemenin beklediği, henüz tamamlanmadığı açıklanır; yalnız bu durum bilgisi sorusu için görevliye yönlendirme gerekmez. Ödeme kaydı eksik, bilinmeyen, erişilemeyen veya çelişkiliyse ya da ödeme failed (başarısız) ise görevli incelemesi gerekir. Succeeded (tamamlandı) kaydı ve geçerli işlem referansı birlikte doğrulanmadan ödeme tamamlandı denmez. Belgede verilmeyen ödeme tarihi veya süre sözü verilmez.",
+      "match_score": 8
+    },
+    "RET-01": {
+      "id": "RET-01",
+      "title": "Teslim sonrası örnek iade talebi",
+      "text": "Teslim tarihi üzerinden en fazla 14 gün geçmiş ürün için iade talebi oluşturulabilir. Ürünün açılmış veya denenmiş olması tek başına talebe engel değildir. Ürün geri geldiğinde görevli ürünün durumunu kontrol eder. Süre dışındaki talepler destek incelemesine gider; bu otomatik ret değildir. Talep oluşturma koşulunu sağlamak, ürün kontrolünün uygun olduğu veya ücret iadesinin yapıldığı anlamına gelmez.",
+      "match_score": 4
+    }
+  },
+  "semantic_review": "not_yet_human_reviewed",
+  "answer_tr": "Hayır, yalnızca beklemeniz yeterli değil. Ürün kontrolü uygun sonuçlanmış, ancak iade ödemesi başarısız görünüyor ve işlem referansı bulunmuyor; dolayısıyla ödeme tamamlanmış değil. [ORDER:DEMO-3102] Kontrolün uygun olması tek başına ödemenin gönderildiğini göstermez; başarısız ödeme için görevli incelemesi gerekir. [RET-02] Lütfen destek ekibiyle iletişime geçin.",
+  "handoff_required": true,
+  "source_ids": [
+    "ORDER:DEMO-3102",
+    "RET-02"
+  ],
+  "record_guard_stopped": false
+}

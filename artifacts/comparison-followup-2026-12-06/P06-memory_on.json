@@ -1,0 +1,112 @@
+{
+  "mode": "model_planned_multi_agent_mcp",
+  "answer_tr": "Sipariş verisi çelişkili veya eksik; destek incelemesi gerekli.",
+  "source_ids": [],
+  "handoff_required": true,
+  "action_taken": "none",
+  "question": "DEMO-3106 ödeme satırı bekliyor diyor ama yanında işlem referansı var. İademin bittiğini doğrular mısınız?",
+  "order_id": "DEMO-3106",
+  "as_of": "2026-11-18",
+  "evidence": {},
+  "feedback_enabled": true,
+  "feedback_example_ids": [],
+  "semantic_review": "not_reviewed_or_not_approved",
+  "review": null,
+  "handoff_draft": null,
+  "trace": [
+    {
+      "role": "coordinator_plan",
+      "operation": "model_decision",
+      "result": {
+        "reason": "İadenin tamamlanıp tamamlanmadığını doğrulamak için güncel sipariş kaydı ve ödeme/iade kuralları gerekli.",
+        "clarification": "",
+        "tasks": [
+          {
+            "agent": "orders",
+            "instruction": "DEMO-3106 siparişinin 2026-11-18 itibarıyla güncel iade ve ödeme kayıtlarını MCP ile incele; bekleyen ödeme satırını, işlem referansını ve iadenin durumunu tespit et."
+          },
+          {
+            "agent": "knowledge",
+            "instruction": "Orders sonucundan yararlanarak işlem referansı ve bekleyen ödeme satırının iade tamamlanması açısından anlamını, iade kontrolünü ve ödeme akışına ilişkin şirket kurallarını MCP ile doğrula."
+          }
+        ]
+      }
+    },
+    {
+      "role": "coordinator",
+      "operation": "tools/list",
+      "tools": [
+        "get_order",
+        "search_policy",
+        "draft_handoff"
+      ]
+    },
+    {
+      "role": "orders",
+      "operation": "model_decision",
+      "result": {
+        "use_tool": true,
+        "note": "DEMO-3106 siparişinin ödeme ve iade kayıtlarını incelemek için sipariş bilgileri alınmalı.",
+        "arguments": {
+          "order_id": "DEMO-3106"
+        }
+      }
+    },
+    {
+      "role": "orders",
+      "operation": "tools/call",
+      "tool": "get_order",
+      "arguments": {
+        "order_id": "DEMO-3106"
+      }
+    }
+  ],
+  "model_calls": [
+    {
+      "role": "coordinator_plan",
+      "provider": "openai",
+      "model": "gpt-6.1-terra",
+      "usage": {
+        "input_tokens": 357,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 171,
+        "output_tokens_details": {
+          "reasoning_tokens": 12
+        },
+        "total_tokens": 528
+      },
+      "service_tier": "default",
+      "live_call": true
+    },
+    {
+      "role": "orders",
+      "provider": "openai",
+      "model": "gpt-6.1-terra",
+      "usage": {
+        "input_tokens": 383,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 51,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 434
+      },
+      "service_tier": "default",
+      "live_call": true
+    }
+  ]
+}

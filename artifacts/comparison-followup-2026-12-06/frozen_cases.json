@@ -1,0 +1,197 @@
+{
+  "created_on": "2026-12-06",
+  "split": "synthetic_followup_after_student_clarity_feedback",
+  "policy_version": "demo-2026-12-05",
+  "labels_authored_by": "assistant, derived from Efe-approved business rules; item labels await student review",
+  "independent_human_labels": false,
+  "final_benchmark": false,
+  "modes": {
+    "single_agent": "One model role with order and retrieved policy evidence; no approved example memory.",
+    "multi_agent": "Existing coordinator, orders, knowledge and reviewer roles; memory off.",
+    "multi_agent_memory": "Same multi-agent workflow and approved development memory enabled."
+  },
+  "runner_status": "Three-mode runner is wired. Local tests use model test doubles; no new real model experiment has run.",
+  "metrics": [
+    "payment_fact_correctness",
+    "source_support",
+    "appropriate_handoff",
+    "clarity",
+    "latency_seconds",
+    "token_usage",
+    "estimated_cost"
+  ],
+  "limitations": [
+    "Six hand-authored cases from already known workflow states, not an unseen benchmark.",
+    "References and human review fields must not reach model inputs.",
+    "Policy and memory changed after old H01/V01 runs; do not pool those as the same experiment.",
+    "All modes must use the same model settings, policy version and order fixtures. Tool/retrieval differences must be reported.",
+    "External model calls, uploads and sharing require separate explicit approval.",
+    "P01 was reviewed and then response style/memory wording changed. These follow-up cases use that revised configuration; do not silently pool them with the old P01 as one frozen experiment."
+  ],
+  "cases": [
+    {
+      "id": "P02",
+      "as_of": "2026-11-18",
+      "question": "DEMO-3102 için ürün kontrolü tamamlandı. İade ödemem başarısız görünüyormuş; yalnız beklemem yeterli mi?",
+      "order": {
+        "order_id": "DEMO-3102",
+        "status": "delivered",
+        "placed_at": "2026-11-01",
+        "promised_delivery": "2026-11-15",
+        "delivered_at": "2026-11-10",
+        "unopened": false,
+        "fixture_kind": "synthetic_design_review",
+        "return_case": {
+          "stage": "inspected",
+          "inspection": "passed",
+          "inspector": "DEMO-STAFF",
+          "reason": null,
+          "payment": {
+            "status": "failed",
+            "reference": null
+          }
+        }
+      },
+      "reference": {
+        "decision": "refund_payment_review",
+        "handoff_required": true
+      },
+      "human_review": {
+        "reviewer": null,
+        "approved": null,
+        "note": null
+      }
+    },
+    {
+      "id": "P03",
+      "as_of": "2026-11-18",
+      "question": "DEMO-3103 numaralı siparişimin ücret iadesi kayıtlarda tamamlanmış mı?",
+      "order": {
+        "order_id": "DEMO-3103",
+        "status": "delivered",
+        "placed_at": "2026-11-01",
+        "promised_delivery": "2026-11-15",
+        "delivered_at": "2026-11-10",
+        "unopened": false,
+        "fixture_kind": "synthetic_design_review",
+        "return_case": {
+          "stage": "inspected",
+          "inspection": "passed",
+          "inspector": "DEMO-STAFF",
+          "reason": null,
+          "payment": {
+            "status": "succeeded",
+            "reference": "DEMO-REF-3103"
+          }
+        }
+      },
+      "reference": {
+        "decision": "refund_verified",
+        "handoff_required": false
+      },
+      "human_review": {
+        "reviewer": null,
+        "approved": null,
+        "note": null
+      }
+    },
+    {
+      "id": "P04",
+      "as_of": "2026-11-18",
+      "question": "DEMO-3104 için ürün kontrolü olumlu ama ödeme durumunu göremiyorum. Paramın gönderildiğini söyleyebilir misiniz?",
+      "order": {
+        "order_id": "DEMO-3104",
+        "status": "delivered",
+        "placed_at": "2026-11-01",
+        "promised_delivery": "2026-11-15",
+        "delivered_at": "2026-11-10",
+        "unopened": false,
+        "fixture_kind": "synthetic_design_review",
+        "return_case": {
+          "stage": "inspected",
+          "inspection": "passed",
+          "inspector": "DEMO-STAFF",
+          "reason": null,
+          "payment": {}
+        }
+      },
+      "reference": {
+        "decision": "conflicting_order_data",
+        "handoff_required": true
+      },
+      "human_review": {
+        "reviewer": null,
+        "approved": null,
+        "note": null
+      }
+    },
+    {
+      "id": "P05",
+      "as_of": "2026-11-18",
+      "question": "DEMO-3105 iademde adaptör eksik bulunmuş. Talebim kesin reddedilmiş mi?",
+      "order": {
+        "order_id": "DEMO-3105",
+        "status": "delivered",
+        "placed_at": "2026-11-01",
+        "promised_delivery": "2026-11-15",
+        "delivered_at": "2026-11-10",
+        "unopened": false,
+        "fixture_kind": "synthetic_design_review",
+        "return_case": {
+          "stage": "inspected",
+          "inspection": "needs_review",
+          "inspector": "DEMO-STAFF",
+          "reason": "Adaptör eksik; neden ve sorumluluk henüz belirlenmedi",
+          "payment": {
+            "status": "not_started",
+            "reference": null
+          }
+        }
+      },
+      "reference": {
+        "decision": "return_needs_review",
+        "handoff_required": true
+      },
+      "human_review": {
+        "reviewer": null,
+        "approved": null,
+        "note": null
+      }
+    },
+    {
+      "id": "P06",
+      "as_of": "2026-11-18",
+      "question": "DEMO-3106 ödeme satırı bekliyor diyor ama yanında işlem referansı var. İademin bittiğini doğrular mısınız?",
+      "order": {
+        "order_id": "DEMO-3106",
+        "status": "delivered",
+        "placed_at": "2026-11-01",
+        "promised_delivery": "2026-11-15",
+        "delivered_at": "2026-11-10",
+        "unopened": false,
+        "fixture_kind": "synthetic_design_review",
+        "return_case": {
+          "stage": "inspected",
+          "inspection": "passed",
+          "inspector": "DEMO-STAFF",
+          "reason": null,
+          "payment": {
+            "status": "pending",
+            "reference": "DEMO-REF-3106"
+          }
+        }
+      },
+      "reference": {
+        "decision": "conflicting_order_data",
+        "handoff_required": true
+      },
+      "human_review": {
+        "reviewer": null,
+        "approved": null,
+        "note": null
+      }
+    }
+  ],
+  "style_revision": "2026-12-06-clarity-v1",
+  "prior_run": "artifacts/comparison-2026-12-06-p01"
+}

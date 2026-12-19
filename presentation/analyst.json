@@ -1,0 +1,97 @@
+{
+  "case": "P01",
+  "controlled": true,
+  "model": "qwen3:8b",
+  "lookups": [
+    "DEMO-3101"
+  ],
+  "events": [
+    {
+      "role": "coordinator_plan",
+      "status": "started",
+      "code": "",
+      "ms": 4
+    },
+    {
+      "role": "coordinator_plan",
+      "status": "passed",
+      "code": "",
+      "ms": 12989
+    },
+    {
+      "role": "orders",
+      "status": "started",
+      "code": "",
+      "ms": 13359
+    },
+    {
+      "role": "orders",
+      "status": "failed",
+      "code": "order_id",
+      "ms": 18205
+    },
+    {
+      "role": "analyst",
+      "status": "feedback",
+      "code": "order_id",
+      "ms": 18205,
+      "target": "orders",
+      "message": "Sipariş numarası uyuşmadı. Yalnız shared.order_id değerini kullan."
+    },
+    {
+      "role": "orders",
+      "status": "started",
+      "code": "",
+      "ms": 18205
+    },
+    {
+      "role": "orders",
+      "status": "passed",
+      "code": "",
+      "ms": 22931
+    },
+    {
+      "role": "analyst",
+      "status": "resolved",
+      "code": "order_id",
+      "ms": 22931,
+      "target": "orders"
+    },
+    {
+      "role": "knowledge",
+      "status": "started",
+      "code": "",
+      "ms": 22988
+    },
+    {
+      "role": "knowledge",
+      "status": "passed",
+      "code": "",
+      "ms": 29531
+    },
+    {
+      "role": "coordinator_draft",
+      "status": "started",
+      "code": "",
+      "ms": 29538
+    },
+    {
+      "role": "coordinator_draft",
+      "status": "passed",
+      "code": "",
+      "ms": 52624
+    },
+    {
+      "role": "reviewer",
+      "status": "started",
+      "code": "",
+      "ms": 52624
+    },
+    {
+      "role": "reviewer",
+      "status": "passed",
+      "code": "",
+      "ms": 71496
+    }
+  ]
+}

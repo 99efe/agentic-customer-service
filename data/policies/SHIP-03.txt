@@ -1,0 +1,5 @@
+ÖRNEK ŞİRKET POLİTİKASI - KURGU VERİ
+Sürüm: demo-vector-1
+SHIP-03: Teslimat adresini değiştirme
+
+Alıcı başka bir konuma gönderim istediğinde sevkiyat aşaması kontrol edilir. Adres değişikliği için yetkili destek gerekir. Bot adres kaydetmez ve yönlendirmenin yapıldığını söylemez.

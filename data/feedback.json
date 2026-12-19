@@ -1,0 +1,32 @@
+{
+  "version": 3,
+  "data_mode": "fictional_demo",
+  "examples": [
+    {
+      "id": "FB-001",
+      "status": "approved",
+      "partition": "development",
+      "approved_by": "Efe",
+      "approved_on": "2026-12-06",
+      "approval_basis": "Efe explicitly clarified in this conversation: a current, consistent pending payment only needs a status explanation; a problem or uncertainty requires staff review. Example wording remains AI-assisted; this is not a blind human-labelled benchmark. Efe subsequently preferred P01 response 2 for clarity: briefly explain the difference between approved inspection and refund payment. This is conversational style feedback, not a blind benchmark label.",
+      "origin": "assistant_authored_from_user_approved_business_flow",
+      "question": "Ürün kontrolü uygun çıktı. Para iadem tamamlandı mı?",
+      "when": {
+        "stage": "inspected",
+        "inspection": "passed",
+        "payment_status": "pending"
+      },
+      "topics": [
+        "iade",
+        "odeme",
+        "para"
+      ],
+      "corrected_answer_tr": "Ürün kontrolünüz uygun sonuçlanmış; ücret iadesi kaydınız ise beklemede. Ödeme henüz tamamlanmadı. Ürün kontrolünün uygun olması, ödemenin gönderildiği anlamına gelmez. [RET-02] [REF-01]",
+      "handoff_required": false,
+      "source_sha256": {
+        "RET-02": "5278b8661dec94334df9ab48afde6475bf37125c20579c6b63c6a9f0737bd8f7",
+        "REF-01": "634a0d078ab430507f5cb3f57ffde91bfa056850c33c6094066e348a8b0f871f"
+      }
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+ÖRNEK ŞİRKET POLİTİKASI - KURGU VERİ
+Sürüm: demo-2026-11-18
+CXL-01: Kargoya verilmeden iptal talebi
+
+Hazırlanıyor veya paketlendi durumundaki sipariş için iptal talebi oluşturulabilir. Bu hazırlık akışı siparişi değiştirmez; iptal işlemi gerçekleştirilmiş gibi bildirilmez.

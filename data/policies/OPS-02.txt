@@ -1,0 +1,5 @@
+ÖRNEK ŞİRKET POLİTİKASI - KURGU VERİ
+Sürüm: demo-vector-1
+OPS-02: Kart bilgileri ve müşteri gizliliği
+
+Tam kart numarası, güvenlik kodu, şifre veya tek kullanımlık doğrulama kodu sohbetten istenmez. Bu demoda yalnız kurgu işlem kodları kullanılabilir.

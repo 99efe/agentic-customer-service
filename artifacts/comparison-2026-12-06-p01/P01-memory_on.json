@@ -1,0 +1,303 @@
+{
+  "mode": "model_planned_multi_agent_mcp",
+  "answer_tr": "Ürün kontrolünüz uygun sonuçlanmış. Güncel ödeme kaydı beklemede; ücret iadeniz henüz tamamlanmadı. [ORDER:DEMO-3101] [RET-02]",
+  "source_ids": [
+    "ORDER:DEMO-3101",
+    "RET-02"
+  ],
+  "handoff_required": false,
+  "action_taken": "none",
+  "question": "DEMO-3101 numaralı iademin ürün kontrolü uygunmuş. Paramın şu anki durumu nedir?",
+  "order_id": "DEMO-3101",
+  "as_of": "2026-11-18",
+  "evidence": {
+    "ORDER:DEMO-3101": {
+      "order_id": "DEMO-3101",
+      "status": "delivered",
+      "placed_at": "2026-11-01",
+      "promised_delivery": "2026-11-15",
+      "delivered_at": "2026-11-10",
+      "unopened": false,
+      "return_case": {
+        "stage": "inspected",
+        "inspection": "passed",
+        "inspector": "DEMO-STAFF",
+        "reason": null,
+        "payment": {
+          "status": "pending",
+          "reference": null
+        }
+      },
+      "days_past_promised_delivery": 3,
+      "days_since_delivery": 8
+    },
+    "RET-02": {
+      "id": "RET-02",
+      "title": "İade ürün kontrolü ve ödeme",
+      "text": "İade talebi sonrası ürünün geri gelmesi beklenir. Gelen ürünün kontrol sonucunu görevli kaydeder. Kontrol uygunsa ücret iadesi aşamasına geçilebilir; bu tek başına paranın gönderildiğini göstermez. Güncel ve tutarlı ödeme kaydı pending (bekliyor) ise ödeme aşamasının beklendiği açıklanır; yalnız durum bilgisi sorusunda görevliye yönlendirme gerekmez. Başarısız ödeme veya eksik, bilinmeyen, erişilemeyen ya da çelişkili kayıt görevli incelemesine gider. Ödeme bekliyor veya başarısızsa tamamlandı denmez. Yalnız tamamlanmış kurgu ödeme kaydı ve işlem referansı varsa ücret iadesi doğrulanabilir. Hasar, eksik parça veya farklı ürün gibi sorunlarda gerekçe kaydedilir ve görevli incelemesi istenir; otomatik ret veya müşteri suçlaması yapılmaz. Görevli gerekirse müşteriden açıklama ister ve gerekçeli karar verir. Belgede verilmeyen ödeme tarihi veya süre sözü verilmez. Bu demo gerçek para transferi yapmaz.",
+      "match_score": 14
+    },
+    "REF-01": {
+      "id": "REF-01",
+      "title": "Ödeme durumunun ayrıca doğrulanması",
+      "text": "Siparişin iptal edilmiş veya ürün kontrolünün uygun olması ücret iadesinin tamamlandığını kanıtlamaz. Güncel ve tutarlı ödeme kaydı pending (bekliyor) ise müşteriye ödemenin beklediği, henüz tamamlanmadığı açıklanır; yalnız bu durum bilgisi sorusu için görevliye yönlendirme gerekmez. Ödeme kaydı eksik, bilinmeyen, erişilemeyen veya çelişkiliyse ya da ödeme failed (başarısız) ise görevli incelemesi gerekir. Succeeded (tamamlandı) kaydı ve geçerli işlem referansı birlikte doğrulanmadan ödeme tamamlandı denmez. Belgede verilmeyen ödeme tarihi veya süre sözü verilmez.",
+      "match_score": 9
+    },
+    "RET-01": {
+      "id": "RET-01",
+      "title": "Teslim sonrası örnek iade talebi",
+      "text": "Teslim tarihi üzerinden en fazla 14 gün geçmiş ürün için iade talebi oluşturulabilir. Ürünün açılmış veya denenmiş olması tek başına talebe engel değildir. Ürün geri geldiğinde görevli ürünün durumunu kontrol eder. Süre dışındaki talepler destek incelemesine gider; bu otomatik ret değildir. Talep oluşturma koşulunu sağlamak, ürün kontrolünün uygun olduğu veya ücret iadesinin yapıldığı anlamına gelmez.",
+      "match_score": 5
+    }
+  },
+  "feedback_enabled": true,
+  "feedback_example_ids": [
+    "FB-001"
+  ],
+  "semantic_review": "model_approved_not_human_reviewed",
+  "review": {
+    "approved": true,
+    "issue": "",
+    "answer_tr": "Ürün kontrolünüz uygun sonuçlanmış. Güncel ödeme kaydı beklemede; ücret iadeniz henüz tamamlanmadı. [ORDER:DEMO-3101] [RET-02]",
+    "handoff_required": false,
+    "source_ids": [
+      "ORDER:DEMO-3101",
+      "RET-02"
+    ]
+  },
+  "handoff_draft": null,
+  "trace": [
+    {
+      "role": "coordinator_plan",
+      "operation": "model_decision",
+      "result": {
+        "reason": "Sipariş numaralı iade ve ödeme sorusunda güncel kayıt ve şirket kuralları doğrulanmalı.",
+        "clarification": "",
+        "tasks": [
+          {
+            "agent": "orders",
+            "instruction": "DEMO-3101 siparişinin 2026-11-18 itibarıyla güncel iade kaydını, ürün kontrolü sonucunu ve para iadesinin mevcut ödeme durumunu bul."
+          },
+          {
+            "agent": "knowledge",
+            "instruction": "Orders sonucundan yararlanarak iade ürün kontrolü ve para iadesi ödeme akışına ilişkin şirket kurallarını doğrula."
+          }
+        ]
+      }
+    },
+    {
+      "role": "coordinator",
+      "operation": "tools/list",
+      "tools": [
+        "get_order",
+        "search_policy",
+        "draft_handoff"
+      ]
+    },
+    {
+      "role": "orders",
+      "operation": "model_decision",
+      "result": {
+        "use_tool": true,
+        "note": "DEMO-3101 siparişinin güncel bilgilerini sorgula.",
+        "arguments": {
+          "order_id": "DEMO-3101"
+        }
+      }
+    },
+    {
+      "role": "orders",
+      "operation": "tools/call",
+      "tool": "get_order",
+      "arguments": {
+        "order_id": "DEMO-3101"
+      }
+    },
+    {
+      "role": "orders",
+      "operation": "share_evidence",
+      "source_ids": [
+        "ORDER:DEMO-3101"
+      ]
+    },
+    {
+      "role": "knowledge",
+      "operation": "model_decision",
+      "result": {
+        "use_tool": true,
+        "note": "Ürün kontrolü olumlu tamamlanan ve ödemesi beklemede olan iadenin ödeme akışı ve sürelerine ilişkin kuralları doğrula.",
+        "arguments": {
+          "query": "İade ürün kontrolü uygun/onaylı (inspection passed) sonrasında para iadesi ödeme akışı; pending ödeme durumu, ödeme başlatma ve tamamlanma süreleri, ödeme referansı ve müşteriye bilgilendirme kuralları"
+        }
+      }
+    },
+    {
+      "role": "knowledge",
+      "operation": "tools/call",
+      "tool": "search_policy",
+      "arguments": {
+        "query": "İade ürün kontrolü uygun/onaylı (inspection passed) sonrasında para iadesi ödeme akışı; pending ödeme durumu, ödeme başlatma ve tamamlanma süreleri, ödeme referansı ve müşteriye bilgilendirme kuralları"
+      }
+    },
+    {
+      "role": "knowledge",
+      "operation": "share_evidence",
+      "source_ids": [
+        "ORDER:DEMO-3101",
+        "RET-02",
+        "REF-01",
+        "RET-01"
+      ]
+    },
+    {
+      "role": "coordinator",
+      "operation": "retrieve_reviewed_examples",
+      "example_ids": [
+        "FB-001"
+      ]
+    },
+    {
+      "role": "coordinator_draft",
+      "operation": "model_decision",
+      "result": {
+        "answer_tr": "Ürün kontrolünüz uygun sonuçlanmış. Güncel ödeme kaydı beklemede; ücret iadeniz henüz tamamlanmadı. [ORDER:DEMO-3101] [RET-02]",
+        "handoff_required": false,
+        "source_ids": [
+          "ORDER:DEMO-3101",
+          "RET-02"
+        ]
+      }
+    },
+    {
+      "role": "reviewer",
+      "operation": "model_decision",
+      "result": {
+        "approved": true,
+        "issue": "",
+        "answer_tr": "Ürün kontrolünüz uygun sonuçlanmış. Güncel ödeme kaydı beklemede; ücret iadeniz henüz tamamlanmadı. [ORDER:DEMO-3101] [RET-02]",
+        "handoff_required": false,
+        "source_ids": [
+          "ORDER:DEMO-3101",
+          "RET-02"
+        ]
+      }
+    }
+  ],
+  "model_calls": [
+    {
+      "role": "coordinator_plan",
+      "provider": "openai",
+      "model": "gpt-6.1-terra",
+      "usage": {
+        "input_tokens": 352,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 151,
+        "output_tokens_details": {
+          "reasoning_tokens": 24
+        },
+        "total_tokens": 503
+      },
+      "service_tier": "default",
+      "live_call": true
+    },
+    {
+      "role": "orders",
+      "provider": "openai",
+      "model": "gpt-6.1-terra",
+      "usage": {
+        "input_tokens": 368,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 56,
+        "output_tokens_details": {
+          "reasoning_tokens": 12
+        },
+        "total_tokens": 424
+      },
+      "service_tier": "default",
+      "live_call": true
+    },
+    {
+      "role": "knowledge",
+      "provider": "openai",
+      "model": "gpt-6.1-terra",
+      "usage": {
+        "input_tokens": 484,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 105,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 589
+      },
+      "service_tier": "default",
+      "live_call": true
+    },
+    {
+      "role": "coordinator_draft",
+      "provider": "openai",
+      "model": "gpt-6.1-terra",
+      "usage": {
+        "input_tokens": 1570,
+        "input_tokens_details": {
+          "cache_write_tokens": 1567,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 1567
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 78,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1648
+      },
+      "service_tier": "default",
+      "live_call": true
+    },
+    {
+      "role": "reviewer",
+      "provider": "openai",
+      "model": "gpt-6.1-terra",
+      "usage": {
+        "input_tokens": 1741,
+        "input_tokens_details": {
+          "cache_write_tokens": 1738,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 1738
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 84,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 1825
+      },
+      "service_tier": "default",
+      "live_call": true
+    }
+  ]
+}

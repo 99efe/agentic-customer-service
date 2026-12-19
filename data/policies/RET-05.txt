@@ -1,0 +1,5 @@
+ÖRNEK ŞİRKET POLİTİKASI - KURGU VERİ
+Sürüm: demo-vector-1
+RET-05: Yanlış ürün veya farklı beden gönderimi
+
+Paketin içinden sipariş edilenden başka bir model, renk veya beden çıktığında ürün kodları ve gönderi etiketi karşılaştırılır. Görevli değerlendirmesi olmadan değişim sözü verilmez.

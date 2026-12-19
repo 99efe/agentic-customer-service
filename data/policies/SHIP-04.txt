@@ -1,0 +1,5 @@
+ÖRNEK ŞİRKET POLİTİKASI - KURGU VERİ
+Sürüm: demo-vector-1
+SHIP-04: Kargo takibi ve hareket bilgileri
+
+Paketin nerede olduğunu öğrenmek için taşıyıcının takip numarası ve son hareket kaydı kullanılır. Bilgi yoksa konum veya varış saati tahmin edilmez.

@@ -1,0 +1,15 @@
+{
+  "mode": "single_agent",
+  "question": "DEMO-3104 için ürün kontrolü olumlu ama ödeme durumunu göremiyorum. Paramın gönderildiğini söyleyebilir misiniz?",
+  "order_id": "DEMO-3104",
+  "as_of": "2026-11-18",
+  "action_taken": "none",
+  "feedback_example_ids": [],
+  "model_calls": [],
+  "evidence": {},
+  "semantic_review": "not_yet_human_reviewed",
+  "answer_tr": "Sipariş verisi çelişkili; model çağırmadan insan incelemesi gerekli.",
+  "source_ids": [],
+  "handoff_required": true,
+  "record_guard_stopped": true
+}

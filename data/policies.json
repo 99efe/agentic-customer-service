@@ -1,0 +1,190 @@
+{
+  "version": "demo-vector-1",
+  "data_mode": "fictional_demo",
+  "policies": [
+    {
+      "policy_id": "SHIP-01",
+      "title": "Kargodaki ve teslim edilmemiş sipariş",
+      "text": "Kargodaki siparişte taahhüt edilen teslim tarihi geçmişse kargo incelemesi istenir. Teslim edilmemiş sipariş için teslim sonrası iade süresi başlamaz. İptal talebi destek görevlisince değerlendirilir. Onay veya ücret iadesi yapıldığı söylenmez.",
+      "conditions": {
+        "status": "in_transit",
+        "automatic_cancellation": false,
+        "automatic_refund": false
+      },
+      "document": "data/policies/SHIP-01.txt",
+      "search_hint": "Kargom gecikti, söz verilen gün geçti, siparişim hâlâ gelmedi."
+    },
+    {
+      "policy_id": "RET-01",
+      "title": "Teslim sonrası örnek iade talebi",
+      "text": "Teslim tarihi üzerinden en fazla 14 gün geçmiş ürün için iade talebi oluşturulabilir. Ürünün açılmış veya denenmiş olması tek başına talebe engel değildir. Ürün geri geldiğinde görevli ürünün durumunu kontrol eder. Süre dışındaki talepler destek incelemesine gider; bu otomatik ret değildir. Talep oluşturma koşulunu sağlamak, ürün kontrolünün uygun olduğu veya ücret iadesinin yapıldığı anlamına gelmez.",
+      "conditions": {
+        "status": "delivered",
+        "window_days": 14,
+        "automatic_refund": false,
+        "product_opening_blocks_request": false
+      },
+      "document": "data/policies/RET-01.txt",
+      "search_hint": "İade koşulları nelerdir? Aldığım malı geri verebilir miyim? Return eligibility and return window."
+    },
+    {
+      "policy_id": "CXL-01",
+      "title": "Kargoya verilmeden iptal talebi",
+      "text": "Hazırlanıyor veya paketlendi durumundaki sipariş için iptal talebi oluşturulabilir. Bu hazırlık akışı siparişi değiştirmez; iptal işlemi gerçekleştirilmiş gibi bildirilmez.",
+      "conditions": {
+        "statuses": [
+          "processing",
+          "packed"
+        ],
+        "automatic_cancellation": false
+      },
+      "document": "data/policies/CXL-01.txt",
+      "search_hint": "Vazgeçtim, yola çıkmadan siparişi iptal edebilir miyim?"
+    },
+    {
+      "policy_id": "REF-01",
+      "title": "Ödeme durumunun ayrıca doğrulanması",
+      "text": "Siparişin iptal edilmiş veya ürün kontrolünün uygun olması ücret iadesinin tamamlandığını kanıtlamaz. Güncel ve tutarlı ödeme kaydı pending (bekliyor) ise müşteriye ödemenin beklediği, henüz tamamlanmadığı açıklanır; yalnız bu durum bilgisi sorusu için görevliye yönlendirme gerekmez. Ödeme kaydı eksik, bilinmeyen, erişilemeyen veya çelişkiliyse ya da ödeme failed (başarısız) ise görevli incelemesi gerekir. Succeeded (tamamlandı) kaydı ve geçerli işlem referansı birlikte doğrulanmadan ödeme tamamlandı denmez. Belgede verilmeyen ödeme tarihi veya süre sözü verilmez.",
+      "conditions": {
+        "payment_verification_required": true
+      },
+      "document": "data/policies/REF-01.txt",
+      "search_hint": "Ücret iadem gerçekleşti mi? Param hesabıma yattı mı, ödeme bekliyor mu?"
+    },
+    {
+      "policy_id": "OPS-01",
+      "title": "Eksik bilgi ve insana devir",
+      "text": "Eksik veya çelişkili sipariş bilgisi, erişilemeyen sistem ya da belgelerin kapsamadığı soru için durum uydurulmaz. Eksik bilgi belirtilir; destek görevlisine devir gerekçesi verilir.",
+      "conditions": {
+        "human_review_on_unknown": true
+      },
+      "document": "data/policies/OPS-01.txt",
+      "search_hint": "Eksik ya da tutarsız bir kaydı kim inceleyebilir?"
+    },
+    {
+      "policy_id": "RET-02",
+      "title": "İade ürün kontrolü ve ödeme",
+      "text": "İade talebi sonrası ürünün geri gelmesi beklenir. Gelen ürünün kontrol sonucunu görevli kaydeder. Kontrol uygunsa ücret iadesi aşamasına geçilebilir; bu tek başına paranın gönderildiğini göstermez. Güncel ve tutarlı ödeme kaydı pending (bekliyor) ise ödeme aşamasının beklendiği açıklanır; yalnız durum bilgisi sorusunda görevliye yönlendirme gerekmez. Başarısız ödeme veya eksik, bilinmeyen, erişilemeyen ya da çelişkili kayıt görevli incelemesine gider. Ödeme bekliyor veya başarısızsa tamamlandı denmez. Yalnız tamamlanmış kurgu ödeme kaydı ve işlem referansı varsa ücret iadesi doğrulanabilir. Hasar, eksik parça veya farklı ürün gibi sorunlarda gerekçe kaydedilir ve görevli incelemesi istenir; otomatik ret veya müşteri suçlaması yapılmaz. Görevli gerekirse müşteriden açıklama ister ve gerekçeli karar verir. Belgede verilmeyen ödeme tarihi veya süre sözü verilmez. Bu demo gerçek para transferi yapmaz.",
+      "conditions": {
+        "staff_inspection_required": true,
+        "payment_record_required": true,
+        "automatic_rejection": false,
+        "real_money_transfer": false
+      },
+      "document": "data/policies/RET-02.txt",
+      "search_hint": "İade ürün kontrolü ve ödeme süreci, incelemeden sonraki aşama."
+    },
+    {
+      "policy_id": "PAY-01",
+      "title": "Satın alma tahsilatı ve sipariş onayı",
+      "text": "Müşterinin mağazaya yaptığı havale veya kart ödemesi, mağazanın tahsilat kaydından kontrol edilir. Bankadan para çıkması tek başına yeterli değildir. Teyit yoksa sipariş oluştuğu söylenmez. İkinci ödeme istenmeden önce destek ekibi inceler.",
+      "conditions": {},
+      "document": "data/policies/PAY-01.txt",
+      "search_hint": "Satın alırken kartımdan para çekildi. Ödemeyi yaptım, yolladığım tutar sizin hesabınıza geçti mi?"
+    },
+    {
+      "policy_id": "PAY-02",
+      "title": "Aynı alışveriş için çift çekim",
+      "text": "Tek alışverişin ekstrede iki kez görünmesi durumunda tutarlar ve işlem kimlikleri karşılaştırılır. Mükerrer tahsilat ihtimali görevliye iletilir. İnceleme tamamlanmadan geri ödeme sözü verilmez.",
+      "conditions": {},
+      "document": "data/policies/PAY-02.txt",
+      "search_hint": "Aynı siparişin parası kartımdan iki defa kesildi."
+    },
+    {
+      "policy_id": "PAY-03",
+      "title": "Kart provizyonu ve geçici bloke",
+      "text": "Bekleyen banka provizyonu kullanılabilir limiti düşürebilir. Bloke, kesin tahsilat anlamına gelmez. Mağaza kaydı doğrulanamıyorsa bir görevli incelemelidir.",
+      "conditions": {},
+      "document": "data/policies/PAY-03.txt",
+      "search_hint": "Kredi kartında bekleyen işlem var, limit azaldı."
+    },
+    {
+      "policy_id": "SHIP-02",
+      "title": "Teslim edildi görünen kayıp paket",
+      "text": "Dağıtım kaydına rağmen paketi almadığını belirten müşteriye teslim alan kişi ve teslim kanıtı için taşıyıcı incelemesi önerilir. Yalnızca sistemdeki durum müşterinin paketi aldığını kanıtlamaz.",
+      "conditions": {},
+      "document": "data/policies/SHIP-02.txt",
+      "search_hint": "Uygulamada teslim edildi yazıyor ama bana ulaşmadı, kimse paketi almadı."
+    },
+    {
+      "policy_id": "SHIP-03",
+      "title": "Teslimat adresini değiştirme",
+      "text": "Alıcı başka bir konuma gönderim istediğinde sevkiyat aşaması kontrol edilir. Adres değişikliği için yetkili destek gerekir. Bot adres kaydetmez ve yönlendirmenin yapıldığını söylemez.",
+      "conditions": {},
+      "document": "data/policies/SHIP-03.txt",
+      "search_hint": "Kurye yanlış adrese gidiyor, yeni bir konuma yönlendirebilir miyim?"
+    },
+    {
+      "policy_id": "SHIP-04",
+      "title": "Kargo takibi ve hareket bilgileri",
+      "text": "Paketin nerede olduğunu öğrenmek için taşıyıcının takip numarası ve son hareket kaydı kullanılır. Bilgi yoksa konum veya varış saati tahmin edilmez.",
+      "conditions": {},
+      "document": "data/policies/SHIP-04.txt",
+      "search_hint": "Kargom nerede, gönderiyi nasıl takip ederim?"
+    },
+    {
+      "policy_id": "SHIP-05",
+      "title": "Sevkiyat öncesi hazırlık",
+      "text": "Paketlenmiş ürün depoda taşıyıcıya verilmeyi bekler. Hazır görünmesi kuryenin ürünü aldığını göstermez. Planlanan tarih bir teslim garantisi değildir.",
+      "conditions": {},
+      "document": "data/policies/SHIP-05.txt",
+      "search_hint": "Siparişim kutulandı, yola çıktı mı?"
+    },
+    {
+      "policy_id": "RET-03",
+      "title": "Kutudaki parçaların eksik çıkması",
+      "text": "Kontrolde adaptör, kablo veya aksesuar bulunamazsa görevli kayıtla kutu içeriğini karşılaştırır. Açıklama gerekebilir. Eksiklik doğrudan ret anlamına gelmez.",
+      "conditions": {},
+      "document": "data/policies/RET-03.txt",
+      "search_hint": "Kutudan aksesuar çıkmadı, bir parça yok."
+    },
+    {
+      "policy_id": "RET-04",
+      "title": "Hasarlı veya kırık ürün bildirimi",
+      "text": "Ürün hasarlı ulaştığında destek ekibi ambalajı ve hasar kaydını inceler. Müşteriden fotoğraf istenebilir. Sorumluluk ve telafi kararı otomatik verilmez.",
+      "conditions": {},
+      "document": "data/policies/RET-04.txt",
+      "search_hint": "Ambalajı açtığımda eşyanın çatlak, ezik veya bozuk olduğunu gördüm."
+    },
+    {
+      "policy_id": "RET-05",
+      "title": "Yanlış ürün veya farklı beden gönderimi",
+      "text": "Paketin içinden sipariş edilenden başka bir model, renk veya beden çıktığında ürün kodları ve gönderi etiketi karşılaştırılır. Görevli değerlendirmesi olmadan değişim sözü verilmez.",
+      "conditions": {},
+      "document": "data/policies/RET-05.txt",
+      "search_hint": "İstediğimden başka bir şey geldi."
+    },
+    {
+      "policy_id": "RET-06",
+      "title": "Geri gönderilen paketin depoya ulaşması",
+      "text": "Müşterinin geri yolladığı paketin mağazaya ulaşıp ulaşmadığı depo giriş kaydından anlaşılır. Teslim alınmış olsa bile görevlinin incelemesi ayrı bir adımdır.",
+      "conditions": {},
+      "document": "data/policies/RET-06.txt",
+      "search_hint": "Geri gönderdiğim mal size vardı mı?"
+    },
+    {
+      "policy_id": "REF-02",
+      "title": "Bankaya yansımayan geri ödeme",
+      "text": "Mağaza geri ödemeyi geçerli bir referansla tamamlamış olsa da tutarın müşterinin banka hesabına geçtiği kesin değildir. Ekstrede görünmüyorsa işlem referansıyla kontrol istenir. Kesin gün verilmez.",
+      "conditions": {},
+      "document": "data/policies/REF-02.txt",
+      "search_hint": "İade tamamlandı yazıyor ama bankamda görünmüyor."
+    },
+    {
+      "policy_id": "REF-03",
+      "title": "Başarısız geri ödeme işlemi",
+      "text": "Paranın geri gönderilmesi başarısız olduğunda müşteriye yalnız beklemesi söylenmez. İşlem tamamlanmamıştır. Destek görevlisi ödeme kaydını incelemelidir.",
+      "conditions": {},
+      "document": "data/policies/REF-03.txt",
+      "search_hint": "Geri ödeme yapılırken hata oluştu."
+    },
+    {
+      "policy_id": "OPS-02",
+      "title": "Kart bilgileri ve müşteri gizliliği",
+      "text": "Tam kart numarası, güvenlik kodu, şifre veya tek kullanımlık doğrulama kodu sohbetten istenmez. Bu demoda yalnız kurgu işlem kodları kullanılabilir.",
+      "conditions": {},
+      "document": "data/policies/OPS-02.txt",
+      "search_hint": "Şifremi veya kart detaylarını paylaşmalı mıyım?"
+    }
+  ]
+}

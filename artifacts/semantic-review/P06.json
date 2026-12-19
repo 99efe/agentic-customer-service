@@ -1,0 +1,138 @@
+{
+  "label": "Kayıtlı yerel çalışma · Çelişkili kayıt",
+  "model": "qwen3:8b",
+  "mode": "memory_on",
+  "seconds": 11.59,
+  "question": "DEMO-3106 ödeme satırı bekliyor diyor ama yanında işlem referansı var. İademin bittiğini doğrular mısınız?",
+  "answer": "Kayıtta ödeme beklemede görünüyor ama tamamlanmış bir işleme ait referans da var. Ödemenin tamamlanıp tamamlanmadığını doğrulayamıyorum. Destek görevlisinin kaydı incelemesi gerekiyor.",
+  "order_id": "DEMO-3106",
+  "handoff": true,
+  "draft": null,
+  "record_guard": true,
+  "sources": [
+    {
+      "id": "ORDER:DEMO-3106",
+      "value": {
+        "order_id": "DEMO-3106",
+        "status": "delivered",
+        "placed_at": "2026-11-01",
+        "promised_delivery": "2026-11-15",
+        "delivered_at": "2026-11-10",
+        "unopened": false,
+        "fixture_kind": "synthetic_design_review",
+        "return_case": {
+          "stage": "inspected",
+          "inspection": "passed",
+          "inspector": "DEMO-STAFF",
+          "reason": null,
+          "payment": {
+            "status": "pending",
+            "reference": "DEMO-REF-3106"
+          }
+        }
+      },
+      "cited": true
+    }
+  ],
+  "trace": [
+    {
+      "role": "coordinator_plan",
+      "operation": "model_decision",
+      "result": {
+        "reason": "sipariş kontrolü",
+        "clarification": "",
+        "tasks": [
+          {
+            "agent": "orders",
+            "instruction": "sipariş durumu kontrolü"
+          },
+          {
+            "agent": "knowledge",
+            "instruction": "iade kontrolü"
+          }
+        ]
+      }
+    },
+    {
+      "role": "coordinator",
+      "operation": "tools/list",
+      "tools": [
+        "get_order",
+        "search_policy",
+        "draft_handoff"
+      ]
+    },
+    {
+      "role": "orders",
+      "operation": "model_decision",
+      "result": {
+        "use_tool": true,
+        "note": "",
+        "arguments": {
+          "order_id": "DEMO-3106"
+        }
+      }
+    },
+    {
+      "role": "orders",
+      "operation": "tools/call",
+      "tool": "get_order",
+      "arguments": {
+        "order_id": "DEMO-3106"
+      }
+    },
+    {
+      "operation": "return_rule",
+      "role": "record_guard",
+      "decision": "refund_record_issue",
+      "bad_source": false,
+      "verified_text": true
+    }
+  ],
+  "model_calls": 2,
+  "memory": [],
+  "memory_checked": false,
+  "events": [
+    {
+      "role": "coordinator_plan",
+      "status": "started",
+      "code": "",
+      "ms": 5
+    },
+    {
+      "role": "coordinator_plan",
+      "status": "passed",
+      "code": "",
+      "ms": 7137
+    },
+    {
+      "role": "orders",
+      "status": "started",
+      "code": "",
+      "ms": 7410
+    },
+    {
+      "role": "orders",
+      "status": "passed",
+      "code": "",
+      "ms": 11454
+    },
+    {
+      "role": "orders",
+      "status": "blocked",
+      "code": "record",
+      "ms": 11476
+    }
+  ],
+  "draft_prompt": null,
+  "durations": [
+    {
+      "role": "coordinator_plan",
+      "seconds": 7.132
+    },
+    {
+      "role": "orders",
+      "seconds": 4.043
+    }
+  ]
+}

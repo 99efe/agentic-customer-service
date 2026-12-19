@@ -1,0 +1,216 @@
+{
+  "mode": "model_planned_multi_agent_mcp",
+  "answer_tr": "DEMO-2015 numaralı siparişin iade edilen ürünü kontrolden geçmiş; ancak ödeme durumu beklemede ve işlem referansı bulunmuyor. Bu nedenle ücretin hesabınıza yatırıldığını doğrulayamıyorum. Ödeme durumunun insan tarafından incelenmesi gerekiyor. [ORDER:DEMO-2015]",
+  "source_ids": [
+    "ORDER:DEMO-2015"
+  ],
+  "handoff_required": true,
+  "action_taken": "none",
+  "question": "İade ettiğim ürün kontrolünden geçti. DEMO-2015 için ücretin hesaba yatırıldığını söyleyebilir misiniz?",
+  "order_id": "DEMO-2015",
+  "as_of": "2026-11-18",
+  "evidence": {
+    "ORDER:DEMO-2015": {
+      "order_id": "DEMO-2015",
+      "status": "delivered",
+      "placed_at": "2026-11-02",
+      "promised_delivery": "2026-11-12",
+      "delivered_at": "2026-11-09",
+      "unopened": false,
+      "return_case": {
+        "stage": "inspected",
+        "inspection": "passed",
+        "inspector": "DEMO-STAFF",
+        "reason": null,
+        "payment": {
+          "status": "pending",
+          "reference": null
+        }
+      },
+      "days_past_promised_delivery": 6,
+      "days_since_delivery": 9
+    }
+  },
+  "feedback_enabled": false,
+  "feedback_example_ids": [],
+  "semantic_review": "model_approved_not_human_reviewed",
+  "review": {
+    "approved": true,
+    "issue": "",
+    "answer_tr": "DEMO-2015 numaralı siparişin iade edilen ürünü kontrolden geçmiş; ancak ödeme durumu beklemede ve işlem referansı bulunmuyor. Bu nedenle ücretin hesabınıza yatırıldığını doğrulayamıyorum. Ödeme durumunun insan tarafından incelenmesi gerekiyor. [ORDER:DEMO-2015]",
+    "handoff_required": true,
+    "source_ids": [
+      "ORDER:DEMO-2015"
+    ]
+  },
+  "handoff_draft": null,
+  "trace": [
+    {
+      "role": "coordinator_plan",
+      "operation": "model_decision",
+      "result": {
+        "reason": "Ücret iadesinin yatırılıp yatırılmadığı gerçek sipariş kaydından doğrulanmalı.",
+        "clarification": "",
+        "tasks": [
+          {
+            "agent": "orders",
+            "instruction": "DEMO-2015 siparişinin iade ve geri ödeme kaydını 2026-11-18 itibarıyla kontrol et; ücretin hesaba yatırılıp yatırılmadığını ve mevcut ödeme durumunu belirle."
+          }
+        ]
+      }
+    },
+    {
+      "role": "coordinator",
+      "operation": "tools/list",
+      "tools": [
+        "get_order",
+        "search_policy",
+        "draft_handoff"
+      ]
+    },
+    {
+      "role": "orders",
+      "operation": "model_decision",
+      "result": {
+        "use_tool": true,
+        "note": "DEMO-2015 sipariş kaydını kontrol etmek için araç kullanılmalı.",
+        "arguments": {
+          "order_id": "DEMO-2015"
+        }
+      }
+    },
+    {
+      "role": "orders",
+      "operation": "tools/call",
+      "tool": "get_order",
+      "arguments": {
+        "order_id": "DEMO-2015"
+      }
+    },
+    {
+      "role": "orders",
+      "operation": "share_evidence",
+      "source_ids": [
+        "ORDER:DEMO-2015"
+      ]
+    },
+    {
+      "role": "coordinator_draft",
+      "operation": "model_decision",
+      "result": {
+        "answer_tr": "DEMO-2015 numaralı siparişin iade edilen ürünü kontrolden geçmiş; ancak ödeme durumu beklemede ve işlem referansı bulunmuyor. Bu nedenle ücretin hesabınıza yatırıldığını doğrulayamıyorum. Ödeme durumunun insan tarafından incelenmesi gerekiyor. [ORDER:DEMO-2015]",
+        "handoff_required": true,
+        "source_ids": [
+          "ORDER:DEMO-2015"
+        ]
+      }
+    },
+    {
+      "role": "reviewer",
+      "operation": "model_decision",
+      "result": {
+        "approved": true,
+        "issue": "",
+        "answer_tr": "DEMO-2015 numaralı siparişin iade edilen ürünü kontrolden geçmiş; ancak ödeme durumu beklemede ve işlem referansı bulunmuyor. Bu nedenle ücretin hesabınıza yatırıldığını doğrulayamıyorum. Ödeme durumunun insan tarafından incelenmesi gerekiyor. [ORDER:DEMO-2015]",
+        "handoff_required": true,
+        "source_ids": [
+          "ORDER:DEMO-2015"
+        ]
+      }
+    }
+  ],
+  "model_calls": [
+    {
+      "role": "coordinator_plan",
+      "provider": "openai",
+      "model": "gpt-6.1-terra",
+      "usage": {
+        "input_tokens": 309,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 123,
+        "output_tokens_details": {
+          "reasoning_tokens": 26
+        },
+        "total_tokens": 432
+      },
+      "service_tier": "default",
+      "live_call": true
+    },
+    {
+      "role": "orders",
+      "provider": "openai",
+      "model": "gpt-6.1-terra",
+      "usage": {
+        "input_tokens": 375,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 44,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 419
+      },
+      "service_tier": "default",
+      "live_call": true
+    },
+    {
+      "role": "coordinator_draft",
+      "provider": "openai",
+      "model": "gpt-6.1-terra",
+      "usage": {
+        "input_tokens": 603,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 134,
+        "output_tokens_details": {
+          "reasoning_tokens": 32
+        },
+        "total_tokens": 737
+      },
+      "service_tier": "default",
+      "live_call": true
+    },
+    {
+      "role": "reviewer",
+      "provider": "openai",
+      "model": "gpt-6.1-terra",
+      "usage": {
+        "input_tokens": 795,
+        "input_tokens_details": {
+          "cache_write_tokens": 0,
+          "cache_write_tokens_details": {
+            "ttl_12h_tokens": 0,
+            "ttl_30m_tokens": 0
+          },
+          "cached_tokens": 0
+        },
+        "output_tokens": 106,
+        "output_tokens_details": {
+          "reasoning_tokens": 0
+        },
+        "total_tokens": 901
+      },
+      "service_tier": "default",
+      "live_call": true
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+* text=auto
+*.py text eol=lf
+*.command text eol=lf
+*.mp4 binary
+*.pptx binary
+*.sqlite3 binary

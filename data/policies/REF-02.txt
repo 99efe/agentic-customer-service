@@ -1,0 +1,5 @@
+ÖRNEK ŞİRKET POLİTİKASI - KURGU VERİ
+Sürüm: demo-vector-1
+REF-02: Bankaya yansımayan geri ödeme
+
+Mağaza geri ödemeyi geçerli bir referansla tamamlamış olsa da tutarın müşterinin banka hesabına geçtiği kesin değildir. Ekstrede görünmüyorsa işlem referansıyla kontrol istenir. Kesin gün verilmez.

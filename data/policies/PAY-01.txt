@@ -1,0 +1,5 @@
+ÖRNEK ŞİRKET POLİTİKASI - KURGU VERİ
+Sürüm: demo-vector-1
+PAY-01: Satın alma tahsilatı ve sipariş onayı
+
+Müşterinin mağazaya yaptığı havale veya kart ödemesi, mağazanın tahsilat kaydından kontrol edilir. Bankadan para çıkması tek başına yeterli değildir. Teyit yoksa sipariş oluştuğu söylenmez. İkinci ödeme istenmeden önce destek ekibi inceler.

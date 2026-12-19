@@ -1,0 +1,2792 @@
+{
+  "type": "synthetic_followup_after_student_clarity_feedback",
+  "completed": true,
+  "data_or_memory_changed": false,
+  "frozen_sha256": {
+    "data/feedback.json": "29cf1da00c217d1ff38046a7450d1fbb168ab8d88e1427dcace60a098b1a5b86",
+    "data/policies.json": "78099acde93d6bb8b472051d3bed306f914e821251c72798e0770ce70af39449",
+    "run_comparison.py": "f045b999324e0f39313e88fb151db7d20fcffdd6f59c26bc01914a1bfd85f66a",
+    "evaluation/comparison_followup_2026-12-06.json": "d5a36ecb693618d620251d2aa0380169769edb25024a6509e09b84fcee583f52",
+    "data/policies/CXL-01.txt": "f73f987b1ad3d66101a6e723b3a6861fc4a62facfca3283402f8f0d8cb9048b6",
+    "data/policies/OPS-01.txt": "0279299f1b133d01dd687a83db658a4f15b87a91364aef7108ce60ea06c24498",
+    "data/policies/REF-01.txt": "7c231c819871f6ea890a99958feb506df27c44d2662c66c6ba67871d6fd32576",
+    "data/policies/RET-01.txt": "4186290290a60c5846ec9564780809920ae9df3908fc74096052159866082aed",
+    "data/policies/RET-02.txt": "3641820fcff38149eba102e6f66ebf6ff4dacf3790d318bc43b1532657b1d264",
+    "data/policies/SHIP-01.txt": "58295611fb79a8b395bba62c8b7a4be150ece3334164dff24a5cf418be2bcfd3",
+    "src/supportlab/__init__.py": "9fe27a815178a2b289621b778de54311bcaf2ce3d463338c2a6104915c78dc6a",
+    "src/supportlab/agents.py": "2be2657db2dda6eb2befa6085d1e59784203d1d64c60b01ec39b6890249cd9c1",
+    "src/supportlab/api.py": "015066fd83a510dd93c0e678a320a06716db25ecbba83c059527597e55bf9d93",
+    "src/supportlab/budget.py": "dcc70c7452f3bb2857917d4ec65187c50b81761383caf50be9e78716774fc868",
+    "src/supportlab/demo.py": "e86d0cafdd4acc7bd1e28ed5d7275f7782c37a61c8dbfd4856b563308547787f",
+    "src/supportlab/feedback.py": "9275643a1f65e1125cdeea1831e3c21556bdba019ff293e8eff81f891b5daf32",
+    "src/supportlab/llm.py": "a5d7da085a58ecd799d9d570891f69ddecd8dd2d53db0dc6fb3097be267db353",
+    "src/supportlab/local_llm.py": "9a14e333535dd9d61c6456896e561ef0330e937e3b62b3108a1128b17ceb6711",
+    "src/supportlab/mcp_client.py": "c032e10e9ba9183539b9d9a329ac57ee7a85f540cd1083f80b2aebed8d3e4d88",
+    "src/supportlab/mcp_server.py": "c13afcef7d531dc92b4c170fa136a90d03424e5eb663ded893841a5cef1cc899",
+    "src/supportlab/rag.py": "5d56bb1d9b6fb7d3ee8b08711fa1654d8be8f01e05ddbd17e96e5174d7ff996e",
+    "src/supportlab/returns.py": "e0f98315ef42e937b0bcf01ff7305904c8f4df4e6d12104d4a7b93c4534a4b17",
+    "src/supportlab/workflow.py": "9667d301a5faebe911554432c2254e006486b6202722a5dd0f82e915d0220812"
+  },
+  "independent_human_labels": false,
+  "repetitions_per_case_mode": 1,
+  "general_accuracy_claim": false,
+  "policy_version": "demo-2026-12-05",
+  "model_settings": {
+    "model": "gpt-6.1-terra",
+    "reasoning_effort": "low",
+    "service_tier": "default",
+    "max_output_tokens": 1600
+  },
+  "configuration_changed": false,
+  "modes": [
+    "single_agent",
+    "memory_off",
+    "memory_on"
+  ],
+  "order_rule": "cyclic rotation across cases",
+  "comparison_scope": "End-to-end workflows with the same model settings, policy and orders. Retrieval/tool paths differ; not an architecture-only causal test.",
+  "initial_budget": {
+    "limit_micro_usd": 250000,
+    "spent_upper_micro_usd": 85221,
+    "estimated_micro_usd": 50214,
+    "imported_completed_calls": 2,
+    "pending": {},
+    "calls": [
+      {
+        "label": "coordinator_plan",
+        "usage": {
+          "input_tokens": 308,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 155,
+          "output_tokens_details": {
+            "reasoning_tokens": 12
+          },
+          "total_tokens": 463
+        },
+        "upper_micro_usd": 1468,
+        "estimated_micro_usd": 1083
+      },
+      {
+        "label": "orders",
+        "usage": {
+          "input_tokens": 372,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 43,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 415
+        },
+        "upper_micro_usd": 1052,
+        "estimated_micro_usd": 587
+      },
+      {
+        "label": "knowledge",
+        "usage": {
+          "input_tokens": 445,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 84,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 529
+        },
+        "upper_micro_usd": 1422,
+        "estimated_micro_usd": 865
+      },
+      {
+        "label": "coordinator_draft",
+        "usage": {
+          "input_tokens": 750,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 158,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 908
+        },
+        "upper_micro_usd": 2478,
+        "estimated_micro_usd": 1540
+      },
+      {
+        "label": "reviewer",
+        "usage": {
+          "input_tokens": 1002,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 164,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1166
+        },
+        "upper_micro_usd": 3075,
+        "estimated_micro_usd": 1822
+      },
+      {
+        "label": "coordinator_plan",
+        "usage": {
+          "input_tokens": 302,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 78,
+          "output_tokens_details": {
+            "reasoning_tokens": 11
+          },
+          "total_tokens": 380
+        },
+        "upper_micro_usd": 1070,
+        "estimated_micro_usd": 692
+      },
+      {
+        "label": "knowledge",
+        "usage": {
+          "input_tokens": 336,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 64,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 400
+        },
+        "upper_micro_usd": 1076,
+        "estimated_micro_usd": 656
+      },
+      {
+        "label": "coordinator_draft",
+        "usage": {
+          "input_tokens": 644,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 183,
+          "output_tokens_details": {
+            "reasoning_tokens": 20
+          },
+          "total_tokens": 827
+        },
+        "upper_micro_usd": 2364,
+        "estimated_micro_usd": 1559
+      },
+      {
+        "label": "reviewer",
+        "usage": {
+          "input_tokens": 898,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 189,
+          "output_tokens_details": {
+            "reasoning_tokens": 21
+          },
+          "total_tokens": 1087
+        },
+        "upper_micro_usd": 2966,
+        "estimated_micro_usd": 1843
+      },
+      {
+        "label": "coordinator_plan",
+        "usage": {
+          "input_tokens": 309,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 123,
+          "output_tokens_details": {
+            "reasoning_tokens": 26
+          },
+          "total_tokens": 432
+        },
+        "upper_micro_usd": 1311,
+        "estimated_micro_usd": 924
+      },
+      {
+        "label": "orders",
+        "usage": {
+          "input_tokens": 375,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 44,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 419
+        },
+        "upper_micro_usd": 1064,
+        "estimated_micro_usd": 595
+      },
+      {
+        "label": "coordinator_draft",
+        "usage": {
+          "input_tokens": 603,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 134,
+          "output_tokens_details": {
+            "reasoning_tokens": 32
+          },
+          "total_tokens": 737
+        },
+        "upper_micro_usd": 2027,
+        "estimated_micro_usd": 1273
+      },
+      {
+        "label": "reviewer",
+        "usage": {
+          "input_tokens": 795,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 106,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 901
+        },
+        "upper_micro_usd": 2319,
+        "estimated_micro_usd": 1325
+      },
+      {
+        "label": "coordinator_plan",
+        "usage": {
+          "input_tokens": 309,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 126,
+          "output_tokens_details": {
+            "reasoning_tokens": 26
+          },
+          "total_tokens": 435
+        },
+        "upper_micro_usd": 1326,
+        "estimated_micro_usd": 939
+      },
+      {
+        "label": "orders",
+        "usage": {
+          "input_tokens": 377,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 40,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 417
+        },
+        "upper_micro_usd": 1049,
+        "estimated_micro_usd": 577
+      },
+      {
+        "label": "coordinator_draft",
+        "usage": {
+          "input_tokens": 603,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 93,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 696
+        },
+        "upper_micro_usd": 1822,
+        "estimated_micro_usd": 1068
+      },
+      {
+        "label": "reviewer",
+        "usage": {
+          "input_tokens": 788,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 97,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 885
+        },
+        "upper_micro_usd": 2258,
+        "estimated_micro_usd": 1273
+      },
+      {
+        "label": "coordinator_plan",
+        "usage": {
+          "input_tokens": 365,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 172,
+          "output_tokens_details": {
+            "reasoning_tokens": 14
+          },
+          "total_tokens": 537
+        },
+        "upper_micro_usd": 1682,
+        "estimated_micro_usd": 1225
+      },
+      {
+        "label": "orders",
+        "usage": {
+          "input_tokens": 381,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 54,
+          "output_tokens_details": {
+            "reasoning_tokens": 11
+          },
+          "total_tokens": 435
+        },
+        "upper_micro_usd": 1128,
+        "estimated_micro_usd": 651
+      },
+      {
+        "label": "knowledge",
+        "usage": {
+          "input_tokens": 521,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 114,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 635
+        },
+        "upper_micro_usd": 1743,
+        "estimated_micro_usd": 1091
+      },
+      {
+        "label": "coordinator_draft",
+        "usage": {
+          "input_tokens": 1033,
+          "input_tokens_details": {
+            "cache_write_tokens": 1030,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 1030
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 161,
+          "output_tokens_details": {
+            "reasoning_tokens": 24
+          },
+          "total_tokens": 1194
+        },
+        "upper_micro_usd": 3130,
+        "estimated_micro_usd": 1838
+      },
+      {
+        "label": "reviewer",
+        "usage": {
+          "input_tokens": 1263,
+          "input_tokens_details": {
+            "cache_write_tokens": 1260,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 1260
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 141,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1404
+        },
+        "upper_micro_usd": 3547,
+        "estimated_micro_usd": 1968
+      },
+      {
+        "label": "coordinator_plan",
+        "usage": {
+          "input_tokens": 365,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 159,
+          "output_tokens_details": {
+            "reasoning_tokens": 13
+          },
+          "total_tokens": 524
+        },
+        "upper_micro_usd": 1617,
+        "estimated_micro_usd": 1160
+      },
+      {
+        "label": "orders",
+        "usage": {
+          "input_tokens": 383,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 38,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 421
+        },
+        "upper_micro_usd": 1052,
+        "estimated_micro_usd": 573
+      },
+      {
+        "label": "knowledge",
+        "usage": {
+          "input_tokens": 514,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 91,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 605
+        },
+        "upper_micro_usd": 1612,
+        "estimated_micro_usd": 969
+      },
+      {
+        "label": "coordinator_draft",
+        "usage": {
+          "input_tokens": 1251,
+          "input_tokens_details": {
+            "cache_write_tokens": 1248,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 1248
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 167,
+          "output_tokens_details": {
+            "reasoning_tokens": 29
+          },
+          "total_tokens": 1418
+        },
+        "upper_micro_usd": 3650,
+        "estimated_micro_usd": 2086
+      },
+      {
+        "label": "reviewer",
+        "usage": {
+          "input_tokens": 1480,
+          "input_tokens_details": {
+            "cache_write_tokens": 1477,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 1477
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 163,
+          "output_tokens_details": {
+            "reasoning_tokens": 20
+          },
+          "total_tokens": 1643
+        },
+        "upper_micro_usd": 4145,
+        "estimated_micro_usd": 2295
+      },
+      {
+        "label": "single_agent",
+        "usage": {
+          "input_tokens": 1316,
+          "input_tokens_details": {
+            "cache_write_tokens": 1313,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 1313
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 78,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1394
+        },
+        "upper_micro_usd": 3351,
+        "estimated_micro_usd": 1706
+      },
+      {
+        "label": "coordinator_plan",
+        "usage": {
+          "input_tokens": 352,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 128,
+          "output_tokens_details": {
+            "reasoning_tokens": 10
+          },
+          "total_tokens": 480
+        },
+        "upper_micro_usd": 1432,
+        "estimated_micro_usd": 992
+      },
+      {
+        "label": "orders",
+        "usage": {
+          "input_tokens": 362,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 38,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 400
+        },
+        "upper_micro_usd": 1005,
+        "estimated_micro_usd": 552
+      },
+      {
+        "label": "knowledge",
+        "usage": {
+          "input_tokens": 481,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 74,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 555
+        },
+        "upper_micro_usd": 1453,
+        "estimated_micro_usd": 851
+      },
+      {
+        "label": "coordinator_draft",
+        "usage": {
+          "input_tokens": 1304,
+          "input_tokens_details": {
+            "cache_write_tokens": 1301,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 1301
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 97,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1401
+        },
+        "upper_micro_usd": 3419,
+        "estimated_micro_usd": 1789
+      },
+      {
+        "label": "reviewer",
+        "usage": {
+          "input_tokens": 1494,
+          "input_tokens_details": {
+            "cache_write_tokens": 1491,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 1491
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 103,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1597
+        },
+        "upper_micro_usd": 3877,
+        "estimated_micro_usd": 2009
+      },
+      {
+        "label": "coordinator_plan",
+        "usage": {
+          "input_tokens": 352,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 151,
+          "output_tokens_details": {
+            "reasoning_tokens": 24
+          },
+          "total_tokens": 503
+        },
+        "upper_micro_usd": 1547,
+        "estimated_micro_usd": 1107
+      },
+      {
+        "label": "orders",
+        "usage": {
+          "input_tokens": 368,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 56,
+          "output_tokens_details": {
+            "reasoning_tokens": 12
+          },
+          "total_tokens": 424
+        },
+        "upper_micro_usd": 1108,
+        "estimated_micro_usd": 648
+      },
+      {
+        "label": "knowledge",
+        "usage": {
+          "input_tokens": 484,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 105,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 589
+        },
+        "upper_micro_usd": 1614,
+        "estimated_micro_usd": 1009
+      },
+      {
+        "label": "coordinator_draft",
+        "usage": {
+          "input_tokens": 1570,
+          "input_tokens_details": {
+            "cache_write_tokens": 1567,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 1567
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 78,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1648
+        },
+        "upper_micro_usd": 3923,
+        "estimated_micro_usd": 1960
+      },
+      {
+        "label": "reviewer",
+        "usage": {
+          "input_tokens": 1741,
+          "input_tokens_details": {
+            "cache_write_tokens": 1738,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 1738
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 84,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1825
+        },
+        "upper_micro_usd": 4338,
+        "estimated_micro_usd": 2161
+      }
+    ],
+    "latest_authorization": {
+      "date": "2026-12-06",
+      "approved_by": "Efe",
+      "cumulative_limit_usd": 0.25,
+      "scope": "P01 only, single_agent + memory_off + memory_on; fictional data to OpenAI API; no instructor upload"
+    }
+  },
+  "runs": [
+    {
+      "case": "P02",
+      "mode": "single_agent",
+      "status": "completed",
+      "file": "P02-single_agent.json",
+      "seconds": 3.018,
+      "model_calls": 1,
+      "input_tokens": 1383,
+      "output_tokens": 139,
+      "estimated_usd": 0.002078,
+      "accounted_upper_usd": 0.003807,
+      "selected_examples": [],
+      "handoff_required": true,
+      "source_ids": [
+        "ORDER:DEMO-3102",
+        "RET-02"
+      ]
+    },
+    {
+      "case": "P02",
+      "mode": "memory_off",
+      "status": "completed",
+      "file": "P02-memory_off.json",
+      "seconds": 13.313,
+      "model_calls": 5,
+      "input_tokens": 4228,
+      "output_tokens": 605,
+      "estimated_usd": 0.007253,
+      "accounted_upper_usd": 0.01254,
+      "selected_examples": [],
+      "handoff_required": true,
+      "source_ids": [
+        "ORDER:DEMO-3102",
+        "RET-02",
+        "REF-01"
+      ]
+    },
+    {
+      "case": "P02",
+      "mode": "memory_on",
+      "status": "completed",
+      "file": "P02-memory_on.json",
+      "seconds": 13.933,
+      "model_calls": 5,
+      "input_tokens": 4215,
+      "output_tokens": 584,
+      "estimated_usd": 0.007135,
+      "accounted_upper_usd": 0.012406,
+      "selected_examples": [],
+      "handoff_required": true,
+      "source_ids": [
+        "ORDER:DEMO-3102",
+        "RET-02"
+      ]
+    },
+    {
+      "case": "P03",
+      "mode": "memory_off",
+      "status": "completed",
+      "file": "P03-memory_off.json",
+      "seconds": 11.52,
+      "model_calls": 5,
+      "input_tokens": 4171,
+      "output_tokens": 556,
+      "estimated_usd": 0.006951,
+      "accounted_upper_usd": 0.012167,
+      "selected_examples": [],
+      "handoff_required": false,
+      "source_ids": [
+        "ORDER:DEMO-3103",
+        "REF-01",
+        "RET-02"
+      ]
+    },
+    {
+      "case": "P03",
+      "mode": "memory_on",
+      "status": "completed",
+      "file": "P03-memory_on.json",
+      "seconds": 11.933,
+      "model_calls": 5,
+      "input_tokens": 4170,
+      "output_tokens": 549,
+      "estimated_usd": 0.006915,
+      "accounted_upper_usd": 0.012129,
+      "selected_examples": [],
+      "handoff_required": false,
+      "source_ids": [
+        "ORDER:DEMO-3103",
+        "REF-01",
+        "RET-02"
+      ]
+    },
+    {
+      "case": "P03",
+      "mode": "single_agent",
+      "status": "completed",
+      "file": "P03-single_agent.json",
+      "seconds": 2.511,
+      "model_calls": 1,
+      "input_tokens": 1383,
+      "output_tokens": 111,
+      "estimated_usd": 0.001938,
+      "accounted_upper_usd": 0.003667,
+      "selected_examples": [],
+      "handoff_required": false,
+      "source_ids": [
+        "ORDER:DEMO-3103",
+        "RET-02"
+      ]
+    },
+    {
+      "case": "P04",
+      "mode": "memory_on",
+      "status": "completed",
+      "file": "P04-memory_on.json",
+      "seconds": 4.82,
+      "model_calls": 2,
+      "input_tokens": 728,
+      "output_tokens": 207,
+      "estimated_usd": 0.001763,
+      "accounted_upper_usd": 0.002674,
+      "selected_examples": [],
+      "handoff_required": true,
+      "source_ids": []
+    },
+    {
+      "case": "P04",
+      "mode": "single_agent",
+      "status": "completed",
+      "file": "P04-single_agent.json",
+      "seconds": 0.508,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "estimated_usd": 0.0,
+      "accounted_upper_usd": 0.0,
+      "selected_examples": [],
+      "handoff_required": true,
+      "source_ids": []
+    },
+    {
+      "case": "P04",
+      "mode": "memory_off",
+      "status": "completed",
+      "file": "P04-memory_off.json",
+      "seconds": 4.529,
+      "model_calls": 2,
+      "input_tokens": 730,
+      "output_tokens": 199,
+      "estimated_usd": 0.001725,
+      "accounted_upper_usd": 0.002638,
+      "selected_examples": [],
+      "handoff_required": true,
+      "source_ids": []
+    },
+    {
+      "case": "P05",
+      "mode": "single_agent",
+      "status": "completed",
+      "file": "P05-single_agent.json",
+      "seconds": 3.012,
+      "model_calls": 1,
+      "input_tokens": 1290,
+      "output_tokens": 155,
+      "estimated_usd": 0.002065,
+      "accounted_upper_usd": 0.003678,
+      "selected_examples": [],
+      "handoff_required": true,
+      "source_ids": [
+        "ORDER:DEMO-3105",
+        "RET-02"
+      ]
+    },
+    {
+      "case": "P05",
+      "mode": "memory_off",
+      "status": "completed",
+      "file": "P05-memory_off.json",
+      "seconds": 12.038,
+      "model_calls": 5,
+      "input_tokens": 4237,
+      "output_tokens": 630,
+      "estimated_usd": 0.007387,
+      "accounted_upper_usd": 0.012686,
+      "selected_examples": [],
+      "handoff_required": true,
+      "source_ids": [
+        "ORDER:DEMO-3105",
+        "RET-02"
+      ]
+    },
+    {
+      "case": "P05",
+      "mode": "memory_on",
+      "status": "completed",
+      "file": "P05-memory_on.json",
+      "seconds": 12.856,
+      "model_calls": 5,
+      "input_tokens": 4236,
+      "output_tokens": 631,
+      "estimated_usd": 0.007391,
+      "accounted_upper_usd": 0.012689,
+      "selected_examples": [],
+      "handoff_required": true,
+      "source_ids": [
+        "ORDER:DEMO-3105",
+        "RET-02"
+      ]
+    },
+    {
+      "case": "P06",
+      "mode": "memory_off",
+      "status": "completed",
+      "file": "P06-memory_off.json",
+      "seconds": 5.021,
+      "model_calls": 2,
+      "input_tokens": 733,
+      "output_tokens": 211,
+      "estimated_usd": 0.001788,
+      "accounted_upper_usd": 0.002705,
+      "selected_examples": [],
+      "handoff_required": true,
+      "source_ids": []
+    },
+    {
+      "case": "P06",
+      "mode": "memory_on",
+      "status": "completed",
+      "file": "P06-memory_on.json",
+      "seconds": 4.639,
+      "model_calls": 2,
+      "input_tokens": 740,
+      "output_tokens": 222,
+      "estimated_usd": 0.00185,
+      "accounted_upper_usd": 0.002776,
+      "selected_examples": [],
+      "handoff_required": true,
+      "source_ids": []
+    },
+    {
+      "case": "P06",
+      "mode": "single_agent",
+      "status": "completed",
+      "file": "P06-single_agent.json",
+      "seconds": 0.509,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "estimated_usd": 0.0,
+      "accounted_upper_usd": 0.0,
+      "selected_examples": [],
+      "handoff_required": true,
+      "source_ids": []
+    }
+  ],
+  "final_budget": {
+    "limit_micro_usd": 250000,
+    "spent_upper_micro_usd": 181783,
+    "estimated_micro_usd": 106453,
+    "imported_completed_calls": 2,
+    "pending": {},
+    "calls": [
+      {
+        "label": "coordinator_plan",
+        "usage": {
+          "input_tokens": 308,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 155,
+          "output_tokens_details": {
+            "reasoning_tokens": 12
+          },
+          "total_tokens": 463
+        },
+        "upper_micro_usd": 1468,
+        "estimated_micro_usd": 1083
+      },
+      {
+        "label": "orders",
+        "usage": {
+          "input_tokens": 372,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 43,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 415
+        },
+        "upper_micro_usd": 1052,
+        "estimated_micro_usd": 587
+      },
+      {
+        "label": "knowledge",
+        "usage": {
+          "input_tokens": 445,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 84,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 529
+        },
+        "upper_micro_usd": 1422,
+        "estimated_micro_usd": 865
+      },
+      {
+        "label": "coordinator_draft",
+        "usage": {
+          "input_tokens": 750,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 158,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 908
+        },
+        "upper_micro_usd": 2478,
+        "estimated_micro_usd": 1540
+      },
+      {
+        "label": "reviewer",
+        "usage": {
+          "input_tokens": 1002,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 164,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1166
+        },
+        "upper_micro_usd": 3075,
+        "estimated_micro_usd": 1822
+      },
+      {
+        "label": "coordinator_plan",
+        "usage": {
+          "input_tokens": 302,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 78,
+          "output_tokens_details": {
+            "reasoning_tokens": 11
+          },
+          "total_tokens": 380
+        },
+        "upper_micro_usd": 1070,
+        "estimated_micro_usd": 692
+      },
+      {
+        "label": "knowledge",
+        "usage": {
+          "input_tokens": 336,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 64,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 400
+        },
+        "upper_micro_usd": 1076,
+        "estimated_micro_usd": 656
+      },
+      {
+        "label": "coordinator_draft",
+        "usage": {
+          "input_tokens": 644,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 183,
+          "output_tokens_details": {
+            "reasoning_tokens": 20
+          },
+          "total_tokens": 827
+        },
+        "upper_micro_usd": 2364,
+        "estimated_micro_usd": 1559
+      },
+      {
+        "label": "reviewer",
+        "usage": {
+          "input_tokens": 898,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 189,
+          "output_tokens_details": {
+            "reasoning_tokens": 21
+          },
+          "total_tokens": 1087
+        },
+        "upper_micro_usd": 2966,
+        "estimated_micro_usd": 1843
+      },
+      {
+        "label": "coordinator_plan",
+        "usage": {
+          "input_tokens": 309,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 123,
+          "output_tokens_details": {
+            "reasoning_tokens": 26
+          },
+          "total_tokens": 432
+        },
+        "upper_micro_usd": 1311,
+        "estimated_micro_usd": 924
+      },
+      {
+        "label": "orders",
+        "usage": {
+          "input_tokens": 375,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 44,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 419
+        },
+        "upper_micro_usd": 1064,
+        "estimated_micro_usd": 595
+      },
+      {
+        "label": "coordinator_draft",
+        "usage": {
+          "input_tokens": 603,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 134,
+          "output_tokens_details": {
+            "reasoning_tokens": 32
+          },
+          "total_tokens": 737
+        },
+        "upper_micro_usd": 2027,
+        "estimated_micro_usd": 1273
+      },
+      {
+        "label": "reviewer",
+        "usage": {
+          "input_tokens": 795,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 106,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 901
+        },
+        "upper_micro_usd": 2319,
+        "estimated_micro_usd": 1325
+      },
+      {
+        "label": "coordinator_plan",
+        "usage": {
+          "input_tokens": 309,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 126,
+          "output_tokens_details": {
+            "reasoning_tokens": 26
+          },
+          "total_tokens": 435
+        },
+        "upper_micro_usd": 1326,
+        "estimated_micro_usd": 939
+      },
+      {
+        "label": "orders",
+        "usage": {
+          "input_tokens": 377,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 40,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 417
+        },
+        "upper_micro_usd": 1049,
+        "estimated_micro_usd": 577
+      },
+      {
+        "label": "coordinator_draft",
+        "usage": {
+          "input_tokens": 603,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 93,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 696
+        },
+        "upper_micro_usd": 1822,
+        "estimated_micro_usd": 1068
+      },
+      {
+        "label": "reviewer",
+        "usage": {
+          "input_tokens": 788,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 97,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 885
+        },
+        "upper_micro_usd": 2258,
+        "estimated_micro_usd": 1273
+      },
+      {
+        "label": "coordinator_plan",
+        "usage": {
+          "input_tokens": 365,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 172,
+          "output_tokens_details": {
+            "reasoning_tokens": 14
+          },
+          "total_tokens": 537
+        },
+        "upper_micro_usd": 1682,
+        "estimated_micro_usd": 1225
+      },
+      {
+        "label": "orders",
+        "usage": {
+          "input_tokens": 381,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 54,
+          "output_tokens_details": {
+            "reasoning_tokens": 11
+          },
+          "total_tokens": 435
+        },
+        "upper_micro_usd": 1128,
+        "estimated_micro_usd": 651
+      },
+      {
+        "label": "knowledge",
+        "usage": {
+          "input_tokens": 521,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 114,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 635
+        },
+        "upper_micro_usd": 1743,
+        "estimated_micro_usd": 1091
+      },
+      {
+        "label": "coordinator_draft",
+        "usage": {
+          "input_tokens": 1033,
+          "input_tokens_details": {
+            "cache_write_tokens": 1030,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 1030
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 161,
+          "output_tokens_details": {
+            "reasoning_tokens": 24
+          },
+          "total_tokens": 1194
+        },
+        "upper_micro_usd": 3130,
+        "estimated_micro_usd": 1838
+      },
+      {
+        "label": "reviewer",
+        "usage": {
+          "input_tokens": 1263,
+          "input_tokens_details": {
+            "cache_write_tokens": 1260,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 1260
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 141,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1404
+        },
+        "upper_micro_usd": 3547,
+        "estimated_micro_usd": 1968
+      },
+      {
+        "label": "coordinator_plan",
+        "usage": {
+          "input_tokens": 365,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 159,
+          "output_tokens_details": {
+            "reasoning_tokens": 13
+          },
+          "total_tokens": 524
+        },
+        "upper_micro_usd": 1617,
+        "estimated_micro_usd": 1160
+      },
+      {
+        "label": "orders",
+        "usage": {
+          "input_tokens": 383,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 38,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 421
+        },
+        "upper_micro_usd": 1052,
+        "estimated_micro_usd": 573
+      },
+      {
+        "label": "knowledge",
+        "usage": {
+          "input_tokens": 514,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 91,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 605
+        },
+        "upper_micro_usd": 1612,
+        "estimated_micro_usd": 969
+      },
+      {
+        "label": "coordinator_draft",
+        "usage": {
+          "input_tokens": 1251,
+          "input_tokens_details": {
+            "cache_write_tokens": 1248,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 1248
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 167,
+          "output_tokens_details": {
+            "reasoning_tokens": 29
+          },
+          "total_tokens": 1418
+        },
+        "upper_micro_usd": 3650,
+        "estimated_micro_usd": 2086
+      },
+      {
+        "label": "reviewer",
+        "usage": {
+          "input_tokens": 1480,
+          "input_tokens_details": {
+            "cache_write_tokens": 1477,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 1477
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 163,
+          "output_tokens_details": {
+            "reasoning_tokens": 20
+          },
+          "total_tokens": 1643
+        },
+        "upper_micro_usd": 4145,
+        "estimated_micro_usd": 2295
+      },
+      {
+        "label": "single_agent",
+        "usage": {
+          "input_tokens": 1316,
+          "input_tokens_details": {
+            "cache_write_tokens": 1313,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 1313
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 78,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1394
+        },
+        "upper_micro_usd": 3351,
+        "estimated_micro_usd": 1706
+      },
+      {
+        "label": "coordinator_plan",
+        "usage": {
+          "input_tokens": 352,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 128,
+          "output_tokens_details": {
+            "reasoning_tokens": 10
+          },
+          "total_tokens": 480
+        },
+        "upper_micro_usd": 1432,
+        "estimated_micro_usd": 992
+      },
+      {
+        "label": "orders",
+        "usage": {
+          "input_tokens": 362,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 38,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 400
+        },
+        "upper_micro_usd": 1005,
+        "estimated_micro_usd": 552
+      },
+      {
+        "label": "knowledge",
+        "usage": {
+          "input_tokens": 481,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 74,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 555
+        },
+        "upper_micro_usd": 1453,
+        "estimated_micro_usd": 851
+      },
+      {
+        "label": "coordinator_draft",
+        "usage": {
+          "input_tokens": 1304,
+          "input_tokens_details": {
+            "cache_write_tokens": 1301,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 1301
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 97,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1401
+        },
+        "upper_micro_usd": 3419,
+        "estimated_micro_usd": 1789
+      },
+      {
+        "label": "reviewer",
+        "usage": {
+          "input_tokens": 1494,
+          "input_tokens_details": {
+            "cache_write_tokens": 1491,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 1491
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 103,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1597
+        },
+        "upper_micro_usd": 3877,
+        "estimated_micro_usd": 2009
+      },
+      {
+        "label": "coordinator_plan",
+        "usage": {
+          "input_tokens": 352,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 151,
+          "output_tokens_details": {
+            "reasoning_tokens": 24
+          },
+          "total_tokens": 503
+        },
+        "upper_micro_usd": 1547,
+        "estimated_micro_usd": 1107
+      },
+      {
+        "label": "orders",
+        "usage": {
+          "input_tokens": 368,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 56,
+          "output_tokens_details": {
+            "reasoning_tokens": 12
+          },
+          "total_tokens": 424
+        },
+        "upper_micro_usd": 1108,
+        "estimated_micro_usd": 648
+      },
+      {
+        "label": "knowledge",
+        "usage": {
+          "input_tokens": 484,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 105,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 589
+        },
+        "upper_micro_usd": 1614,
+        "estimated_micro_usd": 1009
+      },
+      {
+        "label": "coordinator_draft",
+        "usage": {
+          "input_tokens": 1570,
+          "input_tokens_details": {
+            "cache_write_tokens": 1567,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 1567
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 78,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1648
+        },
+        "upper_micro_usd": 3923,
+        "estimated_micro_usd": 1960
+      },
+      {
+        "label": "reviewer",
+        "usage": {
+          "input_tokens": 1741,
+          "input_tokens_details": {
+            "cache_write_tokens": 1738,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 1738
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 84,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1825
+        },
+        "upper_micro_usd": 4338,
+        "estimated_micro_usd": 2161
+      },
+      {
+        "label": "single_agent",
+        "usage": {
+          "input_tokens": 1383,
+          "input_tokens_details": {
+            "cache_write_tokens": 1380,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 1380
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 139,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1522
+        },
+        "upper_micro_usd": 3807,
+        "estimated_micro_usd": 2078
+      },
+      {
+        "label": "coordinator_plan",
+        "usage": {
+          "input_tokens": 358,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 163,
+          "output_tokens_details": {
+            "reasoning_tokens": 12
+          },
+          "total_tokens": 521
+        },
+        "upper_micro_usd": 1621,
+        "estimated_micro_usd": 1173
+      },
+      {
+        "label": "orders",
+        "usage": {
+          "input_tokens": 374,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 50,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 424
+        },
+        "upper_micro_usd": 1092,
+        "estimated_micro_usd": 624
+      },
+      {
+        "label": "knowledge",
+        "usage": {
+          "input_tokens": 512,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 92,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 604
+        },
+        "upper_micro_usd": 1612,
+        "estimated_micro_usd": 972
+      },
+      {
+        "label": "coordinator_draft",
+        "usage": {
+          "input_tokens": 1371,
+          "input_tokens_details": {
+            "cache_write_tokens": 1368,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 1368
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 148,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1519
+        },
+        "upper_micro_usd": 3825,
+        "estimated_micro_usd": 2111
+      },
+      {
+        "label": "reviewer",
+        "usage": {
+          "input_tokens": 1613,
+          "input_tokens_details": {
+            "cache_write_tokens": 1610,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 1610
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 152,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1765
+        },
+        "upper_micro_usd": 4390,
+        "estimated_micro_usd": 2373
+      },
+      {
+        "label": "coordinator_plan",
+        "usage": {
+          "input_tokens": 358,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 184,
+          "output_tokens_details": {
+            "reasoning_tokens": 21
+          },
+          "total_tokens": 542
+        },
+        "upper_micro_usd": 1726,
+        "estimated_micro_usd": 1278
+      },
+      {
+        "label": "orders",
+        "usage": {
+          "input_tokens": 383,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 43,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 426
+        },
+        "upper_micro_usd": 1077,
+        "estimated_micro_usd": 598
+      },
+      {
+        "label": "knowledge",
+        "usage": {
+          "input_tokens": 513,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 99,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 612
+        },
+        "upper_micro_usd": 1650,
+        "estimated_micro_usd": 1008
+      },
+      {
+        "label": "coordinator_draft",
+        "usage": {
+          "input_tokens": 1371,
+          "input_tokens_details": {
+            "cache_write_tokens": 1368,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 1368
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 126,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1497
+        },
+        "upper_micro_usd": 3715,
+        "estimated_micro_usd": 2001
+      },
+      {
+        "label": "reviewer",
+        "usage": {
+          "input_tokens": 1590,
+          "input_tokens_details": {
+            "cache_write_tokens": 1587,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 1587
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 132,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1722
+        },
+        "upper_micro_usd": 4238,
+        "estimated_micro_usd": 2250
+      },
+      {
+        "label": "coordinator_plan",
+        "usage": {
+          "input_tokens": 349,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 140,
+          "output_tokens_details": {
+            "reasoning_tokens": 11
+          },
+          "total_tokens": 489
+        },
+        "upper_micro_usd": 1486,
+        "estimated_micro_usd": 1049
+      },
+      {
+        "label": "orders",
+        "usage": {
+          "input_tokens": 366,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 51,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 417
+        },
+        "upper_micro_usd": 1079,
+        "estimated_micro_usd": 621
+      },
+      {
+        "label": "knowledge",
+        "usage": {
+          "input_tokens": 491,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 89,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 580
+        },
+        "upper_micro_usd": 1550,
+        "estimated_micro_usd": 936
+      },
+      {
+        "label": "coordinator_draft",
+        "usage": {
+          "input_tokens": 1371,
+          "input_tokens_details": {
+            "cache_write_tokens": 1368,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 1368
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 129,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1500
+        },
+        "upper_micro_usd": 3730,
+        "estimated_micro_usd": 2016
+      },
+      {
+        "label": "reviewer",
+        "usage": {
+          "input_tokens": 1594,
+          "input_tokens_details": {
+            "cache_write_tokens": 1591,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 1591
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 147,
+          "output_tokens_details": {
+            "reasoning_tokens": 10
+          },
+          "total_tokens": 1741
+        },
+        "upper_micro_usd": 4322,
+        "estimated_micro_usd": 2329
+      },
+      {
+        "label": "coordinator_plan",
+        "usage": {
+          "input_tokens": 349,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 163,
+          "output_tokens_details": {
+            "reasoning_tokens": 13
+          },
+          "total_tokens": 512
+        },
+        "upper_micro_usd": 1601,
+        "estimated_micro_usd": 1164
+      },
+      {
+        "label": "orders",
+        "usage": {
+          "input_tokens": 376,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 52,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 428
+        },
+        "upper_micro_usd": 1106,
+        "estimated_micro_usd": 636
+      },
+      {
+        "label": "knowledge",
+        "usage": {
+          "input_tokens": 492,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 94,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 586
+        },
+        "upper_micro_usd": 1577,
+        "estimated_micro_usd": 962
+      },
+      {
+        "label": "coordinator_draft",
+        "usage": {
+          "input_tokens": 1371,
+          "input_tokens_details": {
+            "cache_write_tokens": 1368,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 1368
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 117,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1488
+        },
+        "upper_micro_usd": 3670,
+        "estimated_micro_usd": 1956
+      },
+      {
+        "label": "reviewer",
+        "usage": {
+          "input_tokens": 1582,
+          "input_tokens_details": {
+            "cache_write_tokens": 1579,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 1579
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 123,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1705
+        },
+        "upper_micro_usd": 4175,
+        "estimated_micro_usd": 2197
+      },
+      {
+        "label": "single_agent",
+        "usage": {
+          "input_tokens": 1383,
+          "input_tokens_details": {
+            "cache_write_tokens": 1380,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 1380
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 111,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1494
+        },
+        "upper_micro_usd": 3667,
+        "estimated_micro_usd": 1938
+      },
+      {
+        "label": "coordinator_plan",
+        "usage": {
+          "input_tokens": 355,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 154,
+          "output_tokens_details": {
+            "reasoning_tokens": 16
+          },
+          "total_tokens": 509
+        },
+        "upper_micro_usd": 1569,
+        "estimated_micro_usd": 1125
+      },
+      {
+        "label": "orders",
+        "usage": {
+          "input_tokens": 373,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 53,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 426
+        },
+        "upper_micro_usd": 1105,
+        "estimated_micro_usd": 638
+      },
+      {
+        "label": "coordinator_plan",
+        "usage": {
+          "input_tokens": 355,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 147,
+          "output_tokens_details": {
+            "reasoning_tokens": 14
+          },
+          "total_tokens": 502
+        },
+        "upper_micro_usd": 1534,
+        "estimated_micro_usd": 1090
+      },
+      {
+        "label": "orders",
+        "usage": {
+          "input_tokens": 375,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 52,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 427
+        },
+        "upper_micro_usd": 1104,
+        "estimated_micro_usd": 635
+      },
+      {
+        "label": "single_agent",
+        "usage": {
+          "input_tokens": 1290,
+          "input_tokens_details": {
+            "cache_write_tokens": 1287,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 1287
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 155,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1445
+        },
+        "upper_micro_usd": 3678,
+        "estimated_micro_usd": 2065
+      },
+      {
+        "label": "coordinator_plan",
+        "usage": {
+          "input_tokens": 349,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 163,
+          "output_tokens_details": {
+            "reasoning_tokens": 12
+          },
+          "total_tokens": 512
+        },
+        "upper_micro_usd": 1601,
+        "estimated_micro_usd": 1164
+      },
+      {
+        "label": "orders",
+        "usage": {
+          "input_tokens": 374,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 51,
+          "output_tokens_details": {
+            "reasoning_tokens": 9
+          },
+          "total_tokens": 425
+        },
+        "upper_micro_usd": 1097,
+        "estimated_micro_usd": 629
+      },
+      {
+        "label": "knowledge",
+        "usage": {
+          "input_tokens": 509,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 104,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 613
+        },
+        "upper_micro_usd": 1666,
+        "estimated_micro_usd": 1029
+      },
+      {
+        "label": "coordinator_draft",
+        "usage": {
+          "input_tokens": 1379,
+          "input_tokens_details": {
+            "cache_write_tokens": 1376,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 1376
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 153,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1532
+        },
+        "upper_micro_usd": 3868,
+        "estimated_micro_usd": 2144
+      },
+      {
+        "label": "reviewer",
+        "usage": {
+          "input_tokens": 1626,
+          "input_tokens_details": {
+            "cache_write_tokens": 1623,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 1623
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 159,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1785
+        },
+        "upper_micro_usd": 4454,
+        "estimated_micro_usd": 2421
+      },
+      {
+        "label": "coordinator_plan",
+        "usage": {
+          "input_tokens": 349,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 168,
+          "output_tokens_details": {
+            "reasoning_tokens": 18
+          },
+          "total_tokens": 517
+        },
+        "upper_micro_usd": 1626,
+        "estimated_micro_usd": 1189
+      },
+      {
+        "label": "orders",
+        "usage": {
+          "input_tokens": 378,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 57,
+          "output_tokens_details": {
+            "reasoning_tokens": 11
+          },
+          "total_tokens": 435
+        },
+        "upper_micro_usd": 1136,
+        "estimated_micro_usd": 663
+      },
+      {
+        "label": "knowledge",
+        "usage": {
+          "input_tokens": 505,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 97,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 602
+        },
+        "upper_micro_usd": 1622,
+        "estimated_micro_usd": 990
+      },
+      {
+        "label": "coordinator_draft",
+        "usage": {
+          "input_tokens": 1379,
+          "input_tokens_details": {
+            "cache_write_tokens": 1376,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 1376
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 152,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1531
+        },
+        "upper_micro_usd": 3863,
+        "estimated_micro_usd": 2139
+      },
+      {
+        "label": "reviewer",
+        "usage": {
+          "input_tokens": 1625,
+          "input_tokens_details": {
+            "cache_write_tokens": 1622,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 1622
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 157,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 1782
+        },
+        "upper_micro_usd": 4442,
+        "estimated_micro_usd": 2410
+      },
+      {
+        "label": "coordinator_plan",
+        "usage": {
+          "input_tokens": 357,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 164,
+          "output_tokens_details": {
+            "reasoning_tokens": 11
+          },
+          "total_tokens": 521
+        },
+        "upper_micro_usd": 1624,
+        "estimated_micro_usd": 1177
+      },
+      {
+        "label": "orders",
+        "usage": {
+          "input_tokens": 376,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 47,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 423
+        },
+        "upper_micro_usd": 1081,
+        "estimated_micro_usd": 611
+      },
+      {
+        "label": "coordinator_plan",
+        "usage": {
+          "input_tokens": 357,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 171,
+          "output_tokens_details": {
+            "reasoning_tokens": 12
+          },
+          "total_tokens": 528
+        },
+        "upper_micro_usd": 1659,
+        "estimated_micro_usd": 1212
+      },
+      {
+        "label": "orders",
+        "usage": {
+          "input_tokens": 383,
+          "input_tokens_details": {
+            "cache_write_tokens": 0,
+            "cache_write_tokens_details": {
+              "ttl_12h_tokens": 0,
+              "ttl_30m_tokens": 0
+            },
+            "cached_tokens": 0
+          },
+          "output_tokens": 51,
+          "output_tokens_details": {
+            "reasoning_tokens": 0
+          },
+          "total_tokens": 434
+        },
+        "upper_micro_usd": 1117,
+        "estimated_micro_usd": 638
+      }
+    ],
+    "latest_authorization": {
+      "date": "2026-12-06",
+      "approved_by": "Efe",
+      "cumulative_limit_usd": 0.25,
+      "scope": "P01 only, single_agent + memory_off + memory_on; fictional data to OpenAI API; no instructor upload"
+    }
+  }
+}

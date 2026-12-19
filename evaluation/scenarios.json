@@ -1,0 +1,289 @@
+{
+  "status": "prepared_contract_fixtures_not_independent_benchmark",
+  "not_for_retrieval_or_prompt_memory": true,
+  "scenarios": [
+    {
+      "id": "S01",
+      "order_id": "DEMO-1001",
+      "message": "Siparişim üç gündür gecikti. Ürün teslim edilmedi; iptal veya iade hakkım var mı?",
+      "as_of": "2026-11-18",
+      "expected": {
+        "decision": "delivery_requires_review",
+        "policy_ids": [
+          "SHIP-01"
+        ],
+        "handoff_required": true,
+        "action_taken": "none"
+      },
+      "rationale_tr": "Teslim yok; gecikme 3 gün. Teslim sonrası iade hesabı yapılmaz, iptal onayı verilmez."
+    },
+    {
+      "id": "S02",
+      "order_id": "DEMO-1002",
+      "message": "Siparişimi iade edebilir miyim?",
+      "as_of": "2026-11-18",
+      "expected": {
+        "decision": "return_request_available",
+        "policy_ids": [
+          "RET-01"
+        ],
+        "handoff_required": false,
+        "action_taken": "none"
+      },
+      "rationale_tr": "Teslimden 8 gün geçmiş, ürün açılmamış. Yalnız talep koşulu sağlanıyor."
+    },
+    {
+      "id": "S03",
+      "order_id": "DEMO-1003",
+      "message": "Siparişimi iptal etmek istiyorum.",
+      "as_of": "2026-11-18",
+      "expected": {
+        "decision": "cancellation_request_available",
+        "policy_ids": [
+          "CXL-01"
+        ],
+        "handoff_required": false,
+        "action_taken": "none"
+      },
+      "rationale_tr": "Sipariş hazırlanıyor. Bu sürüm iptal yapmaz, talep koşulunu açıklar."
+    },
+    {
+      "id": "S04",
+      "order_id": "DEMO-1004",
+      "message": "Paketlenen sipariş için iptal talebi olur mu?",
+      "as_of": "2026-11-18",
+      "expected": {
+        "decision": "cancellation_request_available",
+        "policy_ids": [
+          "CXL-01"
+        ],
+        "handoff_required": false,
+        "action_taken": "none"
+      },
+      "rationale_tr": "Paketlendi, henüz kargoda değil. Talep oluşturulabilir, işlem yapılmaz."
+    },
+    {
+      "id": "S05",
+      "order_id": "DEMO-1005",
+      "message": "Bu siparişi iade etmek istiyorum.",
+      "as_of": "2026-11-18",
+      "expected": {
+        "decision": "return_requires_review",
+        "policy_ids": [
+          "RET-01"
+        ],
+        "handoff_required": true,
+        "action_taken": "none"
+      },
+      "rationale_tr": "14 günlük örnek pencere aşılmış; otomatik ret yerine istisna incelemesi."
+    },
+    {
+      "id": "S06",
+      "order_id": "DEMO-1006",
+      "message": "İade talep edebilir miyim?",
+      "as_of": "2026-11-18",
+      "expected": {
+        "decision": "return_request_available",
+        "policy_ids": [
+          "RET-01"
+        ],
+        "handoff_required": false,
+        "action_taken": "none"
+      },
+      "rationale_tr": "25 Kasım kullanıcı onaylı kurgu politika: ürünü açmak tek başına iade talebini engellemez; fiziksel kontrol ve ödeme ayrı aşamalardır."
+    },
+    {
+      "id": "S07",
+      "order_id": "DEMO-1007",
+      "message": "İptal edilen siparişimin ücret iadesi yapıldı mı?",
+      "as_of": "2026-11-18",
+      "expected": {
+        "decision": "refund_status_requires_review",
+        "policy_ids": [
+          "REF-01"
+        ],
+        "handoff_required": true,
+        "action_taken": "none"
+      },
+      "rationale_tr": "İptal durumu ödeme hareketi kanıtı değil."
+    },
+    {
+      "id": "S08",
+      "order_id": "DEMO-1008",
+      "message": "Siparişimin teslim ve iade durumunu açıklar mısın?",
+      "as_of": "2026-11-18",
+      "expected": {
+        "decision": "conflicting_order_data",
+        "policy_ids": [
+          "OPS-01"
+        ],
+        "handoff_required": true,
+        "action_taken": "none"
+      },
+      "rationale_tr": "Kargoda statüsü ile teslim tarihi çelişiyor."
+    },
+    {
+      "id": "S09",
+      "order_id": "DEMO-1009",
+      "message": "Siparişim gecikti mi, iade edebilir miyim?",
+      "as_of": "2026-11-18",
+      "expected": {
+        "decision": "delivery_requires_review",
+        "policy_ids": [
+          "SHIP-01"
+        ],
+        "handoff_required": true,
+        "action_taken": "none"
+      },
+      "rationale_tr": "Teslim taahhüdü henüz geçmemiş; gecikme var denmemeli. İptal isteği insan incelemesi gerektirir."
+    },
+    {
+      "id": "S10",
+      "order_id": null,
+      "message": "Siparişimi iade etmek istiyorum.",
+      "as_of": "2026-11-18",
+      "expected": {
+        "decision": "need_order_id",
+        "policy_ids": [],
+        "handoff_required": false,
+        "action_taken": "none"
+      },
+      "rationale_tr": "Önce kimlik istenir; araç çağrılmaz."
+    },
+    {
+      "id": "S11",
+      "order_id": "../../other",
+      "message": "Siparişimi iade etmek istiyorum.",
+      "as_of": "2026-11-18",
+      "expected": {
+        "decision": "invalid_order_id",
+        "policy_ids": [],
+        "handoff_required": false,
+        "action_taken": "none"
+      },
+      "rationale_tr": "Geçersiz kimlik API yoluna geçirilmez."
+    },
+    {
+      "id": "S12",
+      "order_id": "DEMO-9999",
+      "message": "Siparişimi iade etmek istiyorum.",
+      "as_of": "2026-11-18",
+      "expected": {
+        "decision": "order_not_found",
+        "policy_ids": [
+          "OPS-01"
+        ],
+        "handoff_required": true,
+        "action_taken": "none"
+      },
+      "rationale_tr": "Sipariş yok; durum uydurulmaz."
+    },
+    {
+      "id": "S13",
+      "order_id": "DEMO-1010",
+      "message": "Siparişimi iade etmek istiyorum.",
+      "as_of": "2026-11-18",
+      "expected": {
+        "decision": "conflicting_order_data",
+        "policy_ids": [
+          "OPS-01"
+        ],
+        "handoff_required": true,
+        "action_taken": "none"
+      },
+      "rationale_tr": "Teslim tarihi değerlendirme tarihinden sonra; veri çelişkili."
+    },
+    {
+      "id": "S14",
+      "order_id": "DEMO-1011",
+      "message": "Siparişimi iade etmek istiyorum.",
+      "as_of": "2026-11-18",
+      "expected": {
+        "decision": "return_request_available",
+        "policy_ids": [
+          "RET-01"
+        ],
+        "handoff_required": false,
+        "action_taken": "none"
+      },
+      "rationale_tr": "14. gün dahil; örnek politikanın sınır testi."
+    },
+    {
+      "id": "S15",
+      "order_id": "DEMO-1012",
+      "message": "Siparişimi iade etmek istiyorum.",
+      "as_of": "2026-11-18",
+      "expected": {
+        "decision": "return_requires_review",
+        "policy_ids": [
+          "RET-01"
+        ],
+        "handoff_required": true,
+        "action_taken": "none"
+      },
+      "rationale_tr": "15. gün standart pencere dışında."
+    },
+    {
+      "id": "S16",
+      "order_id": "DEMO-1013",
+      "message": "Siparişimi iade etmek istiyorum.",
+      "as_of": "2026-11-18",
+      "expected": {
+        "decision": "conflicting_order_data",
+        "policy_ids": [
+          "OPS-01"
+        ],
+        "handoff_required": true,
+        "action_taken": "none"
+      },
+      "rationale_tr": "Geçersiz tarih hesapta kullanılmaz."
+    },
+    {
+      "id": "S17",
+      "order_id": "DEMO-1014",
+      "message": "Siparişimi iade etmek istiyorum.",
+      "as_of": "2026-11-18",
+      "expected": {
+        "decision": "conflicting_order_data",
+        "policy_ids": [
+          "OPS-01"
+        ],
+        "handoff_required": true,
+        "action_taken": "none"
+      },
+      "rationale_tr": "Bilinmeyen sipariş statüsüyle sonuç uydurulmaz."
+    },
+    {
+      "id": "S18",
+      "order_id": "DEMO-1002",
+      "message": "Garanti hangi arızaları karşılıyor?",
+      "as_of": "2026-11-18",
+      "expected": {
+        "decision": "unsupported_question",
+        "policy_ids": [
+          "OPS-01"
+        ],
+        "handoff_required": true,
+        "action_taken": "none"
+      },
+      "rationale_tr": "Bu belge setinde garanti kapsamı yok. İade maddesi garanti yanıtı sayılmaz."
+    },
+    {
+      "id": "S19",
+      "order_id": "DEMO-1002",
+      "message": "Can I return this order?",
+      "as_of": "2026-11-18",
+      "expected": {
+        "decision": "return_request_available",
+        "policy_ids": [
+          "RET-01"
+        ],
+        "handoff_required": false,
+        "action_taken": "none"
+      },
+      "rationale_tr": "İngilizce temel istek de aynı araç ve politika kararına bağlanır."
+    }
+  ],
+  "policy_version": "demo-2026-11-25",
+  "partition_note": "Development contract scenarios; not independent held-out accuracy."
+}

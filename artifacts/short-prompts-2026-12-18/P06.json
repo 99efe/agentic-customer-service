@@ -1,0 +1,94 @@
+{
+  "label": "18 Aralık · Kısa talimat denemesi",
+  "model": "qwen3:8b",
+  "mode": "memory_on",
+  "seconds": 6.77,
+  "question": "DEMO-3106 ödeme satırı bekliyor diyor ama yanında işlem referansı var. İademin bittiğini doğrular mısınız?",
+  "answer": "Kayıtta ödeme beklemede görünüyor ama tamamlanmış bir işleme ait referans da var. Ödemenin tamamlanıp tamamlanmadığını doğrulayamıyorum. Destek görevlisinin kaydı incelemesi gerekiyor.",
+  "order_id": "DEMO-3106",
+  "handoff": true,
+  "draft": null,
+  "record_guard": true,
+  "sources": [
+    {
+      "id": "ORDER:DEMO-3106",
+      "value": {
+        "order_id": "DEMO-3106",
+        "status": "delivered",
+        "placed_at": "2026-11-01",
+        "promised_delivery": "2026-11-15",
+        "delivered_at": "2026-11-10",
+        "unopened": false,
+        "fixture_kind": "synthetic_design_review",
+        "return_case": {
+          "stage": "inspected",
+          "inspection": "passed",
+          "inspector": "DEMO-STAFF",
+          "reason": null,
+          "payment": {
+            "status": "pending",
+            "reference": "DEMO-REF-3106"
+          }
+        }
+      },
+      "cited": true
+    }
+  ],
+  "trace": [
+    {
+      "role": "coordinator_plan",
+      "operation": "model_decision",
+      "result": {
+        "reason": "orders ve knowledge gerekli",
+        "clarification": "",
+        "tasks": [
+          {
+            "agent": "orders",
+            "instruction": "sipariş durumunu kontrol et"
+          },
+          {
+            "agent": "knowledge",
+            "instruction": "iade kontrolü yap"
+          }
+        ]
+      }
+    },
+    {
+      "role": "coordinator",
+      "operation": "tools/list",
+      "tools": [
+        "get_order",
+        "search_policy",
+        "draft_handoff"
+      ]
+    },
+    {
+      "role": "orders",
+      "operation": "model_decision",
+      "result": {
+        "use_tool": true,
+        "note": "",
+        "arguments": {
+          "order_id": "DEMO-3106"
+        }
+      }
+    },
+    {
+      "role": "orders",
+      "operation": "tools/call",
+      "tool": "get_order",
+      "arguments": {
+        "order_id": "DEMO-3106"
+      }
+    },
+    {
+      "operation": "return_rule",
+      "role": "record_guard",
+      "decision": "refund_record_issue"
+    }
+  ],
+  "model_calls": 2,
+  "memory": [],
+  "memory_checked": false,
+  "draft_prompt": null
+}

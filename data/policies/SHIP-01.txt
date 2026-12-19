@@ -1,0 +1,5 @@
+ÖRNEK ŞİRKET POLİTİKASI - KURGU VERİ
+Sürüm: demo-2026-11-18
+SHIP-01: Kargodaki ve teslim edilmemiş sipariş
+
+Kargodaki siparişte taahhüt edilen teslim tarihi geçmişse kargo incelemesi istenir. Teslim edilmemiş sipariş için teslim sonrası iade süresi başlamaz. İptal talebi destek görevlisince değerlendirilir. Onay veya ücret iadesi yapıldığı söylenmez.

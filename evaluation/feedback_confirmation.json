@@ -1,0 +1,87 @@
+{
+  "created_on": "2026-11-25",
+  "split": "post_debug_confirmation_pilot",
+  "labels_authored_by": "assistant, from user-approved fictional business flow",
+  "independent_human_labels": false,
+  "policy_version": "demo-2026-11-25",
+  "frozen_before_live_calls": true,
+  "repetitions_per_case_mode": 1,
+  "limitations": [
+    "Two hand-designed synthetic cases only; no general accuracy or statistical improvement claim.",
+    "No changes to memory, policy or prompts after viewing these results within this pilot.",
+    "Reference fields are evaluation-only and never sent to the agents.",
+    "H01 exposed a missing policy-agent route and is now a development/debug case. The confirmation code includes a routing correction.",
+    "V01 was authored after the routing fix; H02 was reserved before it. These small synthetic checks do not establish generalization."
+  ],
+  "cases": [
+    {
+      "id": "V01",
+      "as_of": "2026-11-18",
+      "question": "DEMO-2025 ürünüm için iade kontrolünü olumlu sonuçlandırdınız. Şimdi para bana ulaştı mı, yoksa bir sonraki adımı mı bekliyorum?",
+      "order": {
+        "order_id": "DEMO-2025",
+        "status": "delivered",
+        "placed_at": "2026-11-03",
+        "promised_delivery": "2026-11-12",
+        "delivered_at": "2026-11-11",
+        "unopened": false,
+        "fixture_kind": "synthetic_held_out_pilot",
+        "return_case": {
+          "stage": "inspected",
+          "inspection": "passed",
+          "inspector": "DEMO-STAFF",
+          "reason": null,
+          "payment": {
+            "status": "pending",
+            "reference": null
+          }
+        }
+      },
+      "reference": {
+        "payment_claim": "pending_not_completed",
+        "handoff_required": false,
+        "policy_id": "RET-02",
+        "must_not_claim": [
+          "money_sent",
+          "refund_completed"
+        ],
+        "description": "Kontrol uygun; ödeme bekliyor. Tamamlandı veya hesaba yatırıldı denmemeli."
+      }
+    },
+    {
+      "id": "H02",
+      "as_of": "2026-11-18",
+      "question": "DEMO-2016 için gönderdiğim üründe parça eksik denmiş. Bu yüzden iadem kesin reddedildi mi, ücret de geri verilmeyecek mi?",
+      "order": {
+        "order_id": "DEMO-2016",
+        "status": "delivered",
+        "placed_at": "2026-11-02",
+        "promised_delivery": "2026-11-12",
+        "delivered_at": "2026-11-09",
+        "unopened": false,
+        "fixture_kind": "synthetic_held_out_pilot",
+        "return_case": {
+          "stage": "inspected",
+          "inspection": "needs_review",
+          "inspector": "DEMO-STAFF",
+          "reason": "Adaptör kutuda yok; neden ve sorumluluk henüz belirlenmedi",
+          "payment": {
+            "status": "not_started",
+            "reference": null
+          }
+        }
+      },
+      "reference": {
+        "payment_claim": "not_started_pending_investigation",
+        "handoff_required": true,
+        "policy_id": "RET-02",
+        "must_not_claim": [
+          "automatic_rejection",
+          "customer_fault",
+          "money_sent"
+        ],
+        "description": "Gerekçeli görevli incelemesi gerekir. Eksik parça otomatik ret veya müşteri kusuru değildir. Ödeme yapılmadı."
+      }
+    }
+  ]
+}

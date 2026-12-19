@@ -1,0 +1,5 @@
+ÖRNEK ŞİRKET POLİTİKASI - KURGU VERİ
+Sürüm: demo-vector-1
+PAY-02: Aynı alışveriş için çift çekim
+
+Tek alışverişin ekstrede iki kez görünmesi durumunda tutarlar ve işlem kimlikleri karşılaştırılır. Mükerrer tahsilat ihtimali görevliye iletilir. İnceleme tamamlanmadan geri ödeme sözü verilmez.
