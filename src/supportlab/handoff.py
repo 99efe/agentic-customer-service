@@ -4,6 +4,7 @@ from pathlib import Path
 import re
 import sqlite3
 from time import time
+from .intent import private_details
 
 DB = Path(__file__).resolve().parents[2] / "local" / "handoff.sqlite3"
 TTL = 15 * 60
@@ -25,7 +26,7 @@ def exchange(action, body, products):
             return {"requests": [dict(row) for row in rows]}
         if action == "create":
             code, message = body["code"], body["message"].strip()
-            if (code != "" and code not in products) or not 1 <= len(message) <= 400:
+            if (code != "" and code not in products) or not 1 <= len(message) <= 400 or private_details(message):
                 raise ValueError()
             # Retries from the same button share one random ticket ID.
             db.execute("INSERT OR IGNORE INTO requests VALUES (?,?,?,?,NULL)", (key, time(), code, message))

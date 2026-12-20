@@ -31,6 +31,18 @@ async function check(engine) {
     assert.match(await ask("İadem ne durumda?"),/bekliyor/);
     assert.equal(await p.locator("details,pre,nav,#lab,#desk,#history button").count(),0);
     assert.doesNotMatch(await p.innerText("body"),/Semantik|Qwen|belge|prompt|DEMO-|kurgu|ajan testi|Kaydı incele|RET-|REF-/i);
+    assert.match(await ask("1002 TL ödedim, siparişim nerede?"),/teslim/);
+    assert.match(await p.innerText("#chat-title"),/3101/);
+    const delivery = await ask("İade istemiyorum, kargom nerede?");
+    assert.match(delivery,/teslim/);
+    assert.doesNotMatch(delivery,/iade|varış saati/i);
+    const duplicate = await ask("Kartımdan iki kez para çekildi. Fazla ödeme aldınız mı?");
+    assert.match(duplicate,/karşılaştır/);
+    assert.doesNotMatch(duplicate,/alındı|geri ödendi|iletildi|PAY-02/);
+    assert.equal(await p.locator("#history .offer button").count(),1);
+    await p.click("#reset");
+    assert.match(await ask("Ürünü kaç gün içinde iade edebilirim?"),/Teslim.*14 gün/);
+    assert.equal(await p.locator("#catalog [aria-pressed=true]").count(),0);
     await select("3106");
     assert.doesNotMatch(await p.innerText("#history"),/bekliyor/);
     assert.match(await ask("İadem ne durumda?"),/uyuşmuyor/);

@@ -1,0 +1,96 @@
+﻿No,Seçili,Mesaj,Dönen kod,Yanıt,Kaynak,Destek düğmesi,Saniye,Kontrol
+1,3101,"1002 TL ödedim, siparişim nerede?",3101,Siparişinizin ödemesi alındı. Sipariş 10.11.2026 tarihinde teslim edilmiş görünüyor. Teslim almadıysanız lütfen destek ekibimizle iletişime geçin.,,1,0.57,Geçti
+2,3101,"İade istemiyorum, kargom nerede?",3101,Sipariş 10.11.2026 tarihinde teslim edilmiş görünüyor. Teslim almadıysanız lütfen destek ekibimizle iletişime geçin.,,1,0.58,Geçti
+3,3101,Kartımdan iki kez para çekildi. Fazla ödeme aldınız mı?,3101,Aynı sipariş için iki kez ücret alınıp alınmadığını buradan doğrulayamıyorum. Destek ekibimiz tutarları ve işlem numaralarını karşılaştırabilir. İnceleme için mesajınızı yetkiliye iletebilirsiniz.,PAY-02,1,0.86,Geçti
+4,1001,Ürünü kaç gün içinde iade edebilirim?,1001,Teslim tarihinden itibaren 14 gün içinde iade talebi oluşturabilirsiniz.,RET-01,0,1.03,Geçti
+5,,Ürünü kaç gün içinde iade edebilirim?,,Teslim tarihinden itibaren 14 gün içinde iade talebi oluşturabilirsiniz.,RET-01,0,1.01,Geçti
+6,3101,"Kartımın son dört hanesi 1002, ödeme size ulaştı mı?",3101,Siparişinizin ödemesi alındı.,PAY-01,0,2.15,Geçti
+7,3101,"2026 yılında aldım, kargom nerede?",3101,Sipariş 10.11.2026 tarihinde teslim edilmiş görünüyor. Teslim almadıysanız lütfen destek ekibimizle iletişime geçin.,SHIP-02,1,1.82,Geçti
+8,3101,"1002,50 ₺ ödedim. Paketim ne oldu?",3101,Siparişinizin ödemesi alındı. Sipariş 10.11.2026 tarihinde teslim edilmiş görünüyor. Teslim almadıysanız lütfen destek ekibimizle iletişime geçin.,SHIP-02,1,1.87,Geçti
+9,3101,İade etmek istemiyorum. Siparişim nerede?,3101,Sipariş 10.11.2026 tarihinde teslim edilmiş görünüyor. Teslim almadıysanız lütfen destek ekibimizle iletişime geçin.,SHIP-02,1,1.82,Geçti
+10,3101,"İade değil, ödemem size ulaştı mı?",3101,Siparişinizin ödemesi alındı.,PAY-01,0,2.08,Geçti
+11,3101,"Kargo değil, paramı geri yatırdınız mı?",3101,İade talebiniz onaylandı. Ücret iadeniz hâlâ bekliyor. Ürün kontrolü ve geri ödeme iki ayrı adımdır.,RET-02,0,1.98,Geçti
+12,3101,Teslim edildi yazıyor fakat ben teslim almadım.,3101,Paketinizi teslim almadığınızı bildirdiniz. Destek ekibimiz kargo firmasıyla teslimat kaydını kontrol edebilir.,SHIP-02,1,1.44,Geçti
+13,3101,Ödeme yapmadım. Kartımdan izinsiz para çekilmiş.,3101,Bu işlemi size ait bir ödeme olarak doğrulayamıyorum. Lütfen kart bilgilerinizi paylaşmadan destek ekibimize inceleme için iletin.,,1,0.0,Geçti
+14,3101,Karttan iki defa tahsil edilmiş,3101,Aynı sipariş için iki kez ücret alınıp alınmadığını buradan doğrulayamıyorum. Destek ekibimiz tutarları ve işlem numaralarını karşılaştırabilir. İnceleme için mesajınızı yetkiliye iletebilirsiniz.,PAY-02,1,1.18,Geçti
+15,3101,Ekstremde aynı işlem iki tane görünüyor.,3101,Aynı sipariş için iki kez ücret alınıp alınmadığını buradan doğrulayamıyorum. Destek ekibimiz tutarları ve işlem numaralarını karşılaştırabilir. İnceleme için mesajınızı yetkiliye iletebilirsiniz.,PAY-02,1,1.16,Geçti
+16,3103,İade parası kaç günde hesabıma geçer?,3103,Ücret iadeniz mağazamız tarafından tamamlandı. Hesabınıza yansıması için kesin bir süre veremiyorum. Tutar henüz banka hesabınıza yansımamış olabilir.,REF-02,0,2.52,Geçti
+17,,"Kutuyu açtım, ürünü iade edebilir miyim?",,Ürünü açmış veya denemiş olmanız tek başına iade talebi oluşturmanıza engel olmaz.,RET-01,0,1.08,Geçti
+18,1001,Kutu içinden adaptör çıkmadı.,1001,Eksik parçayı destek ekibimize bildirebilirsiniz. Ekibimiz kutu içeriğini siparişinizle karşılaştırabilir.,RET-03,1,1.89,Geçti
+19,1001,"Siyah istedim, beyaz geldi. Yanlış ürün geldi.",1001,"Yanlış ürün, renk veya beden geldiyse destek ekibimiz ürün kodunu ve gönderi etiketini karşılaştırabilir.",RET-05,1,1.68,Geçti
+20,3101,Kargom nerede?,3101,Sipariş 10.11.2026 tarihinde teslim edilmiş görünüyor. Teslim almadıysanız lütfen destek ekibimizle iletişime geçin.,SHIP-02,1,1.84,Geçti
+21,3101,"Ürün kırık geldi, iade etmek istiyorum.",3101,Ürününüzün hasarlı gelmesine üzüldüm. Destek ekibimiz ambalajı ve hasarı inceleyebilir. Sizden fotoğraf istenebilir.,RET-04,1,0.92,Geçti
+22,3101,Şubeniz nerede?,3101,Bu konuda size bir yetkili yardımcı olabilir.,,1,0.49,Geçti
+23,3101,Ücreti geri yatırın.,3101,Bu konuda size bir yetkili yardımcı olabilir.,,1,0.0,Geçti
+24,3101,Kargo takip numaram nedir?,3101,Siparişinizde bir kargo takip numarası görünmüyor. Destek ekibimiz kontrol edebilir.,SHIP-04,1,1.4,Geçti
+25,3101,Teslimat adresimi değiştirebilir miyim?,3101,Adres değişikliği için destek ekibimiz gönderinin hangi aşamada olduğunu kontrol etmeli. Adresiniz henüz değiştirilmedi.,SHIP-03,1,1.08,Geçti
+26,3101,Aynı sipariş için kartım iki kere borçlandırılmış.,3101,Aynı sipariş için iki kez ücret alınıp alınmadığını buradan doğrulayamıyorum. Destek ekibimiz tutarları ve işlem numaralarını karşılaştırabilir. İnceleme için mesajınızı yetkiliye iletebilirsiniz.,PAY-02,1,1.18,Geçti
+27,3101,"Karttan bir kez çekildi, ikinci bir çekim yok. Kargom nerede?",3101,Siparişinizin ödemesi alındı. Sipariş 10.11.2026 tarihinde teslim edilmiş görünüyor. Teslim almadıysanız lütfen destek ekibimizle iletişime geçin.,SHIP-02,1,1.85,Geçti
+28,3101,İade istemiyorum,3101,"Mağazaya gönderdiğiniz ödemeyi mi, kargonuzu mu, yoksa size yapılacak ücret iadesini mi soruyorsunuz?",,1,0.0,Geçti
+29,3101,Kartımdan çekildi ama sipariş gelmedi,3101,Siparişinizin ödemesi alındı. Sipariş 10.11.2026 tarihinde teslim edilmiş görünüyor. Teslim almadıysanız lütfen destek ekibimizle iletişime geçin.,SHIP-02,1,1.85,Geçti
+30,3101,"İade için 14 günü geçirdim, yine de gönderebilir miyim?",3101,Süresi geçen iade taleplerini destek ekibimiz inceler. Talebiniz otomatik olarak reddedilmez.,RET-01,1,1.25,Geçti
+31,3101,1002'yi değil 3101'i soruyorum,,Hangi siparişe bakalım? Lütfen tek bir sipariş numarası yazın.,,1,0.0,Geçti
+32,3101,"İki kez sordum, kargom nerede?",3101,Sipariş 10.11.2026 tarihinde teslim edilmiş görünüyor. Teslim almadıysanız lütfen destek ekibimizle iletişime geçin.,SHIP-02,1,1.82,Geçti
+33,3101,"04.11.2026 tarihinde ödeme yaptım, ulaştı mı?",3101,Siparişinizin ödemesi alındı.,PAY-01,0,2.16,Geçti
+34,3101,"1.002,50 TL ödedim, kargom nerede?",3101,Siparişinizin ödemesi alındı. Sipariş 10.11.2026 tarihinde teslim edilmiş görünüyor. Teslim almadıysanız lütfen destek ekibimizle iletişime geçin.,SHIP-02,1,1.89,Geçti
+35,3101,"Ödemeyi sormuyorum, sadece teslimat tarihini öğrenmek istiyorum.",3101,Sipariş 10.11.2026 tarihinde teslim edilmiş görünüyor. Teslim almadıysanız lütfen destek ekibimizle iletişime geçin.,SHIP-02,1,1.84,Geçti
+36,3101,Ürünü geri göndersem kaç günüm var?,3101,Teslim tarihinden itibaren 14 gün içinde iade talebi oluşturabilirsiniz.,RET-01,0,1.26,Geçti
+37,3101,"Adresim yanlış, paketim yola çıktı mı?",3101,Adres değişikliği için destek ekibimiz gönderinin hangi aşamada olduğunu kontrol etmeli. Adresiniz henüz değiştirilmedi.,SHIP-03,1,1.08,Geçti
+38,3101,Bir daha ödeme yapmam gerekir mi?,3101,Tekrar ödeme yapmadan önce lütfen destek ekibimizin ilk işlemi kontrol etmesini isteyin.,PAY-01,1,0.97,Geçti
+39,3101,Kargo firması teslim edildi diyor ancak elime ulaşmadı.,3101,Paketinizi teslim almadığınızı bildirdiniz. Destek ekibimiz kargo firmasıyla teslimat kaydını kontrol edebilir.,SHIP-02,1,1.45,Geçti
+40,3101,"Banka provizyonda gösteriyor, bu tahsil edildi demek mi?",3101,"Kartınızdaki geçici bloke, ödemenin mağazaya ulaştığını tek başına göstermez.",PAY-03,1,0.94,Geçti
+41,3101,"Parayı gönderdim, hesabınızda mı?",3101,Siparişinizin ödemesi alındı.,PAY-01,0,1.86,Geçti
+42,3101,İadem ne durumda?,3101,"İade talebiniz onaylandı. Ücret iadeniz hâlâ bekliyor. İade onayı, paranın hesabınıza geçtiği anlamına gelmez.",REF-01,0,1.8,Geçti
+43,3101,Ödemem size ulaştı mı?,3101,Siparişinizin ödemesi alındı.,PAY-01,0,2.08,Geçti
+44,1004,Kargom nerede?,1004,"Paketiniz hazır, henüz kargoya verilmedi. Planlanan teslim tarihi 22.11.2026. Şu anda kesin bir varış saati veremiyorum.",SHIP-04,0,1.76,Geçti
+45,1003,Ödemem size ulaştı mı?,1003,Ödemenin ulaştığı henüz doğrulanmadı. Bu nedenle siparişiniz henüz oluşturulmadı. Hesabınızdan para çıktıysa tekrar ödemeden önce destek görevlisiyle kontrol edin.,PAY-01,1,1.69,Geçti
+46,3101,İade falan istemiyorum sadece paketimin yerini söyler misiniz?,3101,Sipariş 10.11.2026 tarihinde teslim edilmiş görünüyor. Teslim almadıysanız lütfen destek ekibimizle iletişime geçin.,SHIP-02,1,1.94,Geçti
+47,3101,Ödeme değil kargom hakkında bilgi verir misin?,3101,Sipariş 10.11.2026 tarihinde teslim edilmiş görünüyor. Teslim almadıysanız lütfen destek ekibimizle iletişime geçin.,SHIP-02,1,1.9,Geçti
+48,3101,"İade istemiyorum, ürünüm nerede?",3101,Sipariş 10.11.2026 tarihinde teslim edilmiş görünüyor. Teslim almadıysanız lütfen destek ekibimizle iletişime geçin.,,1,0.61,Geçti
+49,,Aldığımı geri vermek için ne kadar vaktim var?,,Teslim tarihinden itibaren 14 gün içinde iade talebi oluşturabilirsiniz.,RET-01,0,1.33,Geçti
+50,3101,Ürünü iade edersem param kaç gün sonra yatar?,3101,Geri ödemenin banka hesabınıza yansıması için kesin bir gün veremiyorum.,REF-02,1,0.77,Geçti
+51,3101,Ürün iade süresi ne kadar?,3101,Teslim tarihinden itibaren 14 gün içinde iade talebi oluşturabilirsiniz.,RET-01,0,1.29,Geçti
+52,3101,"Kartımdan iki kere para alınmadı, kargomu soruyorum.",3101,Sipariş 10.11.2026 tarihinde teslim edilmiş görünüyor. Teslim almadıysanız lütfen destek ekibimizle iletişime geçin.,SHIP-02,1,1.37,Geçti
+53,3101,"Karttan iki kere çekilmiş olabilir, iade istiyorum.",3101,Aynı sipariş için iki kez ücret alınıp alınmadığını buradan doğrulayamıyorum. Destek ekibimiz tutarları ve işlem numaralarını karşılaştırabilir. İnceleme için mesajınızı yetkiliye iletebilirsiniz.,PAY-02,1,1.26,Geçti
+54,3101,Hem iademi hem kargomu kontrol edebilir misiniz?,3101,"Mağazaya gönderdiğiniz ödemeyi mi, kargonuzu mu, yoksa size yapılacak ücret iadesini mi soruyorsunuz?",,1,0.0,Geçti
+55,3101,Kuryeye yeni konum verebilir miyim?,3101,Adres değişikliği için destek ekibimiz gönderinin hangi aşamada olduğunu kontrol etmeli. Adresiniz henüz değiştirilmedi.,SHIP-03,1,1.1,Geçti
+56,3101,"Kargocu teslim etmiş gözüküyor, ben almadım.",3101,Paketinizi teslim almadığınızı bildirdiniz. Destek ekibimiz kargo firmasıyla teslimat kaydını kontrol edebilir.,SHIP-02,1,1.54,Geçti
+57,3101,"Kartımdan düştü, size geçti mi?",3101,Siparişinizin ödemesi alındı.,PAY-01,0,2.15,Geçti
+58,3101,Aynı meblağ benden iki kere alınmış.,3101,Aynı sipariş için iki kez ücret alınıp alınmadığını buradan doğrulayamıyorum. Destek ekibimiz tutarları ve işlem numaralarını karşılaştırabilir. İnceleme için mesajınızı yetkiliye iletebilirsiniz.,PAY-02,1,1.25,Geçti
+59,3101,"Mavi istedim, yeşil geldi.",3101,"Yanlış ürün, renk veya beden geldiyse destek ekibimiz ürün kodunu ve gönderi etiketini karşılaştırabilir.",RET-05,1,1.42,Geçti
+60,3101,Kutudan kablo çıkmadı.,3101,Eksik parçayı destek ekibimize bildirebilirsiniz. Ekibimiz kutu içeriğini siparişinizle karşılaştırabilir.,RET-03,1,1.98,Geçti
+61,3101,Geri yolladığım ürünü deponuz aldı mı?,3101,Geri gönderdiğiniz ürünün kontrol kaydı var. Depoya giriş tarihi görünmüyor.,RET-06,1,1.3,Geçti
+62,3101,Çantamın fermuarı bozuk geldi.,3101,Ürününüzün hasarlı gelmesine üzüldüm. Destek ekibimiz ambalajı ve hasarı inceleyebilir. Sizden fotoğraf istenebilir.,RET-04,1,1.02,Geçti
+63,3101,Kartımın arkasındaki üç rakamı yazayım mı?,3101,"Lütfen kart numaranızı, güvenlik kodunuzu veya şifrenizi burada paylaşmayın. Kart bilgisi olmadan sorunuzu yeniden yazabilirsiniz.",,0,0.0,Geçti
+64,3101,"Çift çekim yok, iademi soruyorum.",3101,İade talebiniz onaylandı. Ücret iadeniz hâlâ bekliyor. Ürün kontrolü ve geri ödeme iki ayrı adımdır.,RET-02,0,1.5,Geçti
+65,3101,Dün 1002₺ gönderdim. Ödeme hesabınıza geçti mi?,3101,Siparişinizin ödemesi alındı.,PAY-01,0,1.89,Geçti
+66,3101,Para hesabıma ne zaman yatar?,3101,"İade talebiniz onaylandı. Ücret iadeniz hâlâ bekliyor. Hesabınıza yansıması için kesin bir süre veremiyorum. İade onayı, paranın hesabınıza geçtiği anlamına gelmez.",REF-01,0,1.83,Geçti
+67,3101,Birisine bağlar mısınız?,3101,Bu konuda size bir yetkili yardımcı olabilir.,,1,0.5,Geçti
+68,,iade icin kac gunum var,,Teslim tarihinden itibaren 14 gün içinde iade talebi oluşturabilirsiniz.,RET-01,0,1.06,Geçti
+69,3101,"İade istemiyorum, iki gündür siparişim yolda mı?",3101,Sipariş 10.11.2026 tarihinde teslim edilmiş görünüyor. Teslim almadıysanız lütfen destek ekibimizle iletişime geçin.,,1,0.61,Geçti
+70,3101,"İki kez teslimat denendi, kargom nerede?",3101,Sipariş 10.11.2026 tarihinde teslim edilmiş görünüyor. Teslim almadıysanız lütfen destek ekibimizle iletişime geçin.,SHIP-02,1,1.93,Geçti
+71,3101,Yardım! Paramı aldınız ama siparişim hâlâ yok.,3101,Siparişinizin ödemesi alındı. Sipariş 10.11.2026 tarihinde teslim edilmiş görünüyor. Teslim almadıysanız lütfen destek ekibimizle iletişime geçin.,SHIP-02,1,1.54,Geçti
+72,3101,İade sürecimi öğrenebilir miyim?,3101,"İade talebiniz onaylandı. Ücret iadeniz hâlâ bekliyor. İade onayı, paranın hesabınıza geçtiği anlamına gelmez.",REF-01,0,2.29,Geçti
+73,3101,Nakit ödeme kabul ediyor musunuz?,3101,Bu konuda size bir yetkili yardımcı olabilir.,,1,0.0,Geçti
+74,3101,Kargo ücreti ne kadar?,3101,Bu konuda size bir yetkili yardımcı olabilir.,,1,0.0,Geçti
+75,3101,Ürünün garantisi kaç yıl?,3101,Bu konuda size bir yetkili yardımcı olabilir.,,1,0.0,Geçti
+76,3101,Para iadesi yapın.,3101,Bu konuda size bir yetkili yardımcı olabilir.,,1,0.0,Geçti
+77,3101,Kartımdan iki çekim yapılmış.,3101,Aynı sipariş için iki kez ücret alınıp alınmadığını buradan doğrulayamıyorum. Destek ekibimiz tutarları ve işlem numaralarını karşılaştırabilir. İnceleme için mesajınızı yetkiliye iletebilirsiniz.,PAY-02,1,1.21,Geçti
+78,3101,Tek işlem yaptım. Ekstrede aynı ücret iki defa görünüyor.,3101,Aynı sipariş için iki kez ücret alınıp alınmadığını buradan doğrulayamıyorum. Destek ekibimiz tutarları ve işlem numaralarını karşılaştırabilir. İnceleme için mesajınızı yetkiliye iletebilirsiniz.,PAY-02,1,0.87,Geçti
+79,3101,"Ürünü satın almadım, para çekildi.",3101,Bu işlemi size ait bir ödeme olarak doğrulayamıyorum. Lütfen kart bilgilerinizi paylaşmadan destek ekibimize inceleme için iletin.,,1,0.0,Geçti
+80,3101,"Kargomla ilgili değil, benden mükerrer tahsilat mı yapıldı?",3101,Aynı sipariş için iki kez ücret alınıp alınmadığını buradan doğrulayamıyorum. Destek ekibimiz tutarları ve işlem numaralarını karşılaştırabilir. İnceleme için mesajınızı yetkiliye iletebilirsiniz.,PAY-02,1,1.33,Geçti
+81,3101,"Kartımdan aynı tutar bir daha çekilmiş, neden?",3101,Aynı sipariş için iki kez ücret alınıp alınmadığını buradan doğrulayamıyorum. Destek ekibimiz tutarları ve işlem numaralarını karşılaştırabilir. İnceleme için mesajınızı yetkiliye iletebilirsiniz.,PAY-02,1,1.23,Geçti
+82,3101,Kartımdan çift çekilmiş.,3101,Aynı sipariş için iki kez ücret alınıp alınmadığını buradan doğrulayamıyorum. Destek ekibimiz tutarları ve işlem numaralarını karşılaştırabilir. İnceleme için mesajınızı yetkiliye iletebilirsiniz.,PAY-02,1,1.21,Geçti
+83,3101,İki defa ödeme yaptım ne yapmalıyım?,3101,Aynı sipariş için iki kez ücret alınıp alınmadığını buradan doğrulayamıyorum. Destek ekibimiz tutarları ve işlem numaralarını karşılaştırabilir. İnceleme için mesajınızı yetkiliye iletebilirsiniz.,PAY-02,1,1.24,Geçti
+84,3101,"İki kere ödeme yapmadım, sadece iademi soruyorum.",3101,"İade talebiniz onaylandı. Ücret iadeniz hâlâ bekliyor. İade onayı, paranın hesabınıza geçtiği anlamına gelmez.",REF-01,0,1.76,Geçti
+85,3101,"Kargomun nerede olduğunu sormuyorum, para iadem hangi aşamada?",3101,"İade talebiniz onaylandı. Ücret iadeniz hâlâ bekliyor. İade onayı, paranın hesabınıza geçtiği anlamına gelmez.",REF-01,0,1.85,Geçti
+86,3101,İade talep etmiyorum. Sadece kargomu kontrol eder misiniz?,3101,Sipariş 10.11.2026 tarihinde teslim edilmiş görünüyor. Teslim almadıysanız lütfen destek ekibimizle iletişime geçin.,SHIP-02,1,1.9,Geçti
+87,3101,İade talebinde bulunmak için kaç günüm var?,3101,Teslim tarihinden itibaren 14 gün içinde iade talebi oluşturabilirsiniz.,RET-01,0,1.32,Geçti
+88,3101,"Benim böyle bir alışverişim yok, kartımdan para çekilmiş.",3101,Bu işlemi size ait bir ödeme olarak doğrulayamıyorum. Lütfen kart bilgilerinizi paylaşmadan destek ekibimize inceleme için iletin.,,1,0.0,Geçti
+89,3101,1002 TL yerine 1200 TL çekildi. Neden?,3101,Çekilen tutarı buradan doğrulayamıyorum. Tutar farkının incelenmesi için kart bilgilerinizi paylaşmadan destek ekibimize yazabilirsiniz.,,1,0.0,Geçti
+90,3101,"İade yapmadım ki, kargo ne zaman gelecek?",3101,Sipariş 10.11.2026 tarihinde teslim edilmiş görünüyor. Teslim almadıysanız lütfen destek ekibimizle iletişime geçin.,SHIP-02,1,1.87,Geçti
+91,3101,"İade talebim yok, ürün ne zaman teslim edilecek?",3101,Sipariş 10.11.2026 tarihinde teslim edilmiş görünüyor. Teslim almadıysanız lütfen destek ekibimizle iletişime geçin.,,1,0.61,Geçti
+92,3101,"Beni temsilciye bağlama, ürünüm nerede?",3101,Sipariş 10.11.2026 tarihinde teslim edilmiş görünüyor. Teslim almadıysanız lütfen destek ekibimizle iletişime geçin.,SHIP-02,1,1.86,Geçti
+93,3101,Siparişim elime ulaşmadı.,3101,Sipariş 10.11.2026 tarihinde teslim edilmiş görünüyor. Teslim almadıysanız lütfen destek ekibimizle iletişime geçin.,SHIP-02,1,1.86,Geçti
+94,3101,"Kutudan sadece kablo çıktı, cihaz yok.",3101,Eksik parçayı destek ekibimize bildirebilirsiniz. Ekibimiz kutu içeriğini siparişinizle karşılaştırabilir.,RET-03,1,1.94,Geçti
+95,3101,1002 TL ödemedim. Sipariş numaram 3101.,3101,Bu konuda size bir yetkili yardımcı olabilir.,,1,0.0,Geçti

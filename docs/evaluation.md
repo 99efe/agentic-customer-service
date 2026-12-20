@@ -26,7 +26,7 @@ Aynı iMac’te önce eski sürüm, sonra yeni sürüm çalıştı. Her seri ön
 | [P01](../presentation/prova.json) | 66,33 sn | 5 | RET-02, REF-01, PAY-01 ve FB-001 taslak bağlamına girdi. Son kontrol beklemede yanıtını verdi. Devir yok. |
 | [P06](../artifacts/semantic-review/P06.json) | 11,59 sn | 2 | Ödeme bilgileri çelişti. Politika araması ve taslak öncesinde durdu. İnceleme gerekli. |
 
-Bunlar tekil koşular. İlk durum ekranda daha erken görünür. Embedding çağrısı metin üretim sayısına dahil edilmez. [118 Python testi](../run_tests.py) ile [Chrome ve WebKit kontrolleri](../tests/browser.cjs) yazılım davranışını sınar. Bağımsız müşteri memnuniyeti ölçümü yapılmadı.
+Bunlar tekil koşular. İlk durum ekranda daha erken görünür. Embedding çağrısı metin üretim sayısına dahil edilmez. [134 Python testi](../run_tests.py) ile [Chrome ve WebKit kontrolleri](../tests/browser.cjs) yazılım davranışını sınar. Bağımsız müşteri memnuniyeti ölçümü yapılmadı.
 
 ## Önceki sürümlerin deneyleri
 
@@ -91,3 +91,24 @@ Testlerde plan, araç seçimi, belge sorgusu, taslak ve denetim adımlarındaki 
 
 
 [Yetkiliye aktarım testleri](../tests/test_handoff.py) kapsam dışı istekleri, sipariş numarası ile tutarın ayrımını, onay alınmadan mesajın kaydedilmemesini, görevli yanıtını ve süre aşımını sınar. Bu kontroller sınıflandırıcının doğruluk yüzdesini ölçmez.
+
+## Müşteri sohbetinde gerileme testleri
+
+Tutarı kod sanma, reddedilen konuyu seçme, çift tahsilat itirazını normal ödeme kabul etme ve genel iade süresini mevcut iade başvurusuyla karıştırma hatalarını önceki sunum sürümünde gözledik. Belge aramada ilgili kaynağın bulunması tek başına doğru yanıtı sağlamadı. Bu nedenle müşteriye gösterilen son metni ve sipariş kodunu da sınadık.
+
+| Soru | Beklenen davranış | Kanıt |
+| --- | --- | --- |
+| 1002 TL ödedim, siparişim nerede? | 3101 seçili kalır. Tutarı doğrulamadan ödeme ve teslimat durumunu söyler. | 1. satır |
+| İade istemiyorum, kargom nerede? | İadeden söz etmez. | 2. satır |
+| İki çekim olabilir mi? | Kayıtların karşılaştırılmasını önerir. Destek isteğini kullanıcı başlatır. | 3. satır, PAY-02 |
+| İade için kaç günüm var? | Sipariş seçimi olmadan da teslimden itibaren 14 gün yanıtını verir. | 4–5. satırlar, RET-01 |
+
+[95 kurgu mesaj](../evaluation/chat_cases.csv) geliştirme sırasında seçildi. Yerel modellerle birer kez çalıştırıldığında 95 mesajın tamamı tanımlanan kontrolleri geçti. [Sonuç tablosunda](sohbet-kontrol.csv) her satırın seçili siparişi, çıkan kodu, yanıtı, doğrulanan kaynak kimliği varsa kaynağı, destek düğmesi ve süresi yer alır. Düğme sütunundaki 1 aktarım seçeneğinin sunulduğunu ifade eder. Hiçbir denemede gerçek müşteriye ulaşılmadı.
+
+[Kontrol betiği](../scripts/check_chat.py) kodu, yanıtta beklenen ve yasaklanan ifadeleri, beklenti tanımlandığında da kaynağı ve düğmeyi denetler. Tüm yanıtın anlamını kendi başına puanlayamaz. İlk 80 örnek geçtikten sonra ek denemelerde farklı söylenen çift çekim ve iade reddi gibi sorunlar çıktı. Bunları düzelttik ve 15 ek mesajı aynı sete aldık. Sonuç bağımsız model doğruluğu veya tüm serbest sorular için garanti vermez. Sonraki değerlendirmede geliştirmede kullanılmamış soruları bağımsız kişilerin etiketlemesi gerekir.
+
+Bu koşuda ortanca işlem süresi 1,30 sn, en uzun süre 2,52 sn. Süreler Python sohbet çağrısından müşteri metninin hazırlanmasına kadardır. Tarayıcı ve ilk kurulum süresi dahil değildir. Bazı sorular model çağrısı gerektirmez. Yerel modeller hazırken proje kökünde şu komutla yeniden ölçülebilir.
+
+    python scripts/check_chat.py > yerel-sonuclar.csv
+
+Ayrı olarak 134 Python testi ve Playwright ile Chrome ve WebKit akışları geçti. [Hatalı sınıflandırıcı denemeleri](../tests/test_chat_safety.py) modelin yanlış konu seçtiği durumları da içerir. [Tarayıcı testi](../tests/browser.cjs) dört örneği sohbet ekranında dener. Önceki sunum ve videolardaki sayılar o tarihteki çalışmalara aittir.

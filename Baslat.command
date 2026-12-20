@@ -16,16 +16,16 @@ py=".venv/bin/python3"
 if [[ ! -x "$py" && -n "$DEMO_PY" ]]; then py="$DEMO_PY"; fi
 if [[ ! -x "$py" ]]; then py="$(command -v python3 || true)"; fi
 ports=(8712 8713 8714)
-service=shop-v5
+service=shop-v6
 launch_args=()
 if [[ "$1" == "--staff" ]]; then
   ports=(8720 8721 8722)
-  service=desk-v5
+  service=desk-v6
   launch_args=(--staff)
 fi
 if [[ ! -x "$py" ]] || ! "$py" -c 'import sys;assert sys.version_info>=(3,11)' >/dev/null 2>&1; then
   echo 'Python 3.11+ gerekli. Lütfen kurulumu kontrol edin.'
-  if [[ "$service" == desk-v5 ]]; then open demo/Kayitli_Demo.html; else open demo/Musteri_Sohbeti.mp4; fi
+  if [[ "$service" == desk-v6 ]]; then open demo/Kayitli_Demo.html; else open demo/Musteri_Sohbeti.mp4; fi
   exit 0
 fi
 # Eski sunum açıksa onu kapatmadan güncel sürüm için ikinci portu seç.
@@ -55,6 +55,6 @@ fi
    sleep .3
  done
  echo "Sunucu yanıt vermedi. Kayıtlı demo açılıyor."
- if [[ "$service" == desk-v5 ]]; then open demo/Kayitli_Demo.html; else open demo/Musteri_Sohbeti.mp4; fi ) &
+ if [[ "$service" == desk-v6 ]]; then open demo/Kayitli_Demo.html; else open demo/Musteri_Sohbeti.mp4; fi ) &
 echo "Pencereyi açık tutun. Durdurmak için Ctrl+C."
 "$py" run_presentation.py --port "$port" "${launch_args[@]}"

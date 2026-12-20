@@ -4,6 +4,7 @@ from datetime import date
 import re
 import sqlite3
 from . import vectors
+from .intent import active_subject, direct_topic
 import unicodedata
 
 from .api import DATA, ORDER_ID
@@ -140,6 +141,11 @@ def check_answer(answer, context):
 
 
 def payment_question(question):
-    tokens = words(question)
+    # The staff preview is only a refund status check. It must not override
+    # policy, dispute or purchase questions just because they mention money.
+    active = active_subject(question)
+    if direct_topic(active) is not None or re.search(r'odedim|size gecti|hesabiniza|odemem size', active):
+        return False
+    tokens = words(active)
     return bool(tokens & {"iade", "odeme", "para", "yatti", "yatirildi", "hesabima", "hesabimda"}) or any(
         token.startswith(("param", "paran", "parayi", "parasi", "ucret")) for token in tokens)

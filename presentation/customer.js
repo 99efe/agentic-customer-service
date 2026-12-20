@@ -30,7 +30,7 @@
     code = next;
     field("chat-title").textContent = code ? products[code] + " · " + code : "Alışveriş asistanı";
     for (const btn of catalog.children) btn.setAttribute("aria-pressed", btn.value === code);
-    q.placeholder = code ? "Mesajınızı yazın…" : "Sipariş numaranızı ve sorunuzu yazın…";
+    q.placeholder = code ? "Mesajınızı yazın…" : "Sorunuzu yazın…";
     if (code && catalog.scrollWidth > catalog.clientWidth && !field("customer").hidden) {
       catalog.querySelector('[aria-pressed=true]').scrollIntoView({block:"nearest",inline:"nearest"});
     }
@@ -48,7 +48,7 @@
     select(next);
     log.replaceChildren();
     const row = bubble(code ? "Ödeme, teslimat veya iade hakkında soru sorabilirsiniz." :
-      "Bir sipariş seçin veya sipariş numaranızı mesajınıza ekleyin. Ödemenizi, kargonuzu ya da iadenizi kontrol edebilirim.");
+      "Siparişinizi listeden seçebilir veya mesajınıza # ile sipariş kodunuzu ekleyebilirsiniz. İade koşullarını sipariş seçmeden de sorabilirsiniz.");
     row.className = "welcome";
     const heading = document.createElement("h2");
     heading.textContent = code ? products[code] + " için neyi kontrol edelim?" : "Nasıl yardımcı olabilirim?";

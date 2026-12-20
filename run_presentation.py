@@ -232,7 +232,7 @@ def make_server(port, *, staff=False):
                 filename, content_type = files[path.path]
                 return self.send_body(200, (ROOT / "presentation" / filename).read_bytes(), content_type)
             if path.path == "/health":
-                return self.send_json(200, {"service": "desk-v5" if staff else "shop-v5"})
+                return self.send_json(200, {"service": "desk-v6" if staff else "shop-v6"})
             if not staff:
                 if path.path == "/api/products":
                     return self.send_json(200, {"products": customer.PRODUCTS, "ready": model_available(customer.MODEL)})
@@ -254,7 +254,7 @@ def make_server(port, *, staff=False):
                 except (OSError, ValueError):
                     return self.send_json(503, {"error": "Analist kaydı açılamadı."})
             if path.path == "/api/search-version":
-                return self.send_json(200, {"engine": "sqlite-vec", "mode": "semantic", "demo": "desk-v5"})
+                return self.send_json(200, {"engine": "sqlite-vec", "mode": "semantic", "demo": "desk-v6"})
             if path.path == "/api/status":
                 return self.send_json(200, {"local_available": local_available()})
             if path.path == "/api/inbox":
@@ -340,7 +340,8 @@ def make_server(port, *, staff=False):
                     return self.send_json(400, {"error": "Lütfen geçerli bir mesaj yazın."})
                 return self.send_json(400, {"error": "Kurgu siparişi ve 1–500 karakterlik bir soru seçin."})
             import re
-            numbers = re.findall(r"\bDEMO[\s‐‑–—-]*(?:REF[\s‐‑–—-]*)?(\d+)|(?<![\w-])(31\d{2})\b", question, flags=re.I)
+            from supportlab.order_codes import NON_ORDER
+            numbers = re.findall(r"\bDEMO[\s‐‑–—-]*(?:REF[\s‐‑–—-]*)?(\d+)|(?<![\w-])(31\d{2})\b", NON_ORDER.sub(" ", question), flags=re.I)
             numbers = [prefixed or bare for prefixed, bare in numbers]
             if any("DEMO-" + number != case["order"]["order_id"] for number in numbers):
                 return self.send_json(400, {"error": "Sorudaki sipariş numarası seçili vakayla eşleşmiyor. Senaryoyu kontrol edin."})

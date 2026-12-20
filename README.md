@@ -1,8 +1,6 @@
 # Agentic Customer Service
 
-**Abdullah ve Efe’nin projesi** · [Abdullah Kanbur](https://github.com/jrscherzinger) ve [Efe Öztürk](https://github.com/99efe)
-
-**Python · Ollama · Qwen3 · MCP · SQLite · sqlite-vec**
+**[Abdullah Kanbur](https://github.com/jrscherzinger) ve [Efe Öztürk](https://github.com/99efe)**
 
 Kurgu bir mağazada iade durumunu açıklayan beş ajanlı Python uygulaması. Müşterinin “Ürün kontrolden geçti. Param yattı mı?” sorusunu sipariş kaydı ve şirket belgeleriyle değerlendirir. Müşteri isterse son mesajını yerel görevli paneline aktarabilir. Gerçek para transferi veya harici destek bağlantısı yoktur.
 
@@ -10,9 +8,9 @@ Kurgu bir mağazada iade durumunu açıklayan beş ajanlı Python uygulaması. M
 
 ## İade Masası
 
-**Yardım merkezi** müşteri ekranıdır. On kurgu işlem arasından seçin veya mesajınıza dört haneli bir kod ekleyin. Örneğin 3101 ile önce “Parayı gönderdim, hesabınızda mı?” ardından “İadem ne durumda?” diye sorun. Satış ödemesi alınmış, iade ödemesi bekliyor. Kod değişince konuşma temizlenir. Sohbet geçmişi modele gönderilmez.
+**Yardım merkezi** müşteri ekranıdır. On kurgu siparişten birini seçin veya mesajınızda kodu #3101 biçiminde yazın. Genel iade süresini sipariş seçmeden de sorabilirsiniz. Örneğin 3101 ile önce “Parayı gönderdim, hesabınızda mı?” ardından “İadem ne durumda?” diye sorun. Satış ödemesi alınmış, iade ödemesi bekliyor. Kod değişince konuşma temizlenir. Sohbet geçmişi modele gönderilmez.
 
-[Müşteri sohbetinde](src/supportlab/customer.py) Qwen3 4B konuyu belirler. Python ödeme durumunu doğrular. [Sohbet RAG akışı](src/supportlab/chat_rag.py) uygun belge cümlelerini ikinci model çağrısına ekler. Python seçilen cümleyi doğrular. [public_reply](src/supportlab/customer.py#L165) varsa onaylı açıklamayı ekler. Yanıtta sipariş numarası, metin ve gerektiğinde destek düğmesini gösteren bir işaret bulunur.
+[Müşteri sohbetinde](src/supportlab/customer.py) [Sipariş kodu](src/supportlab/order_codes.py) tutardan ve tarihten ayrılır. [Türkçe denetimler](src/supportlab/intent.py) açık istekleri ve itirazları ayırır. Diğer sorularda Qwen3 4B konu önerir. Python, öneriyi soruyla karşılaştırır ve ödeme durumunu kayıttan doğrular. [Sohbet RAG akışı](src/supportlab/chat_rag.py) uygun belge cümlelerini Qwen3 4B’ye gönderir. Python seçilen cümleyi doğrular. [public_reply](src/supportlab/customer.py#L190) varsa onaylı açıklamayı ekler. Yanıtta sipariş numarası, metin ve gerektiğinde destek düğmesini gösteren bir işaret bulunur.
 
 **Kod üzerinden gösterim** için VS Code’da [3101 örneğini](artifacts/semantic-review/Chat_3101.json) açın. Aynı soruyu yeniden çalıştırmak için yerel modeller açıkken proje kökünde `python scripts/inspect_chat.py 3101 "İadem ne durumda?"` komutunu kullanın. Bu ayrı bir denemedir. Otomatik sohbet geçmişi tutulmaz. Müşterinin yetkiliye gönderdiği mesaj geçici olarak yerel kuyrukta saklanır.
 
@@ -36,7 +34,12 @@ Aynı proje klasöründen hem Baslat.command hem de scripts/Sunum_Paneli.command
 
 ## Hızlı başlangıç
 
-**Kurulumsuz gösterim** için [Kayitli_Demo.html](demo/Kayitli_Demo.html) dosyasını indirip tarayıcıda açın. Varsayılan görünüm altı vakanın 18 Aralık yerel kayıtlarını gösterir. 6 Aralık seçeneğinde her vaka için üç karşılaştırma sürümü bulunur. RAG düğmesi ayrı bir P01 koşusunun gerçek prompt’unu açar. 6 ve 18 Aralık deneyleri önceki sürüme aittir. Ayrı P01 prompt’u ve Sistem_Demosu.mp4 güncel semantik arama sürümündendir. Musteri_Sohbeti.mp4 yeni sohbeti ve ajan testine geçişi gösterir. Çevrimdışı HTML yeni bir model çağrısı yapmaz. Canlı arama ve sohbet için yerel kurulumu kullanın.
+```sh
+git clone https://github.com/99efe/agentic-customer-service.git
+cd agentic-customer-service
+```
+
+**Kurulumsuz gösterim** için [Kayitli_Demo.html](demo/Kayitli_Demo.html) dosyasını indirip tarayıcıda açın. Varsayılan görünüm altı vakanın 18 Aralık yerel kayıtlarını gösterir. 6 Aralık seçeneğinde her vaka için üç karşılaştırma sürümü bulunur. RAG düğmesi ayrı bir P01 koşusunun gerçek prompt’unu açar. 6 ve 18 Aralık deneyleri önceki sürüme aittir. Ayrı P01 prompt’u ve Sistem_Demosu.mp4 güncel semantik arama sürümündendir. Videolar 18 Aralık sürümünü gösterir. Sonraki sohbet düzeltmelerini [95 mesajlık kontrolde](docs/sohbet-kontrol.csv) inceleyebilirsiniz. Çevrimdışı HTML yeni bir model çağrısı yapmaz. Canlı arama ve sohbet için yerel kurulumu kullanın.
 
 **Yerel web arayüzü** için proje kökünde Python 3.11 veya üstü ile aşağıdaki komutu çalıştırın.
 
@@ -45,6 +48,8 @@ python3 run_presentation.py
 ```
 
 [127.0.0.1:8712](http://127.0.0.1:8712/) adresini açın. Ayrı bir terminalde aynı Python ile `python run_presentation.py --staff` komutu iç paneli 8720 portunda başlatır. Model yoksa müşteri videosu ve kayıtlı HTML kullanılabilir. Sunucu Ctrl+C ile kapanır.
+
+[Müşteri sohbeti kontrol sonuçları](docs/sohbet-kontrol.csv) · [Yöntem ve sınırlar](docs/evaluation.md)
 
 ## Yeni sorular için kurulum
 
@@ -81,7 +86,7 @@ Görevli paneli için üçüncü terminalde proje klasöründen aşağıdaki kom
 ## P01 üzerinden kodu takip edin
 
 1. [Akış · agents.py 211–224](src/supportlab/agents.py#L211-L224) — Koordinatör bir plan çıkarır. Python, iade ödemesi için iki uzman seçildiğini doğrular. Uzmanlardan biri kaydı doğrulayamazsa akış erken durur.
-2. [Araçlar · mcp_server.py 14–32](src/supportlab/mcp_server.py#L14-L32) — Sipariş uzmanı get_order ile kaydı okur. Politika uzmanı search_policy ile şirket belgelerinde [semantik arama](src/supportlab/rag.py#L64-L83) yapar.
+2. [Araçlar · mcp_server.py 14–32](src/supportlab/mcp_server.py#L14-L32) — Sipariş uzmanı get_order ile kaydı okur. Politika uzmanı search_policy ile şirket belgelerinde [semantik arama](src/supportlab/rag.py#L65-L84) yapar.
 3. [Taslak ve denetim · agents.py 150–208](src/supportlab/agents.py#L150-L208) — Koordinatör kanıtları ve varsa onaylı örneği kullanarak taslak yazar. Denetçi taslağı kanıtlarla karşılaştırır. Dört rol aynı yerel modeli kullanır. P01’de koordinatör iki kez çalıştığı için beş metin üretim çağrısı görülür. Arama için yapılan embedding çağrısı ayrıca gerçekleşir.
 4. [Ödeme kontrolü · run_presentation.py 135–151](run_presentation.py#L135-L151) — Ödeme sorularında son metni [sipariş kuralı](src/supportlab/returns.py) belirler. P01’de ödeme bekliyor ve tamamlanmış işlem referansı yok. P06’da bekleme durumuyla referans çelişiyor. Sistem görevli incelemesi önerir. Otomatik mesaj göndermez.
 
@@ -124,6 +129,6 @@ Tarayıcı kontrolü isteğe bağlıdır. Node.js, Playwright, Google Chrome ve 
 
 ## Kapsam ve sınırlamalar
 
-Uygulama sentetik siparişlerle yerel olarak çalışır. Gerçek bir mağazaya, bankaya veya harici destek sistemine bağlanmaz. Yalnızca kurgu verilerle deneyin. Gerçek müşteri hesapları için kimlik ve sipariş sahipliği doğrulaması gerekir.
+Sunum sürümü yerel çalışır. Önceki haricî model deneylerinin sonuçları artifacts klasöründedir. Ücretli deneylerin çalıştırma araçları ayrı arşivde saklanır. Kimlik bilgileri, sanal ortam, model ağırlıkları ve kişisel notlar pakete dahil değildir.
 
-Deneylerin sonuçları yalnızca incelenen senaryoları kapsar. Önceki sürümlerin deney kayıtlarını [artifacts](artifacts/) altında, ölçüm yöntemini [değerlendirme notlarında](docs/evaluation.md) bulabilirsiniz. Kurulumu macOS üzerinde denedik. Windows ve Linux sürümlerini henüz doğrulamadık.
+Sonuçlar kurgu vakalarla sınırlıdır. Gerçek müşteri hesaplarında kimlik ve sipariş sahipliği doğrulaması gerekir. Kurulumu macOS üzerinde denedik. Windows ve Linux üzerinde çalıştırmayı henüz doğrulamadık.

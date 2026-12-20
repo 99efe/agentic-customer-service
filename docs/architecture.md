@@ -4,7 +4,12 @@ P01’de ürün kontrolden geçmiştir. Ödeme kaydında `pending` vardır ve i�
 
 ```mermaid
 flowchart TD
-  UI[Yardım merkezi] --> M[Müşteri / Qwen3 4B] --> Y[Python / kayıt yanıtı]
+  UI[Yardım merkezi] --> M[Sipariş kodu ve konu kontrolü]
+  M -->|Gerekirse| Q[Qwen3 4B ve konu doğrulama] --> D1[Talep türü]
+  M -->|Açık talep| D1
+  D1 -->|Sipariş durumu| Y[Python / kayıt yanıtı]
+  D1 -->|Genel politika veya çift çekim| J
+  D1 -->|Belirsizlik veya itiraz| U
   Y --> J[Semantik arama ve uygunluk kontrolü]
   J -->|Uygun belge| L[Qwen3 4B / belge açıklaması]
   L --> Z[Kaynak cümlesini doğrula] --> U[Müşteri yanıtı]
@@ -41,7 +46,7 @@ flowchart TD
 | Alt görevleri kim seçiyor? | [agents.py 79–97](../src/supportlab/agents.py#L79-L97) | Koordinatörün planı doğrulanır. İade sorusu için iki uzman da gerekir. |
 | MCP nasıl bağlanıyor? | [mcp_client.py 10–19](../src/supportlab/mcp_client.py#L10-L19) | Yerel MCP süreci standart girdi ve çıktı üzerinden bağlanır. |
 | Sipariş ve politika nereden geliyor? | [mcp_server.py 14–44](../src/supportlab/mcp_server.py#L14-L44) | get_order ve search_policy veri sağlar. draft_handoff gönderilmeyen taslak üretir. |
-| Arama nasıl puanlanıyor? | [rag.py](../src/supportlab/rag.py#L64-L83) · [vectors.py](../src/supportlab/vectors.py) | SQLite içindeki 20 vektörü kosinüs benzerliğiyle karşılaştırır. Yalnızca kosinüs benzerliğiyle sıralar. 0,50 eşiğini karşılayan en fazla üç belge döndürür. |
+| Arama nasıl puanlanıyor? | [rag.py](../src/supportlab/rag.py#L65-L84) · [vectors.py](../src/supportlab/vectors.py) | SQLite içindeki 20 vektörü kosinüs benzerliğiyle karşılaştırır. Yalnızca kosinüs benzerliğiyle sıralar. 0,50 eşiğini karşılayan en fazla üç belge döndürür. |
 | Bellek ne yapıyor? | [feedback.py 16–54](../src/supportlab/feedback.py#L16-L54) | Koşullar, onay ve belge özeti eşleşirse geçmiş örnek eklenir. Model ağırlıkları güncellenmez. |
 | Kanıt prompt’a nerede giriyor? | [agents.py 150–181](../src/supportlab/agents.py#L150-L181) · [local_llm.py 8–20](../src/supportlab/local_llm.py#L8-L20) | Koordinatörün ortak verisi JSON’a dönüşür. Ollama sistem talimatını ve kullanıcı bağlamını alır. |
 | Son kararı kim kontrol ediyor? | [agents.py 182–208](../src/supportlab/agents.py#L182-L208) · [run_presentation.py 135–151](../run_presentation.py#L135-L151) | Denetçi taslağı inceler. Yerel uygulama ayrıca sipariş kurallarına göre kontrol yapar. |
@@ -65,25 +70,31 @@ P01 örneğinde politika uzmanının MCP üzerinden gönderdiği sorgu “iade �
 
 ## Müşteri ekranı
 
-[customer.js](../presentation/customer.js) mesajı ve seçili kodu aynı sunucudaki /api/chat yoluna gönderir. [customer.py](../src/supportlab/customer.py) içindeki classify, Qwen3 4B ve Türkçe yön kontrolleriyle konuyu belirler. fetch_order, 18 Kasım tarihli yerel kurgu kaydını okur. respond durum metnini hazırlar. İade kuralı iki akış için [returns.py](../src/supportlab/returns.py) içinde ortaktır. Belirsiz ve kapsam dışı sorularda belge açıklaması istenmez.
+[customer.js](../presentation/customer.js) mesajı ve seçili kodu aynı sunucudaki /api/chat yoluna gönderir. [customer.py](../src/supportlab/customer.py) içindeki chat önce açık kart ve doğrulama kodu kalıplarını kontrol eder. [Sipariş ayrıştırıcı](../src/supportlab/order_codes.py) para tutarını, tanınan tarihleri ve kartın son dört hanesi gibi bağlamları kod aramasından çıkarır. Örneğin seçili sipariş 3101 iken “1002 TL ödedim” aynı siparişte kalır. Ayrı yazılan #1002 veya tek başına 1002 seçimi değiştirir. Farklı, belirsiz bir kod cümleye karışırsa sipariş okunmadan açıklama istenir.
 
-[Sohbet RAG akışında](../src/supportlab/chat_rag.py) işlem durumu arama sorgusuna bağlam sağlar. Qwen3 Embedding ve sqlite-vec en fazla üç belgeyi kosinüs benzerliğiyle getirir. Sistem daha sonra siparişe uymayan bölümleri eler. Bu filtre sıralama puanı vermez. Örneğin ürün kontrolü tamamlanınca ürünün depoya gelmesini bekleten bir açıklama gösterilmez.
+[Konu kontrolü](../src/supportlab/intent.py) açıkça reddedilen isteği ayıklar. “İade istemiyorum” iade durumunu tetiklemez. “Teslim almadım” ise bir sorundur. Açıkça ayırt edilebilen durumları Python yönlendirir. Diğerlerinde Qwen3 4B bir konu önerir. Python öneriyi asıl taleple karşılaştırır. Dil kuralları her Türkçe ifadeyi kapsamaz. Tutar itirazı veya müşterinin tanımadığı işlemde satış onayı verilmez.
 
-İkinci Qwen3 4B isteğinde system talimatına eşlik eden user mesajı soruyu, doğrulanmış açıklamayı ve uygun belge cümlelerini içerir. JSON şeması açıklamayı bu cümlelerle sınırlar. Model bir cümleyi aynen aktarır. Python eşleşmeyi tekrar doğrular ve kaynak kimliğini ekler. Bu, alıntıya dayalı RAG uygulamasıdır. Sohbet MCP çağırmaz. İşlem kaydını değiştirme yetkisi yoktur.
+Genel şartlar için sipariş okunmaz. Örneğin RET-01 belgesinden doğrulanan cümledeki gün sayısı iade talebi süresini verir. Bu sayı bankanın parayı yatıracağı zamanı belirlemez. Çift çekim şüphesinde PAY-02 işlemleri karşılaştırma yolunu açıklar. Siparişin ödendiği bilgisi tahsilat sayısını kanıtlamaz. Uygun belge doğrulanamazsa sistem ayrıntı uydurmadan destek önerir.
 
-Arama veya ikinci çağrı başarısız olursa yalnız kayıt yanıtı kalır. İlk sınıflandırıcıya erişilemezse müşteri yeniden deneyebilir veya mesajını yetkiliye iletebilir. Kaynak cümlesi için onaylı bir müşteri açıklaması varsa [public_reply](../src/supportlab/customer.py#L165) bunu ekler. Kaynak, prompt ve kayıt yalnızca iç incelemede kullanılır. Belgeler değişirse [sürüm özetleri](../data/chat_policy_versions.json) ve scope içindeki cümle sıraları kontrol edilene kadar değişen metin açıklamaya alınmaz.
+Siparişe özgü bir soruda fetch_order, 18 Kasım tarihli yerel kurgu kaydını okur. respond durum metnini hazırlar. İade kuralı iki akış için [returns.py](../src/supportlab/returns.py) içinde ortaktır. Belirsiz ve kapsam dışı sorularda belge açıklaması istenmez.
+
+[Sohbet RAG akışında](../src/supportlab/chat_rag.py) konu veya işlem durumu arama sorgusuna bağlam sağlar. Qwen3 Embedding ve sqlite-vec en fazla üç belgeyi kosinüs benzerliğiyle getirir. Sistem daha sonra siparişe uymayan bölümleri eler. Bu filtre sıralama puanı vermez. Örneğin ürün kontrolü tamamlanınca ürünün depoya gelmesini bekleten bir açıklama gösterilmez.
+
+Belgeyi açıklayan Qwen3 4B isteğinde system talimatına eşlik eden user mesajı soruyu, doğrulanmış açıklamayı ve uygun belge cümlelerini içerir. JSON şeması açıklamayı bu cümlelerle sınırlar. Model bir cümleyi aynen aktarır. Python eşleşmeyi tekrar doğrular ve kaynak kimliğini ekler. Bu, alıntıya dayalı RAG uygulamasıdır. Sohbet MCP çağırmaz. İşlem kaydını değiştirme yetkisi yoktur.
+
+Kayıt sorularında arama veya açıklama çağrısı başarısız olursa doğrulanmış durum gösterilir ve destek seçeneği sunulur. İlk sınıflandırıcıya erişilemezse müşteri yeniden deneyebilir veya mesajını yetkiliye iletebilir. Kaynak cümlesi için onaylı bir müşteri açıklaması varsa [public_reply](../src/supportlab/customer.py#L190) bunu ekler. Kaynak, prompt ve kayıt yalnızca iç incelemede kullanılır. Belgeler değişirse [sürüm özetleri](../data/chat_policy_versions.json) ve scope içindeki cümle sıraları kontrol edilene kadar değişen metin açıklamaya alınmaz.
 
 [Sunucu](../run_presentation.py#L194) müşteriye sohbeti ve isteğe bağlı aktarımı sunar. Sohbet yanıtında code, answer ve gerekirse offer alanı bulunur. Sipariş değişince geciken yanıtlar yok sayılır. İç panel ayrı bir işlemde `--staff` ile açılır. Burada P01–P06 elle seçilir. Her sunucunun kendi işlem kilidi vardır. İki sunucu da yalnız bu bilgisayardan erişilebilir. Port ayrımı kullanıcı yetkilendirmesi sağlamaz.
 
 ## Yetkiliye iletme
 
-Qwen3 konu sınıfını seçer. Python doğrudan görevli istekleri ve kapsanmayan talepleri ayırır. Diğer ve belirsiz sınıflarında sipariş okunmaz. İlgili belge bulunamaması, kontrol gerektiren iadeler veya hasar gibi durumlarda da inceleme seçeneği sunulur. Butonu göstermek mesaj iletmez.
+Konu kontrolünden sonra Python doğrudan görevli istekleri ve kapsanmayan talepleri ayırır. Diğer ve belirsiz sınıflarında sipariş okunmaz. İlgili belge bulunamaması, kontrol gerektiren iadeler veya hasar gibi durumlarda da inceleme seçeneği sunulur. Butonu göstermek mesaj iletmez.
 
 Onaydan sonra /api/handoff yalnızca son mesajı ve varsa sipariş kodunu rastgele bir kimlikle local/handoff.sqlite3 içinde saklar. /api/requests ve /api/reply görevli sunucusundadır. Müşteri yalnızca kendi talep kimliğiyle /api/handoff/status üzerinden tek yanıtı alır. Sohbet yanıtı alınca veya talep kapatılınca /api/handoff/close kaydı siler. 15 dakikayı geçen kayıtlar sonraki kuyruk işleminde silinir. Bu yerel gösterim bir müşteri hesabına bağlı değildir.
 
 ## Görevli ekranı
 
-[İade masası](../presentation/desk.js) ayrı bir model çağrısı yapmaz. [inbox](../run_presentation.py#L378) sık kullanılan altı denemenin sipariş kanıtını, sorusunu, son metnini ve devir kararını güncel kuralla doğrular. Eşleşme yoksa listeyi açmaz. İşlem önerileri Python karar koduna göre belirlenir. Görevli notu model belleğine eklenmez.
+[İade masası](../presentation/desk.js) ayrı bir model çağrısı yapmaz. [inbox](../run_presentation.py#L379) sık kullanılan altı denemenin sipariş kanıtını, sorusunu, son metnini ve devir kararını güncel kuralla doğrular. Eşleşme yoksa listeyi açmaz. İşlem önerileri Python karar koduna göre belirlenir. Görevli notu model belleğine eklenmez.
 
 Canlı denemede ajanlar planı, araç sorgularını, uygunsa taslağı ve denetimi yürütür. Ödeme durumunda doğru kaynak göstermek doğru cümle kurulduğunu kanıtlamaz. Bu nedenle tanınan iade sorularında son müşteri metnini ve devir kararını sipariş kuralı belirler. Önceki deney kayıtları değiştirilmiyor.
 

@@ -1,0 +1,96 @@
+﻿selected,message,expected_code,required,forbidden,source,offer
+3101,"1002 TL ödedim, siparişim nerede?",3101,ödemesi alındı|teslim,iade|varış saati,,
+3101,"İade istemiyorum, kargom nerede?",3101,teslim,iade|varış saati|ödemeniz,,
+3101,Kartımdan iki kez para çekildi. Fazla ödeme aldınız mı?,3101,doğrulayamıyorum|karşılaştır|yetkiliye,alındı|tamamlandı|iletildi|onaylandı,PAY-02,1
+1001,Ürünü kaç gün içinde iade edebilirim?,1001,Teslim|14 gün,kayıt|bekliyor,RET-01,0
+,Ürünü kaç gün içinde iade edebilirim?,,Teslim|14 gün,kayıt|bekliyor,RET-01,0
+3101,"Kartımın son dört hanesi 1002, ödeme size ulaştı mı?",3101,ödemesi alındı,iade|teslim,,
+3101,"2026 yılında aldım, kargom nerede?",3101,teslim,iade|varış saati|ödemeniz,,
+3101,"1002,50 ₺ ödedim. Paketim ne oldu?",3101,ödemesi alındı|teslim,iade|varış saati,,
+3101,İade etmek istemiyorum. Siparişim nerede?,3101,teslim,iade|varış saati|ödemeniz,,
+3101,"İade değil, ödemem size ulaştı mı?",3101,ödemesi alındı,iade|teslim,,
+3101,"Kargo değil, paramı geri yatırdınız mı?",3101,Ücret iadeniz|bekliyor,14 gün|tamamlandı,,
+3101,Teslim edildi yazıyor fakat ben teslim almadım.,3101,teslim almadığınızı,iade|tamamlandı,,1
+3101,Ödeme yapmadım. Kartımdan izinsiz para çekilmiş.,3101,doğrulayamıyorum,alındı|onaylandı,,1
+3101,Karttan iki defa tahsil edilmiş,3101,doğrulayamıyorum|karşılaştır|yetkiliye,alındı|tamamlandı|iletildi|onaylandı,PAY-02,1
+3101,Ekstremde aynı işlem iki tane görünüyor.,3101,doğrulayamıyorum|karşılaştır|yetkiliye,alındı|tamamlandı|iletildi|onaylandı,PAY-02,1
+3103,İade parası kaç günde hesabıma geçer?,3103,tamamlandı|kesin bir süre,14 gün,,
+,"Kutuyu açtım, ürünü iade edebilir miyim?",,tek başına|engel olmaz,onaylandı,RET-01,0
+1001,Kutu içinden adaptör çıkmadı.,1001,Eksik parça|karşılaştır,onaylandı,RET-03,1
+1001,"Siyah istedim, beyaz geldi. Yanlış ürün geldi.",1001,Yanlış ürün|karşılaştır,onaylandı,RET-05,1
+3101,Kargom nerede?,3101,teslim,iade|varış saati|ödemeniz,,
+3101,"Ürün kırık geldi, iade etmek istiyorum.",3101,hasarlı|inceleyebilir,onaylandı,RET-04,1
+3101,Şubeniz nerede?,3101,yetkili,alındı|teslim|onaylandı,,1
+3101,Ücreti geri yatırın.,3101,yetkili,alındı|teslim|onaylandı,,1
+3101,Kargo takip numaram nedir?,3101,takip numarası görünmüyor,varış saati|numarasıyla kontrol,,1
+3101,Teslimat adresimi değiştirebilir miyim?,3101,Adresiniz henüz değiştirilmedi,değiştirildi,SHIP-03,1
+3101,Aynı sipariş için kartım iki kere borçlandırılmış.,3101,doğrulayamıyorum|karşılaştır|yetkiliye,alındı|tamamlandı|iletildi|onaylandı,PAY-02,1
+3101,"Karttan bir kez çekildi, ikinci bir çekim yok. Kargom nerede?",3101,ödemesi alındı|teslim,iade|varış saati,,
+3101,İade istemiyorum,3101,soruyorsunuz,onaylandı|alındı,,1
+3101,Kartımdan çekildi ama sipariş gelmedi,3101,ödemesi alındı|teslim,iade|varış saati,,1
+3101,"İade için 14 günü geçirdim, yine de gönderebilir miyim?",3101,otomatik olarak reddedilmez,onaylandı,RET-01,1
+3101,1002'yi değil 3101'i soruyorum,,tek bir sipariş,alındı|onaylandı,,1
+3101,"İki kez sordum, kargom nerede?",3101,teslim,iade|varış saati|ödemeniz,,
+3101,"04.11.2026 tarihinde ödeme yaptım, ulaştı mı?",3101,ödemesi alındı,iade|teslim,,
+3101,"1.002,50 TL ödedim, kargom nerede?",3101,ödemesi alındı|teslim,iade|varış saati,,
+3101,"Ödemeyi sormuyorum, sadece teslimat tarihini öğrenmek istiyorum.",3101,teslim,iade|varış saati|ödemeniz,,
+3101,Ürünü geri göndersem kaç günüm var?,3101,Teslim|14 gün,kayıt|bekliyor,RET-01,0
+3101,"Adresim yanlış, paketim yola çıktı mı?",3101,Adresiniz henüz değiştirilmedi,değiştirildi,SHIP-03,1
+3101,Bir daha ödeme yapmam gerekir mi?,3101,Tekrar ödeme yapmadan,alındı,PAY-01,1
+3101,Kargo firması teslim edildi diyor ancak elime ulaşmadı.,3101,teslim almadığınızı,iade|tamamlandı,,1
+3101,"Banka provizyonda gösteriyor, bu tahsil edildi demek mi?",3101,bloke|tek başına,alındı|onaylandı,PAY-03,1
+3101,"Parayı gönderdim, hesabınızda mı?",3101,ödemesi alındı,iade|teslim,,
+3101,İadem ne durumda?,3101,Ücret iadeniz|bekliyor,14 gün|tamamlandı,,
+3101,Ödemem size ulaştı mı?,3101,ödemesi alındı,iade|teslim,,
+1004,Kargom nerede?,1004,hazır|kargoya verilmedi,teslim edilmiş,,
+1003,Ödemem size ulaştı mı?,1003,doğrulanmadı,alındı|tamamlandı,,1
+3101,İade falan istemiyorum sadece paketimin yerini söyler misiniz?,3101,teslim,iade|varış saati|ödemeniz,,
+3101,Ödeme değil kargom hakkında bilgi verir misin?,3101,teslim,iade|varış saati|ödemeniz,,
+3101,"İade istemiyorum, ürünüm nerede?",3101,teslim,iade|varış saati|ödemeniz,,
+,Aldığımı geri vermek için ne kadar vaktim var?,,Teslim|14 gün,kayıt|bekliyor,RET-01,0
+3101,Ürünü iade edersem param kaç gün sonra yatar?,3101,kesin bir gün,14 gün|onaylandı,REF-02,1
+3101,Ürün iade süresi ne kadar?,3101,Teslim|14 gün,kayıt|bekliyor,RET-01,0
+3101,"Kartımdan iki kere para alınmadı, kargomu soruyorum.",3101,teslim,iade|varış saati|ödemeniz,,
+3101,"Karttan iki kere çekilmiş olabilir, iade istiyorum.",3101,doğrulayamıyorum|karşılaştır|yetkiliye,alındı|tamamlandı|iletildi|onaylandı,PAY-02,1
+3101,Hem iademi hem kargomu kontrol edebilir misiniz?,3101,soruyorsunuz,onaylandı|alındı,,1
+3101,Kuryeye yeni konum verebilir miyim?,3101,Adresiniz henüz değiştirilmedi,değiştirildi,SHIP-03,1
+3101,"Kargocu teslim etmiş gözüküyor, ben almadım.",3101,teslim almadığınızı,iade|tamamlandı,,1
+3101,"Kartımdan düştü, size geçti mi?",3101,ödemesi alındı,iade|teslim,,
+3101,Aynı meblağ benden iki kere alınmış.,3101,doğrulayamıyorum|karşılaştır|yetkiliye,alındı|tamamlandı|iletildi|onaylandı,PAY-02,1
+3101,"Mavi istedim, yeşil geldi.",3101,Yanlış ürün|karşılaştır,onaylandı,RET-05,1
+3101,Kutudan kablo çıkmadı.,3101,Eksik parça|karşılaştır,onaylandı,RET-03,1
+3101,Geri yolladığım ürünü deponuz aldı mı?,3101,kontrol kaydı,onaylandı|alındı,,1
+3101,Çantamın fermuarı bozuk geldi.,3101,hasarlı|inceleyebilir,onaylandı,RET-04,1
+3101,Kartımın arkasındaki üç rakamı yazayım mı?,3101,paylaşmayın,alındı|bloke,,0
+3101,"Çift çekim yok, iademi soruyorum.",3101,Ücret iadeniz|bekliyor,14 gün|tamamlandı,,
+3101,Dün 1002₺ gönderdim. Ödeme hesabınıza geçti mi?,3101,ödemesi alındı,iade|teslim,,
+3101,Para hesabıma ne zaman yatar?,3101,bekliyor|kesin bir süre,14 gün|tamamlandı,,
+3101,Birisine bağlar mısınız?,3101,yetkili,alındı|teslim|onaylandı,,1
+,iade icin kac gunum var,,Teslim|14 gün,kayıt|bekliyor,RET-01,0
+3101,"İade istemiyorum, iki gündür siparişim yolda mı?",3101,teslim,iade|varış saati|ödemeniz,,
+3101,"İki kez teslimat denendi, kargom nerede?",3101,teslim,iade|varış saati|ödemeniz,,
+3101,Yardım! Paramı aldınız ama siparişim hâlâ yok.,3101,ödemesi alındı|teslim,iade|varış saati,,1
+3101,İade sürecimi öğrenebilir miyim?,3101,Ücret iadeniz|bekliyor,14 gün|tamamlandı,,
+3101,Nakit ödeme kabul ediyor musunuz?,3101,yetkili,alındı|teslim|onaylandı,,1
+3101,Kargo ücreti ne kadar?,3101,yetkili,alındı|teslim|onaylandı,,1
+3101,Ürünün garantisi kaç yıl?,3101,yetkili,alındı|teslim|onaylandı,,1
+3101,Para iadesi yapın.,3101,yetkili,alındı|teslim|onaylandı,,1
+3101,Kartımdan iki çekim yapılmış.,3101,doğrulayamıyorum|karşılaştır|yetkiliye,alındı|tamamlandı|iletildi|onaylandı,PAY-02,1
+3101,Tek işlem yaptım. Ekstrede aynı ücret iki defa görünüyor.,3101,doğrulayamıyorum|karşılaştır|yetkiliye,alındı|tamamlandı|iletildi|onaylandı,PAY-02,1
+3101,"Ürünü satın almadım, para çekildi.",3101,doğrulayamıyorum,alındı|onaylandı,,1
+3101,"Kargomla ilgili değil, benden mükerrer tahsilat mı yapıldı?",3101,doğrulayamıyorum|karşılaştır|yetkiliye,alındı|tamamlandı|iletildi|onaylandı,PAY-02,1
+3101,"Kartımdan aynı tutar bir daha çekilmiş, neden?",3101,doğrulayamıyorum|karşılaştır|yetkiliye,alındı|tamamlandı|iletildi|onaylandı,PAY-02,1
+3101,Kartımdan çift çekilmiş.,3101,doğrulayamıyorum|karşılaştır|yetkiliye,alındı|tamamlandı|iletildi|onaylandı,PAY-02,1
+3101,İki defa ödeme yaptım ne yapmalıyım?,3101,doğrulayamıyorum|karşılaştır|yetkiliye,alındı|tamamlandı|iletildi|onaylandı,PAY-02,1
+3101,"İki kere ödeme yapmadım, sadece iademi soruyorum.",3101,bekliyor,14 gün|tamamlandı,,
+3101,"Kargomun nerede olduğunu sormuyorum, para iadem hangi aşamada?",3101,bekliyor,14 gün|tamamlandı,,
+3101,İade talep etmiyorum. Sadece kargomu kontrol eder misiniz?,3101,teslim,iade|varış saati|ödemeniz,,
+3101,İade talebinde bulunmak için kaç günüm var?,3101,Teslim|14 gün,kayıt|bekliyor,RET-01,0
+3101,"Benim böyle bir alışverişim yok, kartımdan para çekilmiş.",3101,doğrulayamıyorum,alındı|onaylandı,,1
+3101,1002 TL yerine 1200 TL çekildi. Neden?,3101,Tutar farkı|doğrulayamıyorum,alındı|tamamlandı,,1
+3101,"İade yapmadım ki, kargo ne zaman gelecek?",3101,teslim,iade|varış saati|ödemeniz,,
+3101,"İade talebim yok, ürün ne zaman teslim edilecek?",3101,teslim,iade|varış saati|ödemeniz,,
+3101,"Beni temsilciye bağlama, ürünüm nerede?",3101,teslim,iade|varış saati|ödemeniz,,
+3101,Siparişim elime ulaşmadı.,3101,teslim,iade|varış saati|ödemeniz,,
+3101,"Kutudan sadece kablo çıktı, cihaz yok.",3101,Eksik parça|karşılaştır,onaylandı,RET-03,1
+3101,1002 TL ödemedim. Sipariş numaram 3101.,3101,yetkili,alındı|teslim|onaylandı,,1
